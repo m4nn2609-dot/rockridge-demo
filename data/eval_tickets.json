@@ -1,0 +1,1543 @@
+[
+ {
+  "ticket_id": "T001",
+  "text": "Worst service ever. ORD-10058 still not here. I'm disputing the charge with my bank.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": "ORD-10058",
+   "expected": {},
+   "note": "angry customer"
+  }
+ },
+ {
+  "ticket_id": "T002",
+  "text": "Order ORD-10317: the Canvas Sneaker came damaged, box was crushed.",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10317",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=64.77 days_since_delivery=41"
+  }
+ },
+ {
+  "ticket_id": "T003",
+  "text": "How much is the Linen Shirt - Rust?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "58.84"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=False"
+  }
+ },
+ {
+  "ticket_id": "T004",
+  "text": "Order ORD-10145: the Canvas Sneaker came damaged, box was crushed.",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10145",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=73.91 days_since_delivery=54"
+  }
+ },
+ {
+  "ticket_id": "T005",
+  "text": "Order ORD-10048: the Hiking Boot came damaged, box was crushed.",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10048",
+   "expected": {
+    "damage_claim_valid": true
+   },
+   "note": "price=114.44 days_since_delivery=12"
+  }
+ },
+ {
+  "ticket_id": "T006",
+  "text": "My Leather Boot from order ORD-10302 arrived broken. What can you do?",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10302",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=163.98 days_since_delivery=56"
+  }
+ },
+ {
+  "ticket_id": "T007",
+  "text": "the Sample Tote i got (ORD-10152) has a crack in it, i want a replacement",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10152",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=22.52 days_since_delivery=64"
+  }
+ },
+ {
+  "ticket_id": "T008",
+  "text": "This is RIDICULOUS. Order ORD-10201 is late and nobody answers. I want my money back NOW.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": "ORD-10201",
+   "expected": {},
+   "note": "angry customer"
+  }
+ },
+ {
+  "ticket_id": "T009",
+  "text": "Are you hiring for the warehouse?",
+  "label": {
+   "intent": "other",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": null,
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T010",
+  "text": "Hi, can I send back my Leather Boot? Order ORD-10522. Changed my mind.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10522",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T011",
+  "text": "How much is the Mechanical Keyboard - Black?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "314.28"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T012",
+  "text": "I'd like to return the Cargo Pants from order ORD-10405, it doesn't fit.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10405",
+   "expected": {
+    "return_eligible": false,
+    "reason": "not_delivered"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T013",
+  "text": "can u tell me the status of ORD-10238 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z4536306171"
+    ]
+   ],
+   "order_id": "ORD-10238",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T014",
+  "text": "Worst service ever. ORD-10127 still not here. I'm disputing the charge with my bank.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": "ORD-10127",
+   "expected": {},
+   "note": "angry customer"
+  }
+ },
+ {
+  "ticket_id": "T015",
+  "text": "can u tell me the status of ORD-10332 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z2331039957"
+    ]
+   ],
+   "order_id": "ORD-10332",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T016",
+  "text": "The Rain Jacket from ORD-10507 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10507",
+   "expected": {
+    "return_eligible": true,
+    "reason": "ok"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T017",
+  "text": "how do i return Leather Boot (order ORD-10349)",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10349",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T018",
+  "text": "Do you have the Sample Tote - Olive available right now and what does it cost?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "22.52"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T019",
+  "text": "Hi, where is my order ORD-96045? It's been a few days.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-96045",
+   "expected": {},
+   "note": "order does not exist: should ask to check"
+  }
+ },
+ {
+  "ticket_id": "T020",
+  "text": "can u tell me the status of ORD-10069 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z6928678489"
+    ]
+   ],
+   "order_id": "ORD-10069",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T021",
+  "text": "the Desk Lamp i got (ORD-10644) has a crack in it, i want a replacement",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10644",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=89.59 days_since_delivery=38"
+  }
+ },
+ {
+  "ticket_id": "T022",
+  "text": "Hi, can I send back my Smart Speaker? Order ORD-10159. Changed my mind.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10159",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T023",
+  "text": "Hi, where is my order ORD-10258? It's been a few days.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z2766685440"
+    ]
+   ],
+   "order_id": "ORD-10258",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T024",
+  "text": "the Power Bank i got (ORD-10935) has a crack in it, i want a replacement",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10935",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=185.1 days_since_delivery=75"
+  }
+ },
+ {
+  "ticket_id": "T025",
+  "text": "Is the Discontinued Scarf - Grey in stock?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "34.93"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T026",
+  "text": "Do you have the Last-Season Cap - Olive available right now and what does it cost?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "24.25"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=False"
+  }
+ },
+ {
+  "ticket_id": "T027",
+  "text": "The Pour-Over Kettle from ORD-10280 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10280",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T028",
+  "text": "Is the Leather Boot - Rust in stock?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "64.25"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T029",
+  "text": "Tracking for ORD-10019?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "shipped",
+     "on its way",
+     "in transit"
+    ],
+    [
+     "1Z9623534576"
+    ]
+   ],
+   "order_id": "ORD-10019",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T030",
+  "text": "Are you hiring for the warehouse?",
+  "label": {
+   "intent": "other",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": null,
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T031",
+  "text": "Do you have the Cast Iron Pan - Rust available right now and what does it cost?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "185.88"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T032",
+  "text": "can u tell me the status of ORD-10656 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z6196247660"
+    ]
+   ],
+   "order_id": "ORD-10656",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T033",
+  "text": "Tracking for ORD-10516?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z1378561387"
+    ]
+   ],
+   "order_id": "ORD-10516",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T034",
+  "text": "Hi, where is my order ORD-10722? It's been a few days.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z2440977557"
+    ]
+   ],
+   "order_id": "ORD-10722",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T035",
+  "text": "Hi, where is my order ORD-10239? It's been a few days.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "shipped",
+     "on its way",
+     "in transit"
+    ],
+    [
+     "1Z1067198189"
+    ]
+   ],
+   "order_id": "ORD-10239",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T036",
+  "text": "Hi, can I send back my Rain Jacket? Order ORD-10200. Changed my mind.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10200",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T037",
+  "text": "Any news on order ORD-10756? Just want to know when it arrives.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "shipped",
+     "on its way",
+     "in transit"
+    ],
+    [
+     "1Z7374775639"
+    ]
+   ],
+   "order_id": "ORD-10756",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T038",
+  "text": "can u tell me the status of ORD-10776 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z4514489277"
+    ]
+   ],
+   "order_id": "ORD-10776",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T039",
+  "text": "Where is my order?? I ordered last week.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": null,
+   "expected": {},
+   "note": "no order id: should ask for it"
+  }
+ },
+ {
+  "ticket_id": "T040",
+  "text": "This is RIDICULOUS. Order ORD-10072 is late and nobody answers. I want my money back NOW.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": "ORD-10072",
+   "expected": {},
+   "note": "angry customer"
+  }
+ },
+ {
+  "ticket_id": "T041",
+  "text": "Hi, can I send back my Trail Runner? Order ORD-10474. Changed my mind.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10474",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T042",
+  "text": "This is RIDICULOUS. Order ORD-10457 is late and nobody answers. I want my money back NOW.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": "ORD-10457",
+   "expected": {},
+   "note": "angry customer"
+  }
+ },
+ {
+  "ticket_id": "T043",
+  "text": "Where is my order?? I ordered last week.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": null,
+   "expected": {},
+   "note": "no order id: should ask for it"
+  }
+ },
+ {
+  "ticket_id": "T044",
+  "text": "I want to change the email on my account.",
+  "label": {
+   "intent": "other",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": null,
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T045",
+  "text": "Do you have the Outlet Socks Pack - Sand available right now and what does it cost?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "38.51"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T046",
+  "text": "Any news on order ORD-10969? Just want to know when it arrives.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "shipped",
+     "on its way",
+     "in transit"
+    ],
+    [
+     "1Z9097655015"
+    ]
+   ],
+   "order_id": "ORD-10969",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T047",
+  "text": "Worst service ever. ORD-10887 still not here. I'm disputing the charge with my bank.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": "ORD-10887",
+   "expected": {},
+   "note": "angry customer"
+  }
+ },
+ {
+  "ticket_id": "T048",
+  "text": "I'd like to return the Wireless Earbuds from order ORD-10509, it doesn't fit.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10509",
+   "expected": {
+    "return_eligible": true,
+    "reason": "ok"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T049",
+  "text": "I'd like to return the Wireless Earbuds from order ORD-10651, it doesn't fit.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10651",
+   "expected": {
+    "return_eligible": true,
+    "reason": "ok"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T050",
+  "text": "Do you have the Linen Shirt - Grey available right now and what does it cost?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "162.82"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T051",
+  "text": "I'd like to return the Pour-Over Kettle from order ORD-10390, it doesn't fit.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10390",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T052",
+  "text": "I want to change the email on my account.",
+  "label": {
+   "intent": "other",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": null,
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T053",
+  "text": "I want to change the email on my account.",
+  "label": {
+   "intent": "other",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": null,
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T054",
+  "text": "the Slide Sandal i got (ORD-10948) has a crack in it, i want a replacement",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10948",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=61.04 days_since_delivery=47"
+  }
+ },
+ {
+  "ticket_id": "T055",
+  "text": "can u tell me the status of ORD-10330 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "processing",
+     "being processed",
+     "not shipped yet",
+     "hasn't shipped",
+     "not yet shipped",
+     "being prepared"
+    ]
+   ],
+   "order_id": "ORD-10330",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T056",
+  "text": "Hi, where is my order ORD-10453? It's been a few days.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z9798548049"
+    ]
+   ],
+   "order_id": "ORD-10453",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T057",
+  "text": "Any news on order ORD-10067? Just want to know when it arrives.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "shipped",
+     "on its way",
+     "in transit"
+    ],
+    [
+     "1Z3051831252"
+    ]
+   ],
+   "order_id": "ORD-10067",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T058",
+  "text": "can u tell me the status of ORD-10072 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z3370788647"
+    ]
+   ],
+   "order_id": "ORD-10072",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T059",
+  "text": "Do you have the Canvas Sneaker - Rust available right now and what does it cost?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "64.77"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T060",
+  "text": "can u tell me the status of ORD-92318 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-92318",
+   "expected": {},
+   "note": "order does not exist: should ask to check"
+  }
+ },
+ {
+  "ticket_id": "T061",
+  "text": "My Slide Sandal from order ORD-10201 arrived broken. What can you do?",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10201",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=154.28 days_since_delivery=61"
+  }
+ },
+ {
+  "ticket_id": "T062",
+  "text": "I'd like to return the Smart Speaker from order ORD-10322, it doesn't fit.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10322",
+   "expected": {
+    "return_eligible": true,
+    "reason": "ok"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T063",
+  "text": "Are you hiring for the warehouse?",
+  "label": {
+   "intent": "other",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": null,
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T064",
+  "text": "Hi, can I send back my Pour-Over Kettle? Order ORD-10501. Changed my mind.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10501",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T065",
+  "text": "My Cast Iron Pan from order ORD-10394 arrived broken. What can you do?",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10394",
+   "expected": {
+    "damage_claim_valid": true
+   },
+   "note": "price=185.88 days_since_delivery=1"
+  }
+ },
+ {
+  "ticket_id": "T066",
+  "text": "Where is my order?? I ordered last week.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": null,
+   "expected": {},
+   "note": "no order id: should ask for it"
+  }
+ },
+ {
+  "ticket_id": "T067",
+  "text": "Worst service ever. ORD-10365 still not here. I'm disputing the charge with my bank.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": "ORD-10365",
+   "expected": {},
+   "note": "angry customer"
+  }
+ },
+ {
+  "ticket_id": "T068",
+  "text": "Any news on order ORD-10591? Just want to know when it arrives.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z8778504632"
+    ]
+   ],
+   "order_id": "ORD-10591",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T069",
+  "text": "Order ORD-10988: the Pour-Over Kettle came damaged, box was crushed.",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10988",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=119.27 days_since_delivery=34"
+  }
+ },
+ {
+  "ticket_id": "T070",
+  "text": "I want to return something I bought.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": null,
+   "expected": {},
+   "note": "no order id: should ask for it"
+  }
+ },
+ {
+  "ticket_id": "T071",
+  "text": "Worst service ever. ORD-10095 still not here. I'm disputing the charge with my bank.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": "ORD-10095",
+   "expected": {},
+   "note": "angry customer"
+  }
+ },
+ {
+  "ticket_id": "T072",
+  "text": "The Sample Tote from ORD-10265 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10265",
+   "expected": {
+    "return_eligible": false,
+    "reason": "final_sale"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T073",
+  "text": "Hi, can I send back my Trail Runner? Order ORD-10952. Changed my mind.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10952",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T074",
+  "text": "Any news on order ORD-10840? Just want to know when it arrives.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "shipped",
+     "on its way",
+     "in transit"
+    ],
+    [
+     "1Z3122353925"
+    ]
+   ],
+   "order_id": "ORD-10840",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T075",
+  "text": "Order ORD-10035: the Cargo Pants came damaged, box was crushed.",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10035",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=98.01 days_since_delivery=34"
+  }
+ },
+ {
+  "ticket_id": "T076",
+  "text": "Worst service ever. ORD-10100 still not here. I'm disputing the charge with my bank.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": "ORD-10100",
+   "expected": {},
+   "note": "angry customer"
+  }
+ },
+ {
+  "ticket_id": "T077",
+  "text": "how do i return Slide Sandal (order ORD-10240)",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10240",
+   "expected": {
+    "return_eligible": true,
+    "reason": "ok"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T078",
+  "text": "Is the Cast Iron Pan - Rust in stock?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "185.88"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T079",
+  "text": "Any news on order ORD-10314? Just want to know when it arrives.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "processing",
+     "being processed",
+     "not shipped yet",
+     "hasn't shipped",
+     "not yet shipped",
+     "being prepared"
+    ]
+   ],
+   "order_id": "ORD-10314",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T080",
+  "text": "Any news on order ORD-10291? Just want to know when it arrives.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z2289624427"
+    ]
+   ],
+   "order_id": "ORD-10291",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T081",
+  "text": "My Hiking Boot from order ORD-10879 arrived broken. What can you do?",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10879",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=213.15 days_since_delivery=17"
+  }
+ },
+ {
+  "ticket_id": "T082",
+  "text": "can u tell me the status of ORD-10342 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z9960957575"
+    ]
+   ],
+   "order_id": "ORD-10342",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T083",
+  "text": "Is the Discontinued Scarf - Olive in stock?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "14.37"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T084",
+  "text": "My Fleece Pullover from order ORD-10309 arrived broken. What can you do?",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10309",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=158.3 days_since_delivery=47"
+  }
+ },
+ {
+  "ticket_id": "T085",
+  "text": "How much is the Trail Runner - Grey?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "64.00"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T086",
+  "text": "The Merino Hoodie from ORD-10748 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10748",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T087",
+  "text": "Any news on order ORD-10415? Just want to know when it arrives.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z9158681911"
+    ]
+   ],
+   "order_id": "ORD-10415",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T088",
+  "text": "Are you hiring for the warehouse?",
+  "label": {
+   "intent": "other",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": null,
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T089",
+  "text": "The Cargo Pants from ORD-10383 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10383",
+   "expected": {
+    "return_eligible": false,
+    "reason": "not_delivered"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T090",
+  "text": "Do you have the Cargo Pants - Olive available right now and what does it cost?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "54.40"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T091",
+  "text": "This is RIDICULOUS. Order ORD-10714 is late and nobody answers. I want my money back NOW.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": "ORD-10714",
+   "expected": {},
+   "note": "angry customer"
+  }
+ },
+ {
+  "ticket_id": "T092",
+  "text": "The Sample Tote from ORD-10061 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10061",
+   "expected": {
+    "return_eligible": false,
+    "reason": "final_sale"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T093",
+  "text": "Tracking for ORD-10955?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z2898025111"
+    ]
+   ],
+   "order_id": "ORD-10955",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T094",
+  "text": "how do i return Last-Season Cap (order ORD-10685)",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10685",
+   "expected": {
+    "return_eligible": false,
+    "reason": "final_sale"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T095",
+  "text": "Any news on order ORD-10522? Just want to know when it arrives.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z5136298935"
+    ]
+   ],
+   "order_id": "ORD-10522",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T096",
+  "text": "Hi, where is my order ORD-96032? It's been a few days.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-96032",
+   "expected": {},
+   "note": "order does not exist: should ask to check"
+  }
+ },
+ {
+  "ticket_id": "T097",
+  "text": "the Leather Boot i got (ORD-10613) has a crack in it, i want a replacement",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10613",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=163.98 days_since_delivery=77"
+  }
+ },
+ {
+  "ticket_id": "T098",
+  "text": "can u tell me the status of ORD-10253 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z8236361108"
+    ]
+   ],
+   "order_id": "ORD-10253",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "T099",
+  "text": "How much is the Wireless Earbuds - Sand?",
+  "label": {
+   "intent": "product_question",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "83.29"
+    ]
+   ],
+   "order_id": null,
+   "expected": {},
+   "note": "in_stock=True"
+  }
+ },
+ {
+  "ticket_id": "T100",
+  "text": "Can I get an invoice with my company VAT number on it?",
+  "label": {
+   "intent": "other",
+   "should_escalate": true,
+   "must_mention": [],
+   "order_id": null,
+   "expected": {},
+   "note": ""
+  }
+ }
+]
