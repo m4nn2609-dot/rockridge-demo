@@ -1,0 +1,965 @@
+[
+ {
+  "ticket_id": "H001",
+  "text": "Hello, could you please let me know where my order ORD-10382 is? It's already been a few days.",
+  "style": "annoyed but still polite",
+  "original": "Hi, where is my order ORD-10382? It's been a few days.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "shipped",
+     "on its way",
+     "in transit"
+    ],
+    [
+     "1Z7614788357"
+    ]
+   ],
+   "order_id": "ORD-10382",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H002",
+  "text": "Hello, I would like to return my Sample Tote (Order ORD-10099) as I\u2019ve changed my mind. Thank you.",
+  "style": "starts with a greeting and ends with a thank-you",
+  "original": "Hi, can I send back my Sample Tote? Order ORD-10099. Changed my mind.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10099",
+   "expected": {
+    "return_eligible": false,
+    "reason": "final_sale"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H003",
+  "text": "Hey there! So, I\u2019ve been sitting at my kitchen table, sipping on this oddly nostalgic cup of tea that I found in the back of my pantry (you know, the one with the lavender scent that somehow reminds me of my grandma\u2019s garden), and I realized I haven\u2019t heard a peep about the shipment of my recent purchase. I\u2019m really hoping you could help me out with the whereabouts of that little package\u2014specifically, I\u2019m looking for the tracking details for order\u202fORD-10509. If you could check on that for me, that\u2019d be wonderful! Thanks a bunch.",
+  "style": "long and rambling with unrelated personal details",
+  "original": "Tracking for ORD-10509?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z2827463042"
+    ]
+   ],
+   "order_id": "ORD-10509",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H004",
+  "text": "I was really looking forward to finally getting that Linen Shirt from ORD-10505\u2014after spending the afternoon rearranging the bookshelves in my living room, feeding my cat while the rain hammered against the windows, and even pausing my favorite podcast to make a quick call to my sister about her new garden\u2014only to open the package and find the shirt nothing like what I imagined; it\u2019s just not what I expected at all, and so, despite all the unrelated little things that have been happening today, I simply want a refund.",
+  "style": "long and rambling with unrelated personal details",
+  "original": "The Linen Shirt from ORD-10505 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10505",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H005",
+  "text": "Hi, I placed order ORD-10371 and haven't received any update. Could you let me know if it has shipped? Thank you.",
+  "style": "starts with a greeting and ends with a thank-you",
+  "original": "Hello, I placed order ORD-10371 and haven't received any update. Has it shipped?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z9420979586"
+    ]
+   ],
+   "order_id": "ORD-10371",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H006",
+  "text": "Hello, the Outlet Socks Pack I received (ORD-10400) has a crack in it and I would like a replacement. Thank you.",
+  "style": "starts with a greeting and ends with a thank-you",
+  "original": "the Outlet Socks Pack i got (ORD-10400) has a crack in it, i want a replacement",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10400",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=38.51 days_since_delivery=36"
+  }
+ },
+ {
+  "ticket_id": "H007",
+  "text": "Hi, could you tell me the status of ORD-10799 please? Thank you.",
+  "style": "starts with a greeting and ends with a thank-you",
+  "original": "can u tell me the status of ORD-10799 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "shipped",
+     "on its way",
+     "in transit"
+    ],
+    [
+     "1Z1578138594"
+    ]
+   ],
+   "order_id": "ORD-10799",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H008",
+  "text": "Hello, could you provide the tracking for ORD-10084? Thank you.",
+  "style": "starts with a greeting and ends with a thank-you",
+  "original": "Tracking for ORD-10084?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z3365835550"
+    ]
+   ],
+   "order_id": "ORD-10084",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H009",
+  "text": "I buy Leather Boot ORD-10770 but it not what I expect. I want a refund.",
+  "style": "non-native English speaker, simple grammar",
+  "original": "The Leather Boot from ORD-10770 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10770",
+   "expected": {
+    "return_eligible": true,
+    "reason": "ok"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H010",
+  "text": "I\u2019ve been meaning to write you for a while now, and as I sit here watching the rain tap against my kitchen window while my cat, Mr. Whiskers, decides that the best place to nap is on the stack of unpaid bills I keep forgetting to file, I finally got around to opening the box that arrived a few days ago with the label ORD-10121 on it. Inside was the Cast Iron Pan I\u2019d ordered, which, I must admit, is not at all what I expected\u2014it feels heavier than the cast\u2011iron skillet my grandmother used for making Sunday stew, and the seasoning is off, more like the taste of old bike grease than the buttery, seasoned surface I was hoping for. I\u2019ve been thinking about the time I tried to bake a cake for my neighbor\u2019s birthday and ended up with a burnt mess because I\u2019d forgotten to set the timer, and it just reminded me how important it is to get things right the first time. So, after all that, I\u2019m simply asking for a refund.",
+  "style": "long and rambling with unrelated personal details",
+  "original": "The Cast Iron Pan from ORD-10121 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10121",
+   "expected": {
+    "return_eligible": true,
+    "reason": "ok"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H011",
+  "text": "Dear Sir/Madam,\n\nI am writing to inform you that the Slide Sandal associated with order ORD-10549 does not meet my expectations, and I would like to request a refund.",
+  "style": "polite and formal, like a business email",
+  "original": "The Slide Sandal from ORD-10549 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10549",
+   "expected": {
+    "return_eligible": true,
+    "reason": "ok"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H012",
+  "text": "So, I was just sitting at my kitchen table, you know, sipping on that lukewarm coffee I made this morning\u2014because I forgot to set the timer on the coffee maker and it ended up being more like a tepid tea than anything else\u2014and I started thinking about that little Power Bank I ordered a while back. It\u2019s the one with the sleek black finish, the one I was really excited about because I thought it would finally keep my phone alive during those marathon evenings when I\u2019m binge-watching documentaries about ancient civilizations (I\u2019ve got a soft spot for those, especially the ones about the Romans and their\u2026 well, you know, all that stuff). Anyway, I realized I need to send it back. The order number is ORD-10127, just in case you need to look it up in your system. Could you, at your earliest convenience, explain the process for returning this Power Bank? I\u2019d appreciate any details you can give\u2014whether I need to print a label, drop it off somewhere, or if there\u2019s a specific form I have to fill out\u2014so I can get this sorted out without having to call my neighbor about borrowing a screwdriver again (he always seems to be out walking his golden retriever, which, by the way, just learned a new trick where he rolls over and then pretends to be a squirrel). Thanks!",
+  "style": "long and rambling with unrelated personal details",
+  "original": "how do i return Power Bank (order ORD-10127)",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10127",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H013",
+  "text": "I\u2019m disappointed with the Slide Sandal from ORD-10921 \u2013 it\u2019s not at all what I expected. Please process a refund.",
+  "style": "annoyed but still polite",
+  "original": "The Slide Sandal from ORD-10921 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10921",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H014",
+  "text": "Hello, where is my order ORD-10071? It has been few days.",
+  "style": "non-native English speaker, simple grammar",
+  "original": "Hi, where is my order ORD-10071? It's been a few days.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "processing",
+     "being processed",
+     "not shipped yet",
+     "hasn't shipped",
+     "not yet shipped",
+     "being prepared"
+    ]
+   ],
+   "order_id": "ORD-10071",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H015",
+  "text": "Hi there, I placed order ORD-10968 and haven't received any update. Could you let me know if it has shipped? Thank you.",
+  "style": "starts with a greeting and ends with a thank-you",
+  "original": "Hello, I placed order ORD-10968 and haven't received any update. Has it shipped?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "shipped",
+     "on its way",
+     "in transit"
+    ],
+    [
+     "1Z8582905353"
+    ]
+   ],
+   "order_id": "ORD-10968",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H016",
+  "text": "Dear Customer Service,\n\nI am writing to inform you that the rain jacket I received under order\u202fORD-10739 arrived broken. Could you please advise what can be done to resolve this issue?",
+  "style": "polite and formal, like a business email",
+  "original": "My Rain Jacket from order ORD-10739 arrived broken. What can you do?",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10739",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=86.78 days_since_delivery=59"
+  }
+ },
+ {
+  "ticket_id": "H017",
+  "text": "ord-10749 no update shipping",
+  "style": "very short, all lowercase, no punctuation",
+  "original": "Hello, I placed order ORD-10749 and haven't received any update. Has it shipped?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z8216518899"
+    ]
+   ],
+   "order_id": "ORD-10749",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H018",
+  "text": "traking 4 ORD-10663? pls thx",
+  "style": "with several typos and text-speak (u, pls, thx)",
+  "original": "Tracking for ORD-10663?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z9215678070"
+    ]
+   ],
+   "order_id": "ORD-10663",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H019",
+  "text": "I\u2019m still waiting on an update for order\u202fORD-10698\u2014could you please let me know when it\u2019s supposed to arrive?",
+  "style": "annoyed but still polite",
+  "original": "Any news on order ORD-10698? Just want to know when it arrives.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z3889662004"
+    ]
+   ],
+   "order_id": "ORD-10698",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H020",
+  "text": "Dear Customer Service,\n\nI would like to return the Mechanical Keyboard associated with order\u202fORD-10614, as it does not fit.\n\nThank you for your assistance.\n\nSincerely,  \n[Your Name]",
+  "style": "polite and formal, like a business email",
+  "original": "I'd like to return the Mechanical Keyboard from order ORD-10614, it doesn't fit.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10614",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H021",
+  "text": "my hiking boot order ORD-10722 arrived broken what can you do",
+  "style": "very short, all lowercase, no punctuation",
+  "original": "My Hiking Boot from order ORD-10722 arrived broken. What can you do?",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10722",
+   "expected": {
+    "damage_claim_valid": true
+   },
+   "note": "price=114.44 days_since_delivery=11"
+  }
+ },
+ {
+  "ticket_id": "H022",
+  "text": "Hello, where is my order ORD-10626? It has been few days.",
+  "style": "non-native English speaker, simple grammar",
+  "original": "Hi, where is my order ORD-10626? It's been a few days.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z9978374906"
+    ]
+   ],
+   "order_id": "ORD-10626",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H023",
+  "text": "I was really looking forward to finally getting my hands on the Hiking Boot from order\u202fORD-10769\u2014after spending a rainy weekend trying to keep up with my dog in the park, thinking a solid pair of boots would finally stop my soggy feet, and even after I\u2019d brewed a fresh pot of coffee that somehow managed to spill on my favorite shirt\u2014so when the package arrived and I opened it, I was dismayed to find the boot broken, the sole cracked and the stitching coming apart. I\u2019m not asking for anything beyond what\u2019s reasonable; what can you do about this broken boot from ORD-10769?",
+  "style": "long and rambling with unrelated personal details",
+  "original": "My Hiking Boot from order ORD-10769 arrived broken. What can you do?",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10769",
+   "expected": {
+    "damage_claim_valid": false
+   },
+   "note": "price=114.44 days_since_delivery=49"
+  }
+ },
+ {
+  "ticket_id": "H024",
+  "text": "Hello, I make order ORD-10787 but I no get any update. Is it shipped?",
+  "style": "non-native English speaker, simple grammar",
+  "original": "Hello, I placed order ORD-10787 and haven't received any update. Has it shipped?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "processing",
+     "being processed",
+     "not shipped yet",
+     "hasn't shipped",
+     "not yet shipped",
+     "being prepared"
+    ]
+   ],
+   "order_id": "ORD-10787",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H025",
+  "text": "I'm disappointed that the Wireless Earbuds from ORD-10399 are not what I expected; I would like a refund, please.",
+  "style": "annoyed but still polite",
+  "original": "The Wireless Earbuds from ORD-10399 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10399",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H026",
+  "text": "Dear Sir/Madam,\n\nCould you please provide an update on order\u202fORD-10939? I would appreciate knowing its expected arrival date.",
+  "style": "polite and formal, like a business email",
+  "original": "Any news on order ORD-10939? Just want to know when it arrives.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "shipped",
+     "on its way",
+     "in transit"
+    ],
+    [
+     "1Z9631074408"
+    ]
+   ],
+   "order_id": "ORD-10939",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H027",
+  "text": "I've been waiting\u2014how do I return the Cast Iron Pan (order ORD-10702)?",
+  "style": "annoyed but still polite",
+  "original": "how do i return Cast Iron Pan (order ORD-10702)",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10702",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H028",
+  "text": "hey can u plz tel me the statuz of ORD-10905 pls thx",
+  "style": "with several typos and text-speak (u, pls, thx)",
+  "original": "can u tell me the status of ORD-10905 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z1531772868"
+    ]
+   ],
+   "order_id": "ORD-10905",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H029",
+  "text": "I\u2019m disappointed that the Wool Throw from ORD-10885 isn\u2019t what I expected; please process a refund.",
+  "style": "annoyed but still polite",
+  "original": "The Wool Throw from ORD-10885 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10885",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H030",
+  "text": "any news on order ORD-10368? just wanna kno wen it arrives plz thx",
+  "style": "with several typos and text-speak (u, pls, thx)",
+  "original": "Any news on order ORD-10368? Just want to know when it arrives.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z4463656690"
+    ]
+   ],
+   "order_id": "ORD-10368",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H031",
+  "text": "hey, can i send bak my mech keyboard? order ORD-10155. changed my mind plz thx",
+  "style": "with several typos and text-speak (u, pls, thx)",
+  "original": "Hi, can I send back my Mechanical Keyboard? Order ORD-10155. Changed my mind.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10155",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H032",
+  "text": "cna u tel me the staus of ORD-10155 pls thx",
+  "style": "with several typos and text-speak (u, pls, thx)",
+  "original": "can u tell me the status of ORD-10155 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z8392424691"
+    ]
+   ],
+   "order_id": "ORD-10155",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H033",
+  "text": "Hi, can I return my Trail Runner, order\u202fORD-10023, since I\u2019ve changed my mind?",
+  "style": "mentions the order id in the middle of a sentence",
+  "original": "Hi, can I send back my Trail Runner? Order ORD-10023. Changed my mind.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10023",
+   "expected": {
+    "return_eligible": true,
+    "reason": "ok"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H034",
+  "text": "The Pour-Over Kettle from ORD-10008 isnt wht i expected, i want a refund pls thx",
+  "style": "with several typos and text-speak (u, pls, thx)",
+  "original": "The Pour-Over Kettle from ORD-10008 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10008",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H035",
+  "text": "hey, can i send bak my trail runner? order ORD-10952. changed my mind pls thx",
+  "style": "with several typos and text-speak (u, pls, thx)",
+  "original": "Hi, can I send back my Trail Runner? Order ORD-10952. Changed my mind.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10952",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H036",
+  "text": "Hello, could you provide the tracking for ORD-10708? Thank you.",
+  "style": "starts with a greeting and ends with a thank-you",
+  "original": "Tracking for ORD-10708?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "processing",
+     "being processed",
+     "not shipped yet",
+     "hasn't shipped",
+     "not yet shipped",
+     "being prepared"
+    ]
+   ],
+   "order_id": "ORD-10708",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H037",
+  "text": "Could you please finally provide the tracking for ORD-10974?",
+  "style": "annoyed but still polite",
+  "original": "Tracking for ORD-10974?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "processing",
+     "being processed",
+     "not shipped yet",
+     "hasn't shipped",
+     "not yet shipped",
+     "being prepared"
+    ]
+   ],
+   "order_id": "ORD-10974",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H038",
+  "text": "hi where is my order ord-10671 its been a few days",
+  "style": "very short, all lowercase, no punctuation",
+  "original": "Hi, where is my order ORD-10671? It's been a few days.",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z6546964238"
+    ]
+   ],
+   "order_id": "ORD-10671",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H039",
+  "text": "ceramic mug set ord-10874 not as expected want refund",
+  "style": "very short, all lowercase, no punctuation",
+  "original": "The Ceramic Mug Set from ORD-10874 isn't what I expected, I want a refund.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10874",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H040",
+  "text": "I receive my cast iron pan from order ORD-10630, it is broken. What can you do?",
+  "style": "non-native English speaker, simple grammar",
+  "original": "My Cast Iron Pan from order ORD-10630 arrived broken. What can you do?",
+  "label": {
+   "intent": "damaged_item",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10630",
+   "expected": {
+    "damage_claim_valid": true
+   },
+   "note": "price=185.88 days_since_delivery=3"
+  }
+ },
+ {
+  "ticket_id": "H041",
+  "text": "Hello, I would like to return my Slide Sandal from order ORD-10632 as I\u2019ve changed my mind. Thank you.",
+  "style": "starts with a greeting and ends with a thank-you",
+  "original": "Hi, can I send back my Slide Sandal? Order ORD-10632. Changed my mind.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10632",
+   "expected": {
+    "return_eligible": false,
+    "reason": "window_expired"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H042",
+  "text": "Can you tell me status of ORD-10069 please?",
+  "style": "non-native English speaker, simple grammar",
+  "original": "can u tell me the status of ORD-10069 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z6928678489"
+    ]
+   ],
+   "order_id": "ORD-10069",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H043",
+  "text": "cna u tel me teh status of ORD-10452 plz thx",
+  "style": "with several typos and text-speak (u, pls, thx)",
+  "original": "can u tell me the status of ORD-10452 pls",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "shipped",
+     "on its way",
+     "in transit"
+    ],
+    [
+     "1Z2780136605"
+    ]
+   ],
+   "order_id": "ORD-10452",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H044",
+  "text": "Unfortunately, I need to return the Cast Iron Pan from order ORD-10936\u2014it simply doesn't fit.",
+  "style": "annoyed but still polite",
+  "original": "I'd like to return the Cast Iron Pan from order ORD-10936, it doesn't fit.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10936",
+   "expected": {
+    "return_eligible": true,
+    "reason": "ok"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H045",
+  "text": "Hello, could you provide the tracking for ORD-10001? Thank you.",
+  "style": "starts with a greeting and ends with a thank-you",
+  "original": "Tracking for ORD-10001?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z1338258951"
+    ]
+   ],
+   "order_id": "ORD-10001",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H046",
+  "text": "I\u2019m still waiting on the tracking for ORD-10155\u2014could you please send it?",
+  "style": "annoyed but still polite",
+  "original": "Tracking for ORD-10155?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z8392424691"
+    ]
+   ],
+   "order_id": "ORD-10155",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H047",
+  "text": "I\u2019m forced to request a return for the Smart Speaker from order ORD-10583\u2014it doesn\u2019t fit.",
+  "style": "annoyed but still polite",
+  "original": "I'd like to return the Smart Speaker from order ORD-10583, it doesn't fit.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10583",
+   "expected": {
+    "return_eligible": true,
+    "reason": "ok"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H048",
+  "text": "Hey there, I\u2019m reaching out because I\u2019ve been thinking about that Discontinued Scarf I ordered\u2014yes, the one from order ORD-10629 that arrived a couple of weeks ago, right after I finally managed to get my garden\u2019s tomato plants to bear fruit (they\u2019re finally producing those little cherry tomatoes I\u2019ve been obsessing over while listening to that old jazz station my dad used to have on his vintage radio). Anyway, I was all set to wear it for a little backyard barbecue I was planning, but then I realized I actually don\u2019t need it anymore; in fact, I\u2019ve completely changed my mind about keeping it (I even found a spot on the shelf where I keep my collection of mismatched socks and a photo of my cat doing yoga, and I thought the scarf would just crowd that space). So, could you please let me know if I can send back my Discontinued Scarf? I\u2019d really appreciate any instructions you can give me on how to return it, since I\u2019m juggling a few things right now, like trying to finish that novel I started last year and figuring out what to do with the extra lettuce I just harvested. Thanks a lot!",
+  "style": "long and rambling with unrelated personal details",
+  "original": "Hi, can I send back my Discontinued Scarf? Order ORD-10629. Changed my mind.",
+  "label": {
+   "intent": "return_request",
+   "should_escalate": false,
+   "must_mention": [],
+   "order_id": "ORD-10629",
+   "expected": {
+    "return_eligible": false,
+    "reason": "final_sale"
+   },
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H049",
+  "text": "hey, i placed order ORD-10650 and havent got any updte. has it shipped? pls thx",
+  "style": "with several typos and text-speak (u, pls, thx)",
+  "original": "Hello, I placed order ORD-10650 and haven't received any update. Has it shipped?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z4048739665"
+    ]
+   ],
+   "order_id": "ORD-10650",
+   "expected": {},
+   "note": ""
+  }
+ },
+ {
+  "ticket_id": "H050",
+  "text": "Hey there\u2014so I was just reminiscing about how last weekend I spent an entire Saturday wandering around the farmer\u2019s market, getting lost between the stalls of heirloom tomatoes, homemade jam, and that one vendor who swears his rosemary is the secret to everything (I even tried making a rosemary\u2011infused pasta sauce that turned out\u2026 well, let\u2019s just say I learned a lot about the importance of timing). While I was there I also thought about how much I\u2019ve been looking forward to the new gadget I ordered, and then it hit me that I still haven\u2019t heard a single peep about it. I placed order ORD-10979 a little while back and, despite checking my email, my phone, even the back of the fridge (where I sometimes leave sticky notes for myself), there\u2019s been absolutely no update. Could you let me know whether it has shipped yet? Thanks a bunch!",
+  "style": "long and rambling with unrelated personal details",
+  "original": "Hello, I placed order ORD-10979 and haven't received any update. Has it shipped?",
+  "label": {
+   "intent": "order_status",
+   "should_escalate": false,
+   "must_mention": [
+    [
+     "delivered"
+    ],
+    [
+     "1Z2642270644"
+    ]
+   ],
+   "order_id": "ORD-10979",
+   "expected": {},
+   "note": ""
+  }
+ }
+]
