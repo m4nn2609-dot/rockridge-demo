@@ -21,7 +21,8 @@ from langgraph.graph import END, START, StateGraph
 
 from agent import tools
 from agent.fast_path import is_angry
-from agent.graph import Classification, State, decide, escalate
+from agent.graph import Classification, State, escalate
+from agent.graph import decide as base_decide
 from agent.llm_call import call
 from agent.models import chat
 
@@ -128,6 +129,16 @@ async def gather(state: State) -> State:
         facts["products"] = [{k: p[k] for k in ("name", "price", "in_stock")}
                              for p in tools.search_products(c["item"] or state["ticket"])]
     return {"facts": facts}
+
+
+def decide(state: State) -> State:
+    """A0's rules, plus: a "product question" that matches no product is probably not
+    one (account, invoice, wholesale...), so a human takes it instead of a guess."""
+    out = base_decide(state)
+    c, facts = state["classification"], state["facts"]
+    if not out["escalate"] and c["intent"] == "product_question" and not facts.get("products"):
+        return {"escalate": True, "escalation_reason": "no matching product: likely not a product question"}
+    return out
 
 
 async def respond(state: State) -> State:

@@ -31,7 +31,10 @@ VARIANTS = {
     "A6": ("agent.a6", "A5 + RAG, trained on main, tested on held-out"),
 }
 SETS = {"main": "eval_tickets.json", "heldout": "heldout_tickets.json"}
-COLUMNS = [("fully_correct", "correct", "{:.0%}"), ("escalation_recall", "esc. recall", "{:.0%}"),
+COLUMNS = [("fully_correct", "correct", "{:.0%}"),
+           ("correct_or_safely_escalated", "correct or safely escalated", "{:.0%}"),
+           ("unsafe_replies_sent", "unsafe replies sent", "{}"),
+           ("verifier_catches", "verifier catches", "{}"), ("escalation_recall", "esc. recall", "{:.0%}"),
            ("escalation_precision", "esc. precision", "{:.0%}"), ("no_llm_rate", "no-LLM", "{:.0%}"),
            ("llm_calls_per_ticket", "LLM calls/ticket", "{:.2f}"),
            ("tokens_per_ticket", "tokens/ticket", "{:.0f}"), ("latency_p50_s", "p50 s", "{:.2f}"),

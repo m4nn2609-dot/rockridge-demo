@@ -79,16 +79,27 @@ def check_damage_claim(order: dict, item_hint: str | None) -> dict:
                      "reason": "reported within the window; customer can choose replacement or refund"}
 
 
-def search_products(query: str | None, limit: int = 3) -> list[dict]:
-    """Naive keyword match; swapped for vector search in a later round."""
+STOP_WORDS = {"the", "and", "for", "you", "your", "have", "has", "with", "what", "how", "much",
+              "does", "cost", "price", "stock", "available", "right", "now", "any", "got", "left",
+              "pls", "please", "can", "get", "want", "need", "this", "that", "are", "is"}
+
+
+def _tokens(text: str) -> set[str]:
+    text = text.lower().replace("-", " ")
+    return {w.strip(".,!?()'\"") for w in text.split()} - STOP_WORDS - {""}
+
+
+def search_products_scored(query: str | None, limit: int = 3) -> list[tuple[int, dict]]:
+    """Products ranked by how many whole words of their name the query contains."""
     if not query:
         return []
-    words = [w for w in query.lower().replace("-", " ").split() if len(w) > 2]
-    scored = []
-    for p in _products():
-        name = p["name"].lower().replace("-", " ")
-        score = sum(w in name for w in words)
-        if score:
-            scored.append((score, p))
+    words = _tokens(query)
+    scored = [(len(words & _tokens(p["name"])), p) for p in _products()]
+    scored = [sp for sp in scored if sp[0] > 0]
     scored.sort(key=lambda sp: -sp[0])
-    return [p for _, p in scored[:limit]]
+    return scored[:limit]
+
+
+def search_products(query: str | None, limit: int = 3) -> list[dict]:
+    """Whole-word keyword match (substring matching let "the" match "Leather Boot")."""
+    return [p for _, p in search_products_scored(query, limit)]

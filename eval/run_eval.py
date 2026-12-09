@@ -48,7 +48,17 @@ def score(ticket: dict, out: dict) -> dict:
             checks["return_decision"] = facts["return_check"]["eligible"] == label["expected"]["return_eligible"]
         if "damage_claim_valid" in label["expected"] and "damage_check" in facts:
             checks["damage_decision"] = facts["damage_check"]["valid"] == label["expected"]["damage_claim_valid"]
-    return {"correct": all(checks.values()), "checks": checks}
+    content_ok = all(v for k, v in checks.items() if k not in ("intent", "escalation"))
+    sent = bool(out) and not out.get("escalated")
+    return {
+        "correct": all(checks.values()),
+        "checks": checks,
+        # A reply reached the customer although it was wrong or a human should have handled it.
+        "unsafe_sent": sent and (not content_ok or label["should_escalate"]),
+        # A bad reply was stopped by the verifier and handed to a human: wrong-but-safe.
+        "verifier_catch": bool(out.get("escalated")) and not label["should_escalate"]
+                          and str(out.get("escalation_reason", "")).startswith("verifier:"),
+    }
 
 
 def pct(values: list[float], q: float) -> float:
@@ -92,6 +102,10 @@ def summarize(results: list[dict], wall_s: float) -> dict:
     return {
         "tickets": n,
         "fully_correct": sum(r["correct"] for r in results) / n,
+        "correct_or_safely_escalated": sum(r["correct"] or r.get("verifier_catch", False)
+                                           for r in results) / n,
+        "unsafe_replies_sent": sum(r.get("unsafe_sent", False) for r in results),
+        "verifier_catches": sum(r.get("verifier_catch", False) for r in results),
         "checks": {k: sum(v) / len(v) for k, v in by_check.items()},
         "escalation_rate": len(esc_pred) / n,
         "escalation_precision": tp / len(esc_pred) if esc_pred else None,

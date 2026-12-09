@@ -24,8 +24,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.types import Command, interrupt
 
-from agent.graph import decide
-from agent.lean import (BASE_RULES, INTENT_RULES, POLICY_FOR_INTENT, RESPOND_MODEL, LeanState,
+from agent.lean import (BASE_RULES, decide, INTENT_RULES, POLICY_FOR_INTENT, RESPOND_MODEL, LeanState,
                         _policy_sections, _usage, _writer, classify, gather)
 from agent.llm_call import call
 from agent.verifier import verify as verify_reply

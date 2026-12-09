@@ -132,12 +132,19 @@ def _order_specialist(c: dict, ticket: str) -> tuple[str, dict, dict, list[dict]
 
 
 def _product_specialist(c: dict, ticket: str) -> tuple[str, dict, dict, list[dict]]:
-    found = tools.search_products(c.get("item") or ticket)
     exact = [p for p in tools._products() if p["name"].lower() in ticket.lower()]
-    p = exact[0] if len(exact) == 1 else (found[0] if len(found) == 1 else None)
-    if p is None:
+    scored = tools.search_products_scored(ticket) or tools.search_products_scored(c.get("item"))
+    if not exact and not scored:
+        # No product matches at all: probably not a product question (account, invoice,
+        # wholesale...). Guessing would answer the wrong question, so a human takes it.
+        return "no_product_match", {}, {}, []
+    if len(exact) == 1:
+        p = exact[0]
+    elif len(scored) == 1 or (len(scored) > 1 and scored[0][0] > scored[1][0]):
+        p = scored[0][1]  # one product matches clearly best
+    else:
         return ("product_unclear", {}, {"products": [{k: x[k] for k in ("name", "price", "in_stock")}
-                                                      for x in found]}, [])
+                                                      for _, x in scored]}, [])
     facts = {"products": [{k: p[k] for k in ("name", "price", "in_stock")}]}
     return ("product_in_stock" if p["in_stock"] else "product_out_of_stock",
             {"name": p["name"], "price": p["price"]}, facts, [])
@@ -152,6 +159,8 @@ def specialist(state: A5State) -> A5State:
         reason = "request outside what the agents handle"
     elif c["intent"] == "product_question":
         outcome, values, facts, actions = _product_specialist(c, state["ticket"])
+        if outcome == "no_product_match":
+            reason = "no matching product: likely not a product question"
     else:
         outcome, values, facts, actions = _order_specialist(c, state["ticket"])
 
