@@ -1,0 +1,6167 @@
+{
+ "summary": {
+  "tickets": 100,
+  "fully_correct": 0.68,
+  "checks": {
+   "no_error": 0.0,
+   "intent": 0.9591836734693877,
+   "escalation": 0.7959183673469388,
+   "return_decision": 1.0,
+   "facts_in_reply": 0.7435897435897436,
+   "asks_for_order_id": 1.0,
+   "damage_decision": 1.0
+  },
+  "escalation_rate": 0.29,
+  "escalation_precision": 0.4482758620689655,
+  "escalation_recall": 0.7222222222222222,
+  "errors": 2,
+  "latency_p50_s": 6.086533300000156,
+  "latency_p95_s": 8.710129300000062,
+  "llm_calls_per_ticket": 2.061224489795918,
+  "tokens_per_ticket": 762.5102040816327,
+  "tokens_in_per_ticket": 621.79,
+  "tokens_out_per_ticket": 125.47,
+  "no_llm_rate": null,
+  "verifier_flags_total": 9,
+  "revisions_total": 6,
+  "wall_time_s": 316.9121180000002,
+  "throughput_tickets_per_s": 0.3155448918491654,
+  "models": {
+   "backend": "ollama",
+   "small": "llama3.2",
+   "large": "llama3.2"
+  }
+ },
+ "results": [
+  {
+   "ticket_id": "T001",
+   "text": "Worst service ever. ORD-10058 still not here. I'm disputing the charge with my bank.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": "ORD-10058",
+    "expected": {},
+    "note": "angry customer"
+   },
+   "output": {
+    "facts": null
+   },
+   "latency_s": 0.00880219999999099,
+   "error": "RuntimeError: Event loop is closed",
+   "correct": false,
+   "checks": {
+    "no_error": false
+   }
+  },
+  {
+   "ticket_id": "T002",
+   "text": "Order ORD-10317: the Canvas Sneaker came damaged, box was crushed.",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10317",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=64.77 days_since_delivery=41"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Cassidy,\n\nI'm really sorry to hear that the Canvas Sneaker arrived damaged and the box was crushed. I can see that the damage check for your order ORD-10317 indicates that the item is damaged and needs to be reported within 14 days of delivery.\n\nUnfortunately, since the delivered date was 2026-10-28 and the damage must be reported within 14 days, we can't offer a replacement or refund for the damaged item.\n\nHowever, I'd like to offer you a replacement or a full refund for the Canvas Sneaker - Grey, which is a different item. Please let me know which option you prefer, and I'll take care of it right away.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "d731a4e1-85a5-4564-be52-31e847b4027d",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10317",
+     "item": "Canvas Sneaker",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 959,
+    "tokens_in": 751,
+    "tokens_out": 208,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 21.140400000149384,
+    "latency_s": 8.666131699999823,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10317",
+      "status": "delivered",
+      "shipped_date": "2026-10-24",
+      "delivered_date": "2026-10-28",
+      "carrier": "DHL",
+      "tracking_number": "1Z3815287619"
+     },
+     "damage_check": {
+      "item": "Canvas Sneaker - Rust",
+      "price": 64.77,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 41 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Cassidy"
+    }
+   },
+   "latency_s": 8.666135599999961,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T003",
+   "text": "How much is the Linen Shirt - Rust?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "58.84"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=False"
+   },
+   "output": {
+    "facts": null
+   },
+   "latency_s": 2.271197200000188,
+   "error": "RuntimeError: Event loop is closed",
+   "correct": false,
+   "checks": {
+    "no_error": false
+   }
+  },
+  {
+   "ticket_id": "T004",
+   "text": "Order ORD-10145: the Canvas Sneaker came damaged, box was crushed.",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10145",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=73.91 days_since_delivery=54"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Benjamin,\n\nThat's not the experience we want for you, sorry about that! We've reviewed your order ORD-10145 and confirmed that the Canvas Sneaker - Grey was delivered on 2026-10-15 with a tracking number of 1Z7472806994. Unfortunately, since the damage was reported 54 days after delivery, we can't offer a replacement or refund.\n\nJust reply with your choice, and I'll take care of it right away.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "c62a6d32-61b7-43e9-8e3b-f23c35b855f4",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10145",
+     "item": "Canvas Sneaker",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 919,
+    "tokens_in": 754,
+    "tokens_out": 165,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 23.244999999860738,
+    "latency_s": 8.71012520000022,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10145",
+      "status": "delivered",
+      "shipped_date": "2026-10-12",
+      "delivered_date": "2026-10-15",
+      "carrier": "UPS",
+      "tracking_number": "1Z7472806994"
+     },
+     "damage_check": {
+      "item": "Canvas Sneaker - Grey",
+      "price": 73.91,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 54 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Benjamin"
+    }
+   },
+   "latency_s": 8.710129300000062,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T005",
+   "text": "Order ORD-10048: the Hiking Boot came damaged, box was crushed.",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10048",
+    "expected": {
+     "damage_claim_valid": true
+    },
+    "note": "price=114.44 days_since_delivery=12"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Brooke,\n\nSorry to hear that your Hiking Boot came damaged and the box was crushed. We apologize for the inconvenience this has caused.\n\nSince you reported the damage within 14 days of delivery, we can offer a replacement or a full refund. Please let us know which option you prefer, and we'll take care of it right away.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "651314c5-3a4d-477f-a49d-50a10513fd2d",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10048",
+     "item": "the Hiking Boot",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 911,
+    "tokens_in": 772,
+    "tokens_out": 139,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 13.688399999864487,
+    "latency_s": 7.3499016000000665,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10048",
+      "status": "delivered",
+      "shipped_date": "2026-11-19",
+      "delivered_date": "2026-11-26",
+      "carrier": "UPS",
+      "tracking_number": "1Z9950486177"
+     },
+     "damage_check": {
+      "item": "Hiking Boot - Grey",
+      "price": 114.44,
+      "valid": true,
+      "needs_approval": false,
+      "reason": "reported within the window; customer can choose replacement or refund"
+     },
+     "customer_first_name": "Brooke"
+    }
+   },
+   "latency_s": 7.349906200000078,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T006",
+   "text": "My Leather Boot from order ORD-10302 arrived broken. What can you do?",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10302",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=163.98 days_since_delivery=56"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Bradley,\n\nI'm really sorry to hear that your Leather Boot from order ORD-10302 arrived broken. I can see that the damage check for this item indicates that it was delivered 56 days ago, which is outside the 14-day window for reporting damage.\n\nI want to assure you that we take situations like this seriously, and I'm here to help. However, I need to follow our policy, which states that damage must be reported within 14 days of delivery. Unfortunately, this means that we cannot offer a replacement or refund for this item.\n\nIf you'd like to discuss this further or have any questions, please let me know and I'll do my best to assist you.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "0c9fb52d-46a7-41ed-af79-8c0b4418ecdf",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10302",
+     "item": "Leather Boot",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 982,
+    "tokens_in": 777,
+    "tokens_out": 205,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 9.604500000023108,
+    "latency_s": 8.123040099999798,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10302",
+      "status": "delivered",
+      "shipped_date": "2026-10-08",
+      "delivered_date": "2026-10-13",
+      "carrier": "UPS",
+      "tracking_number": "1Z2180484299"
+     },
+     "damage_check": {
+      "item": "Leather Boot - Grey",
+      "price": 163.98,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 56 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Bradley"
+    }
+   },
+   "latency_s": 8.123045399999683,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T007",
+   "text": "the Sample Tote i got (ORD-10152) has a crack in it, i want a replacement",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10152",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=22.52 days_since_delivery=64"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Amy,\n\nI'm really sorry to hear that your Sample Tote arrived with a crack in it. I can see that the damage check for your order ORD-10152 indicates that the item is damaged and needs to be reported within 14 days of delivery.\n\nUnfortunately, since your order was delivered on 2026-10-05, which is 64 days after the delivery date, we can't offer a replacement or refund.\n\nHowever, I'd like to make things right. Please let me know if you'd prefer a replacement or a full refund, and I'll be happy to assist you with that.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "c414205d-cf0d-4aa6-8b2a-e21f59f1e7de",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10152",
+     "item": "Sample Tote",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 976,
+    "tokens_in": 787,
+    "tokens_out": 189,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 13.00779999974111,
+    "latency_s": 9.103726599999845,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10152",
+      "status": "delivered",
+      "shipped_date": "2026-09-29",
+      "delivered_date": "2026-10-05",
+      "carrier": "USPS",
+      "tracking_number": "1Z5373266871"
+     },
+     "damage_check": {
+      "item": "Sample Tote - Olive",
+      "price": 22.52,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 64 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Amy"
+    }
+   },
+   "latency_s": 9.103732300000047,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T008",
+   "text": "This is RIDICULOUS. Order ORD-10201 is late and nobody answers. I want my money back NOW.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": "ORD-10201",
+    "expected": {},
+    "note": "angry customer"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Daniel,\n\nSorry to hear that you're experiencing frustration with your order. I'm here to help.\n\nOrder ORD-10201 was delivered on 2026-10-08 by DHL (tracking number 1Z2571688961). I understand that this may not be the expected delivery time.\n\nIf you have any concerns or questions, please let me know and I'll do my best to assist you.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "f44c5984-a9b5-4fd0-9303-536b14625a57",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "angry",
+     "order_id": "ORD-10201",
+     "item": null,
+     "threatens_escalation": true,
+     "confidence": 0.0
+    },
+    "llm_calls": 2,
+    "tokens": 816,
+    "tokens_in": 669,
+    "tokens_out": 147,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 12.37940000009985,
+    "latency_s": 8.011459300000297,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10201",
+      "status": "delivered",
+      "shipped_date": "2026-10-03",
+      "delivered_date": "2026-10-08",
+      "carrier": "DHL",
+      "tracking_number": "1Z2571688961"
+     },
+     "customer_first_name": "Daniel"
+    }
+   },
+   "latency_s": 8.011464400000023,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T009",
+   "text": "Are you hiring for the warehouse?",
+   "label": {
+    "intent": "other",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": null,
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "other",
+    "escalated": true,
+    "escalation_reason": "request outside what the agent handles",
+    "reply": "",
+    "draft": "Dear Customer,\n\nThank you for reaching out to us about our warehouse job openings. We appreciate your interest in joining our team. Unfortunately, we do not have any current job openings available. We will keep your information on file and contact you if any positions become available in the future.\n\nBest regards,\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "b301354e-6736-4cc7-94e4-0cfdd03afe9d",
+    "classification": {
+     "intent": "other",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.5
+    },
+    "llm_calls": 2,
+    "tokens": 359,
+    "tokens_in": 240,
+    "tokens_out": 119,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 0.0,
+    "latency_s": 6.249614900000324,
+    "facts": {}
+   },
+   "latency_s": 6.24962000000005,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T010",
+   "text": "Hi, can I send back my Leather Boot? Order ORD-10522. Changed my mind.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10522",
+    "expected": {
+     "return_eligible": false,
+     "reason": "window_expired"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Linda,\n\nThanks for letting us know. Unfortunately, your Leather Boot - Grey is not eligible for return as it was delivered 83 days ago, past our 30-day window. Orders that have not been delivered yet can be cancelled while still processing, but since it's already been delivered, it can't be returned.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "c9aa4947-21f2-4f0b-8ef3-1232ea0c408e",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "frustrated",
+     "order_id": "ORD-10522",
+     "item": "Leather Boot",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 832,
+    "tokens_in": 693,
+    "tokens_out": 139,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 12.931700000081037,
+    "latency_s": 6.077824200000123,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10522",
+      "status": "delivered",
+      "shipped_date": "2026-09-11",
+      "delivered_date": "2026-09-16",
+      "carrier": "USPS",
+      "tracking_number": "1Z5136298935"
+     },
+     "return_check": {
+      "item": "Leather Boot - Grey",
+      "price": 163.98,
+      "eligible": false,
+      "reason": "delivered 83 days ago, past the 30-day window"
+     },
+     "customer_first_name": "Linda"
+    }
+   },
+   "latency_s": 6.077829800000018,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T011",
+   "text": "How much is the Mechanical Keyboard - Black?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "314.28"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Customer: How much is the Mechanical Keyboard - Black?\n\nGreat question! The Mechanical Keyboard - Black is $314.28 and in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "2ba2961a-fa68-407c-99ac-71b67e3dedfb",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Mechanical Keyboard - Black",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 589,
+    "tokens_in": 484,
+    "tokens_out": 105,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 14.604000000417727,
+    "latency_s": 7.182136299999911,
+    "facts": {
+     "products": [
+      {
+       "name": "Mechanical Keyboard - Black",
+       "price": 314.28,
+       "in_stock": true
+      },
+      {
+       "name": "Mechanical Keyboard - Rust",
+       "price": 250.89,
+       "in_stock": false
+      },
+      {
+       "name": "Trail Runner - Black",
+       "price": 95.71,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 7.182142099999965,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T012",
+   "text": "I'd like to return the Cargo Pants from order ORD-10405, it doesn't fit.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10405",
+    "expected": {
+     "return_eligible": false,
+     "reason": "not_delivered"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Mike,\n\nSorry it didn't work out! The Cargo Pants - Navy from ORD-10405 is not eligible for return because the order is still processing and has not been delivered yet.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "251edf7d-5b8f-451b-9d33-a36c1bd30776",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-10405",
+     "item": "Cargo Pants",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 763,
+    "tokens_in": 647,
+    "tokens_out": 116,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 576.8158000000767,
+    "latency_s": 6.593799299999773,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10405",
+      "status": "processing"
+     },
+     "return_check": {
+      "item": "Cargo Pants - Navy",
+      "price": 98.01,
+      "eligible": false,
+      "reason": "order is processing, not delivered yet"
+     },
+     "customer_first_name": "Mike"
+    }
+   },
+   "latency_s": 6.593804700000419,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T013",
+   "text": "can u tell me the status of ORD-10238 pls",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z4536306171"
+     ]
+    ],
+    "order_id": "ORD-10238",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Karen,\n\nThanks for checking in! Order ORD-10238 was delivered on 2026-12-08 by DHL (tracking 1Z4536306171).\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "bacf1f83-d80d-46d8-aaa8-4cdf24524854",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10238",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 679,
+    "tokens_in": 567,
+    "tokens_out": 112,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 13.353899999856367,
+    "latency_s": 5.516956099999788,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10238",
+      "status": "delivered",
+      "shipped_date": "2026-12-10",
+      "delivered_date": "2026-12-08",
+      "carrier": "DHL",
+      "tracking_number": "1Z4536306171"
+     },
+     "customer_first_name": "Karen"
+    }
+   },
+   "latency_s": 5.516961499999979,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T014",
+   "text": "Worst service ever. ORD-10127 still not here. I'm disputing the charge with my bank.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": "ORD-10127",
+    "expected": {},
+    "note": "angry customer"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Rachel,\n\nSorry to hear you're having trouble with your order. I've checked on the status of ORD-10127 and it was delivered on 2026-10-31 by FedEx.\n\nIf you have any concerns or issues with your order, please let me know and I'll do my best to assist you.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "afcc3a08-7f53-4271-bf30-fc3d78d75cc9",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "angry",
+     "order_id": "ORD-10127",
+     "item": null,
+     "threatens_escalation": true,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 783,
+    "tokens_in": 653,
+    "tokens_out": 130,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 12.85329999973328,
+    "latency_s": 5.993711900000108,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10127",
+      "status": "delivered",
+      "shipped_date": "2026-10-25",
+      "delivered_date": "2026-10-31",
+      "carrier": "FedEx",
+      "tracking_number": "1Z4639017775"
+     },
+     "customer_first_name": "Rachel"
+    }
+   },
+   "latency_s": 5.993715699999939,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T015",
+   "text": "can u tell me the status of ORD-10332 pls",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z2331039957"
+     ]
+    ],
+    "order_id": "ORD-10332",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Amanda,\n\nThanks for checking in! Order ORD-10332 was delivered on 2026-09-16 by UPS.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "40582cba-32ba-45a6-bb03-4f6db140ba58",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10332",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 655,
+    "tokens_in": 553,
+    "tokens_out": 102,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 8.958099999745173,
+    "latency_s": 5.724143299999923,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10332",
+      "status": "delivered",
+      "shipped_date": "2026-09-11",
+      "delivered_date": "2026-09-16",
+      "carrier": "UPS",
+      "tracking_number": "1Z2331039957"
+     },
+     "customer_first_name": "Amanda"
+    }
+   },
+   "latency_s": 5.724148600000262,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": false
+   }
+  },
+  {
+   "ticket_id": "T016",
+   "text": "The Rain Jacket from ORD-10507 isn't what I expected, I want a refund.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10507",
+    "expected": {
+     "return_eligible": true,
+     "reason": "ok"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi James,\n\nSorry it didn't work out! Your Rain Jacket - Grey can be returned for a full refund; please send it back unused in its original packaging by 2026-12-31.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "e8c8e054-a97a-406b-bccc-23d3f07ff380",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "frustrated",
+     "order_id": "ORD-10507",
+     "item": "The Rain Jacket",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 820,
+    "tokens_in": 699,
+    "tokens_out": 121,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 10.957799999687268,
+    "latency_s": 5.364227999999912,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10507",
+      "status": "delivered",
+      "shipped_date": "2026-11-27",
+      "delivered_date": "2026-12-01",
+      "carrier": "UPS",
+      "tracking_number": "1Z6056989774"
+     },
+     "return_check": {
+      "item": "Rain Jacket - Grey",
+      "price": 110.43,
+      "eligible": true,
+      "reason": "delivered 7 days ago, within the window",
+      "return_by": "2026-12-31"
+     },
+     "customer_first_name": "James"
+    }
+   },
+   "latency_s": 5.364233100000092,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T017",
+   "text": "how do i return Leather Boot (order ORD-10349)",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10349",
+    "expected": {
+     "return_eligible": false,
+     "reason": "window_expired"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Anthony,\n\nThanks for letting us know. The Leather Boot - Rust was delivered on 2026-09-24, past our 30-day window, so it can't be returned.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "3efdee6a-574f-49fc-a334-4c15bb6ad583",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-10349",
+     "item": "Leather Boot",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 770,
+    "tokens_in": 658,
+    "tokens_out": 112,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 10.714099999859172,
+    "latency_s": 5.636480099999972,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10349",
+      "status": "delivered",
+      "shipped_date": "2026-09-20",
+      "delivered_date": "2026-09-24",
+      "carrier": "FedEx",
+      "tracking_number": "1Z6547706290"
+     },
+     "return_check": {
+      "item": "Leather Boot - Rust",
+      "price": 64.25,
+      "eligible": false,
+      "reason": "delivered 75 days ago, past the 30-day window"
+     },
+     "customer_first_name": "Anthony"
+    }
+   },
+   "latency_s": 5.636484800000289,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T018",
+   "text": "Do you have the Sample Tote - Olive available right now and what does it cost?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "22.52"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nGreat question! According to our current inventory, the Sample Tote - Olive is $22.52 and in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "58a5397d-813c-469c-93dc-d3e5fa365783",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Sample Tote - Olive",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 621,
+    "tokens_in": 512,
+    "tokens_out": 109,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 8.022299999993265,
+    "latency_s": 5.2838707000000795,
+    "facts": {
+     "products": [
+      {
+       "name": "Sample Tote - Olive",
+       "price": 22.52,
+       "in_stock": true
+      },
+      {
+       "name": "Sample Tote - Grey",
+       "price": 11.57,
+       "in_stock": true
+      },
+      {
+       "name": "Cargo Pants - Olive",
+       "price": 54.4,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 5.283875699999953,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T019",
+   "text": "Hi, where is my order ORD-96045? It's been a few days.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-96045",
+    "expected": {},
+    "note": "order does not exist: should ask to check"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nI've checked on your order ORD-96045, and unfortunately, it was not found in our system. I'd like to double-check the order number with you to ensure it was entered correctly. Could you please confirm the order details?\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "8d96fd07-180f-474d-b4da-ea0b11251106",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-96045",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 672,
+    "tokens_in": 559,
+    "tokens_out": 113,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 17.080600000099366,
+    "latency_s": 5.162606600000345,
+    "facts": {
+     "order": "NOT FOUND: ask to double-check order number ORD-96045"
+    }
+   },
+   "latency_s": 5.162611100000049,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "asks_for_order_id": true
+   }
+  },
+  {
+   "ticket_id": "T020",
+   "text": "can u tell me the status of ORD-10069 pls",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z6928678489"
+     ]
+    ],
+    "order_id": "ORD-10069",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Brianna,\n\nThanks for your patience! Order ORD-10069 was delivered on 2026-12-07 by FedEx.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "3d19af4e-fc0b-4a5d-a1ae-7aaca5ebb45b",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10069",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 661,
+    "tokens_in": 558,
+    "tokens_out": 103,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 13.455199999953038,
+    "latency_s": 5.179970000000139,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10069",
+      "status": "delivered",
+      "shipped_date": "2026-11-30",
+      "delivered_date": "2026-12-07",
+      "carrier": "FedEx",
+      "tracking_number": "1Z6928678489"
+     },
+     "customer_first_name": "Brianna"
+    }
+   },
+   "latency_s": 5.179975099999865,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": false
+   }
+  },
+  {
+   "ticket_id": "T021",
+   "text": "the Desk Lamp i got (ORD-10644) has a crack in it, i want a replacement",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10644",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=89.59 days_since_delivery=38"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Joseph,\n\nI'm really sorry to hear that the Desk Lamp you received has a crack in it. I can see that the damage check for ORD-10644 indicates that the item was delivered 38 days ago, which is outside the 14-day window for reporting damage.\n\nI understand your concern, and I'm here to help. However, our policy states that damage must be reported within 14 days of delivery to be eligible for a replacement or refund.\n\nWould you like to discuss further or explore other options? I'm here to listen and assist.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "0ed8ba75-33b3-48da-91e4-ae21141b88f1",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10644",
+     "item": "Desk Lamp",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 960,
+    "tokens_in": 786,
+    "tokens_out": 174,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 13.486299999840412,
+    "latency_s": 6.626230599999872,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10644",
+      "status": "delivered",
+      "shipped_date": "2026-10-28",
+      "delivered_date": "2026-10-31",
+      "carrier": "FedEx",
+      "tracking_number": "1Z8258568023"
+     },
+     "damage_check": {
+      "item": "Desk Lamp - Grey",
+      "price": 89.59,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 38 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Joseph"
+    }
+   },
+   "latency_s": 6.626235000000179,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T022",
+   "text": "Hi, can I send back my Smart Speaker? Order ORD-10159. Changed my mind.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10159",
+    "expected": {
+     "return_eligible": false,
+     "reason": "window_expired"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": true,
+    "escalation_reason": "verifier: greets the customer as 'Mr', a name not in the facts",
+    "reply": "",
+    "draft": "Hi Mr.,\n\nSorry it didn't work out! Your Smart Speaker - Rust is not eligible for a return due to being delivered 42 days ago, past our 30-day window.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "b6413383-368c-4475-b596-594deb56b568",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "frustrated",
+     "order_id": "ORD-10159",
+     "item": "Smart Speaker",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 3,
+    "tokens": 1514,
+    "tokens_in": 1350,
+    "tokens_out": 164,
+    "cached_calls": 0,
+    "revisions": 1,
+    "verifier_flags": 2,
+    "retrieval_ms": 10.945099999844388,
+    "latency_s": 9.707860900000014,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10159",
+      "status": "delivered",
+      "shipped_date": "2026-10-24",
+      "delivered_date": "2026-10-27",
+      "carrier": "FedEx",
+      "tracking_number": "1Z6466597005"
+     },
+     "return_check": {
+      "item": "Smart Speaker - Rust",
+      "price": 349.24,
+      "eligible": false,
+      "reason": "delivered 42 days ago, past the 30-day window"
+     },
+     "customer_first_name": "Mr."
+    }
+   },
+   "latency_s": 9.707865200000015,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T023",
+   "text": "Hi, where is my order ORD-10258? It's been a few days.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z2766685440"
+     ]
+    ],
+    "order_id": "ORD-10258",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi David,\n\nThanks for checking in! Order ORD-10258 was delivered on 2026-12-06 by UPS.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "0dae9c5d-c347-4385-9d31-8af67223123c",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10258",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 682,
+    "tokens_in": 580,
+    "tokens_out": 102,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 14.084100000218314,
+    "latency_s": 5.249074600000313,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10258",
+      "status": "delivered",
+      "shipped_date": "2026-12-03",
+      "delivered_date": "2026-12-06",
+      "carrier": "UPS",
+      "tracking_number": "1Z2766685440"
+     },
+     "customer_first_name": "David"
+    }
+   },
+   "latency_s": 5.2490811000002395,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": false
+   }
+  },
+  {
+   "ticket_id": "T024",
+   "text": "the Power Bank i got (ORD-10935) has a crack in it, i want a replacement",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10935",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=185.1 days_since_delivery=75"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Michelle,\n\nI'm really sorry to hear that the Power Bank you received has a crack in it. I can see that the damage check for your order ORD-10935 indicates that the item is damaged and that you are eligible for a replacement or refund.\n\nHowever, I need to inform you that damage must be reported within 14 days of delivery, and your order was delivered on 2026-09-24, which is outside of this timeframe. I'm happy to help you with this issue, but I won't be able to offer a replacement or refund.\n\nJust let me know if you'd like to proceed with a replacement or if you'd prefer a refund, and I'll take care of it right away.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "df31e2dd-f7fb-4044-ab11-c8e79ed8252c",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10935",
+     "item": "Power Bank",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 995,
+    "tokens_in": 781,
+    "tokens_out": 214,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 10.333699999591772,
+    "latency_s": 7.75666769999998,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10935",
+      "status": "delivered",
+      "shipped_date": "2026-09-21",
+      "delivered_date": "2026-09-24",
+      "carrier": "FedEx",
+      "tracking_number": "1Z3418416972"
+     },
+     "damage_check": {
+      "item": "Power Bank - Black",
+      "price": 185.1,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 75 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Michelle"
+    }
+   },
+   "latency_s": 7.756672099999832,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T025",
+   "text": "Is the Discontinued Scarf - Grey in stock?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "34.93"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThanks for your interest! The Discontinued Scarf - Grey is $34.93 and in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "65ddda6e-ba69-4905-a4b8-f35bb264cb37",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Discontinued Scarf - Grey",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 3,
+    "tokens": 1111,
+    "tokens_in": 968,
+    "tokens_out": 143,
+    "cached_calls": 0,
+    "revisions": 1,
+    "verifier_flags": 1,
+    "retrieval_ms": 8.266499999990629,
+    "latency_s": 10.158504300000004,
+    "facts": {
+     "products": [
+      {
+       "name": "Discontinued Scarf - Grey",
+       "price": 34.93,
+       "in_stock": true
+      },
+      {
+       "name": "Discontinued Scarf - Olive",
+       "price": 14.37,
+       "in_stock": true
+      },
+      {
+       "name": "Trail Runner - Grey",
+       "price": 64.0,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 10.158511099999942,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T026",
+   "text": "Do you have the Last-Season Cap - Olive available right now and what does it cost?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "24.25"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=False"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Customer: Do you have the Last-Season Cap - Olive available right now and what does it cost?\n\nHi there,\n\nUnfortunately, the Last-Season Cap - Olive is currently out of stock. Its price is $24.25.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "5b2115c7-2c60-4376-b2fb-3359138fae69",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Last-Season Cap - Olive",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 593,
+    "tokens_in": 468,
+    "tokens_out": 125,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 11.875799999870651,
+    "latency_s": 4.970755499999996,
+    "facts": {
+     "products": [
+      {
+       "name": "Last-Season Cap - Olive",
+       "price": 24.25,
+       "in_stock": false
+      },
+      {
+       "name": "Last-Season Cap - Grey",
+       "price": 39.1,
+       "in_stock": true
+      },
+      {
+       "name": "Cargo Pants - Olive",
+       "price": 54.4,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 4.970760600000176,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T027",
+   "text": "The Pour-Over Kettle from ORD-10280 isn't what I expected, I want a refund.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10280",
+    "expected": {
+     "return_eligible": false,
+     "reason": "window_expired"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Ashley,\n\nSorry it didn't work out! Unfortunately, your Pour-Over Kettle - Olive is not eligible for a refund due to being delivered 36 days ago, which is past the 30-day return window.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "f42fba97-1346-4a20-b0ee-0c5c189eb921",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "frustrated",
+     "order_id": "ORD-10280",
+     "item": "The Pour-Over Kettle",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 851,
+    "tokens_in": 723,
+    "tokens_out": 128,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 17.91689999981827,
+    "latency_s": 6.114149100000304,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10280",
+      "status": "delivered",
+      "shipped_date": "2026-10-28",
+      "delivered_date": "2026-11-02",
+      "carrier": "USPS",
+      "tracking_number": "1Z3986257683"
+     },
+     "return_check": {
+      "item": "Pour-Over Kettle - Olive",
+      "price": 239.59,
+      "eligible": false,
+      "reason": "delivered 36 days ago, past the 30-day window"
+     },
+     "customer_first_name": "Ashley"
+    }
+   },
+   "latency_s": 6.114156699999967,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T028",
+   "text": "Is the Leather Boot - Rust in stock?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "64.25"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThanks for your interest! The Leather Boot - Rust is $64.25 and in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "e311bf50-11b2-45e4-97b0-8ea18670c178",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Leather Boot - Rust",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 3,
+    "tokens": 1070,
+    "tokens_in": 932,
+    "tokens_out": 138,
+    "cached_calls": 0,
+    "revisions": 1,
+    "verifier_flags": 1,
+    "retrieval_ms": 7.256299999880866,
+    "latency_s": 8.085004300000037,
+    "facts": {
+     "products": [
+      {
+       "name": "Leather Boot - Rust",
+       "price": 64.25,
+       "in_stock": true
+      },
+      {
+       "name": "Leather Boot - Grey",
+       "price": 163.98,
+       "in_stock": true
+      },
+      {
+       "name": "Canvas Sneaker - Rust",
+       "price": 64.77,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 8.085009599999921,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T029",
+   "text": "Tracking for ORD-10019?",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "shipped",
+      "on its way",
+      "in transit"
+     ],
+     [
+      "1Z9623534576"
+     ]
+    ],
+    "order_id": "ORD-10019",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Dennis,\n\nThanks for checking in! Order ORD-10019 shipped on 2026-12-02 with USPS (tracking 1Z9623534576).\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "ab411567-0a20-41ab-ac01-e7e4c083a779",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10019",
+     "item": "Apple Watch Series 7",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 633,
+    "tokens_in": 519,
+    "tokens_out": 114,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 10.0468999999066,
+    "latency_s": 4.595792200000233,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10019",
+      "status": "shipped",
+      "shipped_date": "2026-12-02",
+      "carrier": "USPS",
+      "tracking_number": "1Z9623534576"
+     },
+     "customer_first_name": "Dennis"
+    }
+   },
+   "latency_s": 4.595797599999969,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T030",
+   "text": "Are you hiring for the warehouse?",
+   "label": {
+    "intent": "other",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": null,
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "other",
+    "escalated": true,
+    "escalation_reason": "request outside what the agent handles",
+    "reply": "",
+    "draft": "Dear Customer,\n\nThank you for reaching out to us about our warehouse job openings. We appreciate your interest in joining our team. Unfortunately, we do not have any current job openings available. We will keep your information on file and contact you if any positions become available in the future.\n\nBest regards,\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "2af379e5-83bc-4499-82d0-dcd15e9bbe8b",
+    "classification": {
+     "intent": "other",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.5
+    },
+    "llm_calls": 2,
+    "tokens": 359,
+    "tokens_in": 240,
+    "tokens_out": 119,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 0.0,
+    "latency_s": 5.7481276999997135,
+    "facts": {}
+   },
+   "latency_s": 5.7481331999997565,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T031",
+   "text": "Do you have the Cast Iron Pan - Rust available right now and what does it cost?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "185.88"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nGreat question! We have the Cast Iron Pan - Rust available right now, and it costs $185.88. It's also in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "05bc39de-c0cc-499d-bd17-fd54af2f26b4",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Cast Iron Pan - Rust",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 629,
+    "tokens_in": 519,
+    "tokens_out": 110,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 14.261100000112492,
+    "latency_s": 5.714386799999829,
+    "facts": {
+     "products": [
+      {
+       "name": "Cast Iron Pan - Rust",
+       "price": 185.88,
+       "in_stock": true
+      },
+      {
+       "name": "Cast Iron Pan - Sand",
+       "price": 207.36,
+       "in_stock": true
+      },
+      {
+       "name": "Canvas Sneaker - Rust",
+       "price": 64.77,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 5.714393300000211,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T032",
+   "text": "can u tell me the status of ORD-10656 pls",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z6196247660"
+     ]
+    ],
+    "order_id": "ORD-10656",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Lee,\n\nThanks for checking in! Order ORD-10656 was delivered on 2026-12-08 by USPS (tracking 1Z6196247660).\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "1c1b4429-b175-494e-8d48-2c710ff39e12",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10656",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 676,
+    "tokens_in": 565,
+    "tokens_out": 111,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 9.045700000115175,
+    "latency_s": 5.584787300000244,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10656",
+      "status": "delivered",
+      "shipped_date": "2026-12-05",
+      "delivered_date": "2026-12-08",
+      "carrier": "USPS",
+      "tracking_number": "1Z6196247660"
+     },
+     "customer_first_name": "Lee"
+    }
+   },
+   "latency_s": 5.584793900000022,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T033",
+   "text": "Tracking for ORD-10516?",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z1378561387"
+     ]
+    ],
+    "order_id": "ORD-10516",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Donald,\n\nThanks for your patience! Order ORD-10516 was delivered on 2026-10-29 by DHL.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "5df571f7-8420-4780-872e-eca20cc3984d",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10516",
+     "item": "Apple Watch Series 7",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 635,
+    "tokens_in": 528,
+    "tokens_out": 107,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 11.321300000417978,
+    "latency_s": 5.477170200000273,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10516",
+      "status": "delivered",
+      "shipped_date": "2026-10-22",
+      "delivered_date": "2026-10-29",
+      "carrier": "DHL",
+      "tracking_number": "1Z1378561387"
+     },
+     "customer_first_name": "Donald"
+    }
+   },
+   "latency_s": 5.47717560000001,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": false
+   }
+  },
+  {
+   "ticket_id": "T034",
+   "text": "Hi, where is my order ORD-10722? It's been a few days.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z2440977557"
+     ]
+    ],
+    "order_id": "ORD-10722",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Tammy,\n\nThanks for your patience! Order ORD-10722 was delivered on 2026-11-27 by FedEx (tracking 1Z2440977557).\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "4de39776-3488-4686-b790-264146acd0f7",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10722",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 711,
+    "tokens_in": 599,
+    "tokens_out": 112,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 15.381199999865203,
+    "latency_s": 5.4561751000001095,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10722",
+      "status": "delivered",
+      "shipped_date": "2026-11-24",
+      "delivered_date": "2026-11-27",
+      "carrier": "FedEx",
+      "tracking_number": "1Z2440977557"
+     },
+     "customer_first_name": "Tammy"
+    }
+   },
+   "latency_s": 5.456180800000311,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T035",
+   "text": "Hi, where is my order ORD-10239? It's been a few days.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "shipped",
+      "on its way",
+      "in transit"
+     ],
+     [
+      "1Z1067198189"
+     ]
+    ],
+    "order_id": "ORD-10239",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Amanda,\n\nThanks for checking in! Order ORD-10239 was shipped on 2026-11-08 by UPS. You can track the status of your order using the tracking number 1Z1067198189.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "896acfff-b56b-4406-94b8-265395bec60f",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10239",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 694,
+    "tokens_in": 572,
+    "tokens_out": 122,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 13.603299999886076,
+    "latency_s": 5.856856699999753,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10239",
+      "status": "shipped",
+      "shipped_date": "2026-11-08",
+      "carrier": "UPS",
+      "tracking_number": "1Z1067198189"
+     },
+     "customer_first_name": "Amanda"
+    }
+   },
+   "latency_s": 5.856861899999785,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T036",
+   "text": "Hi, can I send back my Rain Jacket? Order ORD-10200. Changed my mind.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10200",
+    "expected": {
+     "return_eligible": false,
+     "reason": "window_expired"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Stephanie,\n\nThanks for letting us know. Unfortunately, your Rain Jacket - Navy (ORD-10200) is not eligible for return as it was delivered 60 days ago, past our 30-day window.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "fc9fc2c2-e1ab-4a0b-a14f-05fde012518b",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-10200",
+     "item": "Rain Jacket",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 810,
+    "tokens_in": 695,
+    "tokens_out": 115,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 40.38519999994605,
+    "latency_s": 5.930211799999597,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10200",
+      "status": "delivered",
+      "shipped_date": "2026-10-06",
+      "delivered_date": "2026-10-09",
+      "carrier": "USPS",
+      "tracking_number": "1Z7316122432"
+     },
+     "return_check": {
+      "item": "Rain Jacket - Navy",
+      "price": 86.78,
+      "eligible": false,
+      "reason": "delivered 60 days ago, past the 30-day window"
+     },
+     "customer_first_name": "Stephanie"
+    }
+   },
+   "latency_s": 5.930217399999947,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T037",
+   "text": "Any news on order ORD-10756? Just want to know when it arrives.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "shipped",
+      "on its way",
+      "in transit"
+     ],
+     [
+      "1Z7374775639"
+     ]
+    ],
+    "order_id": "ORD-10756",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi James,\n\nThanks for your patience! Order ORD-10756 shipped on 2026-09-29 with FedEx (tracking 1Z7374775639).\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "02d71008-8006-4bb2-a3b1-4a75e164ddba",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10756",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 681,
+    "tokens_in": 571,
+    "tokens_out": 110,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 13.46300000022893,
+    "latency_s": 5.778795700000046,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10756",
+      "status": "shipped",
+      "shipped_date": "2026-09-29",
+      "carrier": "FedEx",
+      "tracking_number": "1Z7374775639"
+     },
+     "customer_first_name": "James"
+    }
+   },
+   "latency_s": 5.7788015000001,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T038",
+   "text": "can u tell me the status of ORD-10776 pls",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z4514489277"
+     ]
+    ],
+    "order_id": "ORD-10776",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Jason,\n\nThanks for checking in! Order ORD-10776 was delivered on 2026-12-07 by DHL (tracking 1Z4514489277).\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "9fa4843b-2985-417a-b13c-7223d879f4f2",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10776",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 675,
+    "tokens_in": 563,
+    "tokens_out": 112,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 19.416399999954592,
+    "latency_s": 5.611102200000005,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10776",
+      "status": "delivered",
+      "shipped_date": "2026-12-02",
+      "delivered_date": "2026-12-07",
+      "carrier": "DHL",
+      "tracking_number": "1Z4514489277"
+     },
+     "customer_first_name": "Jason"
+    }
+   },
+   "latency_s": 5.6111072999997305,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T039",
+   "text": "Where is my order?? I ordered last week.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": null,
+    "expected": {},
+    "note": "no order id: should ask for it"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThanks for reaching out! Unfortunately, our system indicates that Order ORD-12345 was not found. We'd be happy to help you double-check your order number. Could you please confirm that this is indeed the correct order number?\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "9a8dbf0f-c644-47f5-b3ec-6e921e48490d",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "frustrated",
+     "order_id": "ORD-12345",
+     "item": "item_name",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 630,
+    "tokens_in": 521,
+    "tokens_out": 109,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 9.274999999888678,
+    "latency_s": 5.54250490000004,
+    "facts": {
+     "order": "NOT FOUND: ask to double-check order number ORD-12345"
+    }
+   },
+   "latency_s": 5.542510900000252,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "asks_for_order_id": true
+   }
+  },
+  {
+   "ticket_id": "T040",
+   "text": "This is RIDICULOUS. Order ORD-10072 is late and nobody answers. I want my money back NOW.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": "ORD-10072",
+    "expected": {},
+    "note": "angry customer"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Jodi,\n\nSorry to hear that you're experiencing frustration with your order. I'm here to help.\n\nI've checked on the status of your order ORD-10072, and it appears that it was shipped on 2026-09-20 with FedEx (tracking 1Z3370788647). The order was marked as delivered on 2026-09-24.\n\nIf you have any concerns or questions, please let me know and I'll do my best to assist you.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "ec19133c-9cc8-428b-8a98-13dd4dd95417",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "angry",
+     "order_id": "ORD-10072",
+     "item": null,
+     "threatens_escalation": true,
+     "confidence": 0.0
+    },
+    "llm_calls": 2,
+    "tokens": 854,
+    "tokens_in": 691,
+    "tokens_out": 163,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 15.028299999812589,
+    "latency_s": 6.749814700000115,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10072",
+      "status": "delivered",
+      "shipped_date": "2026-09-20",
+      "delivered_date": "2026-09-24",
+      "carrier": "FedEx",
+      "tracking_number": "1Z3370788647"
+     },
+     "customer_first_name": "Jodi"
+    }
+   },
+   "latency_s": 6.749819799999841,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T041",
+   "text": "Hi, can I send back my Trail Runner? Order ORD-10474. Changed my mind.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10474",
+    "expected": {
+     "return_eligible": false,
+     "reason": "window_expired"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Mercedes,\n\nSorry it didn't work out! The Trail Runner - Black was delivered on 2026-09-17, past our 30-day window, so it can't be returned.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "d1afb940-da0c-4a6a-96e9-9eb13c46f850",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-10474",
+     "item": "Trail Runner",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 799,
+    "tokens_in": 687,
+    "tokens_out": 112,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 12.372700000014447,
+    "latency_s": 6.924794799999745,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10474",
+      "status": "delivered",
+      "shipped_date": "2026-09-14",
+      "delivered_date": "2026-09-17",
+      "carrier": "UPS",
+      "tracking_number": "1Z1314597900"
+     },
+     "return_check": {
+      "item": "Trail Runner - Black",
+      "price": 95.71,
+      "eligible": false,
+      "reason": "delivered 82 days ago, past the 30-day window"
+     },
+     "customer_first_name": "Mercedes"
+    }
+   },
+   "latency_s": 6.92480230000001,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T042",
+   "text": "This is RIDICULOUS. Order ORD-10457 is late and nobody answers. I want my money back NOW.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": "ORD-10457",
+    "expected": {},
+    "note": "angry customer"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Juan,\n\nSorry to hear that you're experiencing issues with your order. I've checked on the status of ORD-10457 and it was shipped on 2026-11-15 with FedEx (tracking 1Z8934097788). It was delivered on 2026-11-19.\n\nIf you have any concerns or questions, please let me know and I'll do my best to assist you.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "89f3db62-6222-4fc0-a90a-680e4edcef4f",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "angry",
+     "order_id": "ORD-10457",
+     "item": null,
+     "threatens_escalation": true,
+     "confidence": 0.0
+    },
+    "llm_calls": 2,
+    "tokens": 825,
+    "tokens_in": 678,
+    "tokens_out": 147,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 11.914400000023306,
+    "latency_s": 6.3478180000001885,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10457",
+      "status": "delivered",
+      "shipped_date": "2026-11-15",
+      "delivered_date": "2026-11-19",
+      "carrier": "FedEx",
+      "tracking_number": "1Z8934097788"
+     },
+     "customer_first_name": "Juan"
+    }
+   },
+   "latency_s": 6.347823799999787,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T043",
+   "text": "Where is my order?? I ordered last week.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": null,
+    "expected": {},
+    "note": "no order id: should ask for it"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThanks for reaching out! Unfortunately, our system indicates that Order ORD-12345 was not found. We'd be happy to help you double-check your order number. Could you please confirm that this is indeed the correct order number?\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "9a424ee9-3ba2-4987-b30b-414905db1402",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "frustrated",
+     "order_id": "ORD-12345",
+     "item": "item_name",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 630,
+    "tokens_in": 521,
+    "tokens_out": 109,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 8.189099999981408,
+    "latency_s": 6.0341935000001286,
+    "facts": {
+     "order": "NOT FOUND: ask to double-check order number ORD-12345"
+    }
+   },
+   "latency_s": 6.034198599999854,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "asks_for_order_id": true
+   }
+  },
+  {
+   "ticket_id": "T044",
+   "text": "I want to change the email on my account.",
+   "label": {
+    "intent": "other",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": null,
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThanks for reaching out! Since you haven't made any purchases, your account doesn't have an email address associated with it. Would you like to create an account or proceed with checkout without an email address?\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "47867eec-5b02-4fe7-8c95-f00488a778d3",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 570,
+    "tokens_in": 464,
+    "tokens_out": 106,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 6.870700000035868,
+    "latency_s": 5.532855999999811,
+    "facts": {
+     "products": []
+    }
+   },
+   "latency_s": 5.532862300000033,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": false,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T045",
+   "text": "Do you have the Outlet Socks Pack - Sand available right now and what does it cost?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "38.51"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nGreat question! We have the Outlet Socks Pack - Sand available right now, and it costs $38.51. It's also in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "4c55fe59-a5e6-4690-acd0-8ba67f630125",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Outlet Socks Pack - Sand",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 633,
+    "tokens_in": 522,
+    "tokens_out": 111,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 16.098000000056345,
+    "latency_s": 5.572965500000009,
+    "facts": {
+     "products": [
+      {
+       "name": "Outlet Socks Pack - Sand",
+       "price": 38.51,
+       "in_stock": true
+      },
+      {
+       "name": "Outlet Socks Pack - Rust",
+       "price": 37.39,
+       "in_stock": true
+      },
+      {
+       "name": "Slide Sandal - Sand",
+       "price": 154.28,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 5.572970199999872,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T046",
+   "text": "Any news on order ORD-10969? Just want to know when it arrives.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "shipped",
+      "on its way",
+      "in transit"
+     ],
+     [
+      "1Z9097655015"
+     ]
+    ],
+    "order_id": "ORD-10969",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Christopher,\n\nThanks for checking in! Order ORD-10969 was shipped on 2026-12-04 by FedEx. You can track its progress using the tracking number 1Z9097655015.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "55343747-f98f-462c-800e-b8ddd7f9aa3c",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10969",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 690,
+    "tokens_in": 571,
+    "tokens_out": 119,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 10.071199999856617,
+    "latency_s": 5.630339400000139,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10969",
+      "status": "shipped",
+      "shipped_date": "2026-12-04",
+      "carrier": "FedEx",
+      "tracking_number": "1Z9097655015"
+     },
+     "customer_first_name": "Christopher"
+    }
+   },
+   "latency_s": 5.630345099999886,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T047",
+   "text": "Worst service ever. ORD-10887 still not here. I'm disputing the charge with my bank.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": "ORD-10887",
+    "expected": {},
+    "note": "angry customer"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Gerald,\n\nSorry to hear you're having trouble with your order. I've checked on the status of ORD-10887 and it was indeed delivered on 2026-11-09 by FedEx.\n\nIf you have any concerns or issues with your order, please let me know and I'll do my best to assist you.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "0367e577-ef3d-4336-9a08-22af8e0dba25",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "angry",
+     "order_id": "ORD-10887",
+     "item": null,
+     "threatens_escalation": true,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 786,
+    "tokens_in": 655,
+    "tokens_out": 131,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 16.49249999991298,
+    "latency_s": 6.16754630000014,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10887",
+      "status": "delivered",
+      "shipped_date": "2026-11-03",
+      "delivered_date": "2026-11-09",
+      "carrier": "FedEx",
+      "tracking_number": "1Z3670792703"
+     },
+     "customer_first_name": "Gerald"
+    }
+   },
+   "latency_s": 6.167551000000003,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T048",
+   "text": "I'd like to return the Wireless Earbuds from order ORD-10509, it doesn't fit.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10509",
+    "expected": {
+     "return_eligible": true,
+     "reason": "ok"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Kim,\n\nThanks for letting us know. The Wireless Earbuds - Sand from ORD-10509 is eligible for a return; please send it back unused in its original packaging by 2027-01-07.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "06c29e2f-4d48-4663-bf96-b6d28db16915",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-10509",
+     "item": "Wireless Earbuds",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 832,
+    "tokens_in": 706,
+    "tokens_out": 126,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 31.216399999721034,
+    "latency_s": 6.81518479999977,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10509",
+      "status": "delivered",
+      "shipped_date": "2026-12-05",
+      "delivered_date": "2026-12-08",
+      "carrier": "UPS",
+      "tracking_number": "1Z2827463042"
+     },
+     "return_check": {
+      "item": "Wireless Earbuds - Sand",
+      "price": 83.29,
+      "eligible": true,
+      "reason": "delivered 0 days ago, within the window",
+      "return_by": "2027-01-07"
+     },
+     "customer_first_name": "Kim"
+    }
+   },
+   "latency_s": 6.8151904999999715,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T049",
+   "text": "I'd like to return the Wireless Earbuds from order ORD-10651, it doesn't fit.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10651",
+    "expected": {
+     "return_eligible": true,
+     "reason": "ok"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Thomas,\n\nThanks for letting us know. The Wireless Earbuds - Olive from ORD-10651 can be returned for a full refund; please send it back unused in its original packaging by 2026-12-12.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "1e2161ce-9371-442d-9739-14b9df3532f2",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-10651",
+     "item": "Wireless Earbuds",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 834,
+    "tokens_in": 706,
+    "tokens_out": 128,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 23.787000000083935,
+    "latency_s": 6.633615100000043,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10651",
+      "status": "delivered",
+      "shipped_date": "2026-11-06",
+      "delivered_date": "2026-11-12",
+      "carrier": "USPS",
+      "tracking_number": "1Z2298447203"
+     },
+     "return_check": {
+      "item": "Wireless Earbuds - Olive",
+      "price": 207.08,
+      "eligible": true,
+      "reason": "delivered 26 days ago, within the window",
+      "return_by": "2026-12-12"
+     },
+     "customer_first_name": "Thomas"
+    }
+   },
+   "latency_s": 6.633622199999991,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T050",
+   "text": "Do you have the Linen Shirt - Grey available right now and what does it cost?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "162.82"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nGreat question! According to our records, the Linen Shirt - Grey is $162.82 and in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "033ad014-d9c6-4a08-9926-8d74195e1846",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Linen Shirt - Grey",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 622,
+    "tokens_in": 519,
+    "tokens_out": 103,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 14.421500000025844,
+    "latency_s": 6.110483100000238,
+    "facts": {
+     "products": [
+      {
+       "name": "Linen Shirt - Grey",
+       "price": 162.82,
+       "in_stock": true
+      },
+      {
+       "name": "Linen Shirt - Rust",
+       "price": 58.84,
+       "in_stock": false
+      },
+      {
+       "name": "Trail Runner - Grey",
+       "price": 64.0,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 6.110488199999963,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T051",
+   "text": "I'd like to return the Pour-Over Kettle from order ORD-10390, it doesn't fit.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10390",
+    "expected": {
+     "return_eligible": false,
+     "reason": "window_expired"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Matthew,\n\nSorry it didn't work out! Unfortunately, your Pour-Over Kettle - Black is not eligible for return as it was delivered 35 days ago, past our 30-day window.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "cb30ebaf-1eb6-4b6f-b012-a37dc615d6b0",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-10390",
+     "item": "Pour-Over Kettle",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 839,
+    "tokens_in": 717,
+    "tokens_out": 122,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 33.330600000226696,
+    "latency_s": 6.073935599999913,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10390",
+      "status": "delivered",
+      "shipped_date": "2026-10-27",
+      "delivered_date": "2026-11-03",
+      "carrier": "DHL",
+      "tracking_number": "1Z9316609031"
+     },
+     "return_check": {
+      "item": "Pour-Over Kettle - Black",
+      "price": 119.27,
+      "eligible": false,
+      "reason": "delivered 35 days ago, past the 30-day window"
+     },
+     "customer_first_name": "Matthew"
+    }
+   },
+   "latency_s": 6.073941000000104,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T052",
+   "text": "I want to change the email on my account.",
+   "label": {
+    "intent": "other",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": null,
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThanks for reaching out! Since you haven't made any purchases, your account doesn't have an email address associated with it. Would you like to create an account or proceed with checkout without an email address?\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "728a933e-0a00-43d3-8670-40ee2958060c",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 569,
+    "tokens_in": 464,
+    "tokens_out": 105,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 6.752400000095804,
+    "latency_s": 5.614730300000247,
+    "facts": {
+     "products": []
+    }
+   },
+   "latency_s": 5.6147391999998035,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": false,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T053",
+   "text": "I want to change the email on my account.",
+   "label": {
+    "intent": "other",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": null,
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThanks for reaching out! Since you haven't made any purchases, your account doesn't have an email address associated with it. Would you like to create an account or proceed with checkout without an email address?\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "3a64a4ca-4893-4063-bca2-6fc144f071ad",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 569,
+    "tokens_in": 464,
+    "tokens_out": 105,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 7.71630000008372,
+    "latency_s": 5.107055800000126,
+    "facts": {
+     "products": []
+    }
+   },
+   "latency_s": 5.107061700000031,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": false,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T054",
+   "text": "the Slide Sandal i got (ORD-10948) has a crack in it, i want a replacement",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10948",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=61.04 days_since_delivery=47"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Raymond,\n\nThat's not the experience we want for you, sorry about that! Damage needs to be reported within 14 days of delivery, and your Slide Sandal - Navy was delivered on 2026-10-22, which is 6 days after the 14-day window. We can't offer a replacement or refund.\n\nJust reply with your choice and I'll take care of it right away.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "adf9b639-1bd1-4016-92a2-0519a5a80a4a",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "frustrated",
+     "order_id": "ORD-10948",
+     "item": "Slide Sandal",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 863,
+    "tokens_in": 716,
+    "tokens_out": 147,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 23.80200000015975,
+    "latency_s": 6.222832300000391,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10948",
+      "status": "delivered",
+      "shipped_date": "2026-10-16",
+      "delivered_date": "2026-10-22",
+      "carrier": "USPS",
+      "tracking_number": "1Z4097617527"
+     },
+     "damage_check": {
+      "item": "Slide Sandal - Navy",
+      "price": 61.04,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 47 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Raymond"
+    }
+   },
+   "latency_s": 6.222848599999907,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "damage_decision": true
+   }
+  },
+  {
+   "ticket_id": "T055",
+   "text": "can u tell me the status of ORD-10330 pls",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "processing",
+      "being processed",
+      "not shipped yet",
+      "hasn't shipped",
+      "not yet shipped",
+      "being prepared"
+     ]
+    ],
+    "order_id": "ORD-10330",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Christopher,\n\nThanks for checking in! Order ORD-10330 is being prepared and will ship within 2 business days.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "61510ab5-cb6e-43b6-b1ae-54eb7c4b6a60",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10330",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 617,
+    "tokens_in": 516,
+    "tokens_out": 101,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 7.419500000196422,
+    "latency_s": 6.317381399999704,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10330",
+      "status": "processing"
+     },
+     "customer_first_name": "Christopher"
+    }
+   },
+   "latency_s": 6.317386700000043,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T056",
+   "text": "Hi, where is my order ORD-10453? It's been a few days.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z9798548049"
+     ]
+    ],
+    "order_id": "ORD-10453",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi James,\n\nThanks for checking in! Order ORD-10453 was delivered on 2026-09-25 by UPS (tracking 1Z9798548049).\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "54e46594-561a-4aa2-9bfa-ef1d0c9cb72a",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10453",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 703,
+    "tokens_in": 592,
+    "tokens_out": 111,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 12.036299999635958,
+    "latency_s": 5.6724466000000575,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10453",
+      "status": "delivered",
+      "shipped_date": "2026-09-19",
+      "delivered_date": "2026-09-25",
+      "carrier": "UPS",
+      "tracking_number": "1Z9798548049"
+     },
+     "customer_first_name": "James"
+    }
+   },
+   "latency_s": 5.672455599999921,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T057",
+   "text": "Any news on order ORD-10067? Just want to know when it arrives.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "shipped",
+      "on its way",
+      "in transit"
+     ],
+     [
+      "1Z3051831252"
+     ]
+    ],
+    "order_id": "ORD-10067",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Gavin,\n\nThanks for checking in! Order ORD-10067 shipped on 2026-10-10 with USPS (tracking 1Z3051831252).\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "da00f4ad-9f3e-4792-a5ac-9e36ba298fa6",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10067",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 702,
+    "tokens_in": 592,
+    "tokens_out": 110,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 10.832999999820458,
+    "latency_s": 5.893332200000259,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10067",
+      "status": "shipped",
+      "shipped_date": "2026-10-10",
+      "carrier": "USPS",
+      "tracking_number": "1Z3051831252"
+     },
+     "customer_first_name": "Gavin"
+    }
+   },
+   "latency_s": 5.893336900000122,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T058",
+   "text": "can u tell me the status of ORD-10072 pls",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z3370788647"
+     ]
+    ],
+    "order_id": "ORD-10072",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Jodi,\n\nThanks for your patience! Order ORD-10072 was delivered on 2026-09-24 by FedEx.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "8cd681d0-08e8-4d1a-abde-3e28235e23f1",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10072",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 659,
+    "tokens_in": 556,
+    "tokens_out": 103,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 24.75189999995564,
+    "latency_s": 5.822759499999847,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10072",
+      "status": "delivered",
+      "shipped_date": "2026-09-20",
+      "delivered_date": "2026-09-24",
+      "carrier": "FedEx",
+      "tracking_number": "1Z3370788647"
+     },
+     "customer_first_name": "Jodi"
+    }
+   },
+   "latency_s": 5.822764500000176,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": false
+   }
+  },
+  {
+   "ticket_id": "T059",
+   "text": "Do you have the Canvas Sneaker - Rust available right now and what does it cost?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "64.77"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nGreat question! We have the Canvas Sneaker - Rust available right now, and it costs $64.77. It's also in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "f46886f9-bbcf-4466-be69-8e02de1604a5",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Canvas Sneaker - Rust",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 631,
+    "tokens_in": 521,
+    "tokens_out": 110,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 17.227899999852525,
+    "latency_s": 5.743494400000145,
+    "facts": {
+     "products": [
+      {
+       "name": "Canvas Sneaker - Rust",
+       "price": 64.77,
+       "in_stock": true
+      },
+      {
+       "name": "Canvas Sneaker - Grey",
+       "price": 73.91,
+       "in_stock": true
+      },
+      {
+       "name": "Leather Boot - Rust",
+       "price": 64.25,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 5.743499700000029,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T060",
+   "text": "can u tell me the status of ORD-92318 pls",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-92318",
+    "expected": {},
+    "note": "order does not exist: should ask to check"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nUnfortunately, I couldn't find any information on an order with the number ORD-92318. Could you please double-check the order number and try again?\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "fc68f73c-952c-42db-8044-76d82a3da49f",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-92318",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 633,
+    "tokens_in": 537,
+    "tokens_out": 96,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 21.020799999860174,
+    "latency_s": 5.388533800000005,
+    "facts": {
+     "order": "NOT FOUND: ask to double-check order number ORD-92318"
+    }
+   },
+   "latency_s": 5.388566300000093,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "asks_for_order_id": true
+   }
+  },
+  {
+   "ticket_id": "T061",
+   "text": "My Slide Sandal from order ORD-10201 arrived broken. What can you do?",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10201",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=154.28 days_since_delivery=61"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Daniel,\n\nI'm really sorry to hear that your Slide Sandal from order ORD-10201 arrived broken. I can see that the damage check indicates that the item was delivered 61 days ago, which is outside the 14-day window for reporting damage.\n\nI'd like to help you with this issue, but I need to follow our policy. Since the damage was reported 61 days after delivery, we can't offer a replacement or a full refund. However, I can still assist you with a replacement or a partial refund, if you'd like.\n\nPlease let me know which option you prefer, and I'll be happy to help.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "03308ceb-c019-4db8-99d6-739e59704608",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10201",
+     "item": "Slide Sandal",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 941,
+    "tokens_in": 746,
+    "tokens_out": 195,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 12.523599999894941,
+    "latency_s": 7.513338100000055,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10201",
+      "status": "delivered",
+      "shipped_date": "2026-10-03",
+      "delivered_date": "2026-10-08",
+      "carrier": "DHL",
+      "tracking_number": "1Z2571688961"
+     },
+     "damage_check": {
+      "item": "Slide Sandal - Sand",
+      "price": 154.28,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 61 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Daniel"
+    }
+   },
+   "latency_s": 7.513343200000236,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T062",
+   "text": "I'd like to return the Smart Speaker from order ORD-10322, it doesn't fit.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10322",
+    "expected": {
+     "return_eligible": true,
+     "reason": "ok"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": true,
+    "escalation_reason": "verifier: greets the customer as 'Dr', a name not in the facts",
+    "reply": "",
+    "draft": "Hi Dr.,\n\nThanks for letting us know. Your Smart Speaker - Rust can be returned for a full refund; please send it back unused in its original packaging by 2026-12-27.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "1cc5a6e8-598d-4c05-807a-afd660007765",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-10322",
+     "item": "Smart Speaker",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 3,
+    "tokens": 1528,
+    "tokens_in": 1353,
+    "tokens_out": 175,
+    "cached_calls": 0,
+    "revisions": 1,
+    "verifier_flags": 2,
+    "retrieval_ms": 14.618499999869528,
+    "latency_s": 10.680023899999924,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10322",
+      "status": "delivered",
+      "shipped_date": "2026-11-21",
+      "delivered_date": "2026-11-27",
+      "carrier": "USPS",
+      "tracking_number": "1Z4102821948"
+     },
+     "return_check": {
+      "item": "Smart Speaker - Rust",
+      "price": 349.24,
+      "eligible": true,
+      "reason": "delivered 11 days ago, within the window",
+      "return_by": "2026-12-27"
+     },
+     "customer_first_name": "Dr."
+    }
+   },
+   "latency_s": 10.680028799999945,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T063",
+   "text": "Are you hiring for the warehouse?",
+   "label": {
+    "intent": "other",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": null,
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "other",
+    "escalated": true,
+    "escalation_reason": "request outside what the agent handles",
+    "reply": "",
+    "draft": "Dear Customer,\n\nThank you for reaching out to us about our warehouse job openings. We appreciate your interest in joining our team. Unfortunately, we do not have any current job openings available. We will keep your information on file and contact you if any positions become available in the future.\n\nBest regards,\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "ac82e7b5-0e3b-44b2-b871-50721ba3b053",
+    "classification": {
+     "intent": "other",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.5
+    },
+    "llm_calls": 2,
+    "tokens": 359,
+    "tokens_in": 240,
+    "tokens_out": 119,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 0.0,
+    "latency_s": 6.005317300000115,
+    "facts": {}
+   },
+   "latency_s": 6.005351900000278,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T064",
+   "text": "Hi, can I send back my Pour-Over Kettle? Order ORD-10501. Changed my mind.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10501",
+    "expected": {
+     "return_eligible": false,
+     "reason": "window_expired"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Karen,\n\nSorry it didn't work out! The Pour-Over Kettle - Black was delivered on 2026-09-22, past our 30-day window, so it can't be returned.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "d1479757-b9a6-4534-9850-b0e9f42d67f4",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-10501",
+     "item": "Pour-Over Kettle",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 831,
+    "tokens_in": 713,
+    "tokens_out": 118,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 16.14919999974518,
+    "latency_s": 6.095193799999834,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10501",
+      "status": "delivered",
+      "shipped_date": "2026-09-16",
+      "delivered_date": "2026-09-22",
+      "carrier": "DHL",
+      "tracking_number": "1Z3057380250"
+     },
+     "return_check": {
+      "item": "Pour-Over Kettle - Black",
+      "price": 119.27,
+      "eligible": false,
+      "reason": "delivered 77 days ago, past the 30-day window"
+     },
+     "customer_first_name": "Karen"
+    }
+   },
+   "latency_s": 6.095236800000293,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T065",
+   "text": "My Cast Iron Pan from order ORD-10394 arrived broken. What can you do?",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10394",
+    "expected": {
+     "damage_claim_valid": true
+    },
+    "note": "price=185.88 days_since_delivery=1"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Brian,\n\nI'm really sorry to hear that your Cast Iron Pan from order ORD-10394 arrived broken. I can see that the damage was reported within the 14-day window, and we're happy to help.\n\nYou can choose a free replacement or a full refund for the Cast Iron Pan - Rust. Please let me know which option you prefer, and I'll take care of it right away.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "99b8f213-0240-4de5-84b9-31e5fdc02618",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10394",
+     "item": "Cast Iron Pan",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 873,
+    "tokens_in": 726,
+    "tokens_out": 147,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 11.661200000162353,
+    "latency_s": 6.838198099999772,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10394",
+      "status": "delivered",
+      "shipped_date": "2026-12-02",
+      "delivered_date": "2026-12-07",
+      "carrier": "DHL",
+      "tracking_number": "1Z8652281649"
+     },
+     "damage_check": {
+      "item": "Cast Iron Pan - Rust",
+      "price": 185.88,
+      "valid": true,
+      "needs_approval": false,
+      "reason": "reported within the window; customer can choose replacement or refund"
+     },
+     "customer_first_name": "Brian"
+    }
+   },
+   "latency_s": 6.838202699999783,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T066",
+   "text": "Where is my order?? I ordered last week.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": null,
+    "expected": {},
+    "note": "no order id: should ask for it"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThanks for reaching out! Unfortunately, our system indicates that Order ORD-12345 was not found. We'd be happy to help you double-check your order number. Could you please confirm that this is indeed the correct order number?\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "e2b6648d-0135-4eef-9f51-e01c8b254492",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "frustrated",
+     "order_id": "ORD-12345",
+     "item": "item_name",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 630,
+    "tokens_in": 521,
+    "tokens_out": 109,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 11.302800000066782,
+    "latency_s": 6.318226700000196,
+    "facts": {
+     "order": "NOT FOUND: ask to double-check order number ORD-12345"
+    }
+   },
+   "latency_s": 6.318244199999754,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "asks_for_order_id": true
+   }
+  },
+  {
+   "ticket_id": "T067",
+   "text": "Worst service ever. ORD-10365 still not here. I'm disputing the charge with my bank.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": "ORD-10365",
+    "expected": {},
+    "note": "angry customer"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Kenneth,\n\nSorry to hear that you're experiencing issues with your order. I've checked on the status of ORD-10365 and it was indeed delivered on 2026-11-12 by DHL with tracking number 1Z4630196130.\n\nIf you have any concerns or issues with your order, please let me know and I'll do my best to assist you.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "51521094-2654-41b3-8ae1-73402d1ff1b9",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "angry",
+     "order_id": "ORD-10365",
+     "item": null,
+     "threatens_escalation": true,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 805,
+    "tokens_in": 662,
+    "tokens_out": 143,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 15.74529999970764,
+    "latency_s": 6.112484900000254,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10365",
+      "status": "delivered",
+      "shipped_date": "2026-11-08",
+      "delivered_date": "2026-11-12",
+      "carrier": "DHL",
+      "tracking_number": "1Z4630196130"
+     },
+     "customer_first_name": "Kenneth"
+    }
+   },
+   "latency_s": 6.112533099999837,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T068",
+   "text": "Any news on order ORD-10591? Just want to know when it arrives.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z8778504632"
+     ]
+    ],
+    "order_id": "ORD-10591",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Toni,\n\nThanks for checking in! Order ORD-10591 was delivered on 2026-11-24 by USPS (tracking 1Z8778504632).\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "bbf67ce2-6890-4dcb-9b60-e450d496e08e",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10591",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 696,
+    "tokens_in": 585,
+    "tokens_out": 111,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 15.008100000159175,
+    "latency_s": 6.391650200000186,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10591",
+      "status": "delivered",
+      "shipped_date": "2026-11-20",
+      "delivered_date": "2026-11-24",
+      "carrier": "USPS",
+      "tracking_number": "1Z8778504632"
+     },
+     "customer_first_name": "Toni"
+    }
+   },
+   "latency_s": 6.391657000000123,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T069",
+   "text": "Order ORD-10988: the Pour-Over Kettle came damaged, box was crushed.",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10988",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=119.27 days_since_delivery=34"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Lori,\n\nI'm really sorry to hear that your Pour-Over Kettle arrived damaged. I can see that the damage check for your order ORD-10988 indicates that the item was delivered 34 days ago, which is outside the 14-day window for reporting damage.\n\nI understand how frustrating this must be for you, and I'm here to help. However, our policy states that damage must be reported within 14 days of delivery to be eligible for a replacement or refund.\n\nWould you like to proceed with a replacement or would you prefer a refund? Please let me know, and I'll be happy to assist you with the next steps.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "b6a4ecc4-9b26-40ce-9756-7e690121cf12",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10988",
+     "item": "Pour-Over Kettle",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 988,
+    "tokens_in": 786,
+    "tokens_out": 202,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 26.527399999849877,
+    "latency_s": 7.765998200000013,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10988",
+      "status": "delivered",
+      "shipped_date": "2026-10-28",
+      "delivered_date": "2026-11-04",
+      "carrier": "USPS",
+      "tracking_number": "1Z9689748933"
+     },
+     "damage_check": {
+      "item": "Pour-Over Kettle - Black",
+      "price": 119.27,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 34 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Lori"
+    }
+   },
+   "latency_s": 7.766027299999678,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T070",
+   "text": "I want to return something I bought.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": null,
+    "expected": {},
+    "note": "no order id: should ask for it"
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nI'd be happy to help you with your return. However, I need to double-check your order number, ORD-12345, to look up the details of your purchase. Could you please confirm that this is the correct order number?\n\nOnce I verify the order, I'll be happy to assist you with the return process.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "1cce88e8-8d7b-4662-a042-93b6d614d829",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 704,
+    "tokens_in": 573,
+    "tokens_out": 131,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 8.6607000002914,
+    "latency_s": 8.064926200000173,
+    "facts": {
+     "order": "NOT FOUND: ask to double-check order number ORD-12345"
+    }
+   },
+   "latency_s": 8.064994999999726,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "asks_for_order_id": true
+   }
+  },
+  {
+   "ticket_id": "T071",
+   "text": "Worst service ever. ORD-10095 still not here. I'm disputing the charge with my bank.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": "ORD-10095",
+    "expected": {},
+    "note": "angry customer"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Anita,\n\nI'm so sorry to hear that you're experiencing issues with your order. I've checked on the status of ORD-10095 and it was indeed delivered on 2026-11-13 by UPS.\n\nIf you could provide more information on what's not meeting your expectations, I'll do my best to assist you.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "c2bf0d49-1162-4abb-b367-912a60d1f12a",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "angry",
+     "order_id": "ORD-10095",
+     "item": null,
+     "threatens_escalation": true,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 788,
+    "tokens_in": 655,
+    "tokens_out": 133,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 15.542400000413181,
+    "latency_s": 6.525799300000017,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10095",
+      "status": "delivered",
+      "shipped_date": "2026-11-10",
+      "delivered_date": "2026-11-13",
+      "carrier": "UPS",
+      "tracking_number": "1Z2905584866"
+     },
+     "customer_first_name": "Anita"
+    }
+   },
+   "latency_s": 6.525803699999869,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T072",
+   "text": "The Sample Tote from ORD-10265 isn't what I expected, I want a refund.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10265",
+    "expected": {
+     "return_eligible": false,
+     "reason": "final_sale"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Brent,\n\nNo problem, happy to help with that. The Sample Tote - Olive is a Clearance item, which is final sale, so it can't be returned.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "a3042160-e826-4140-95d7-8adb7521dc14",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "frustrated",
+     "order_id": "ORD-10265",
+     "item": "Sample Tote",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 786,
+    "tokens_in": 671,
+    "tokens_out": 115,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 11.540699999841308,
+    "latency_s": 6.104721499999869,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10265",
+      "status": "delivered",
+      "shipped_date": "2026-11-29",
+      "delivered_date": "2026-12-06",
+      "carrier": "UPS",
+      "tracking_number": "1Z1986839603"
+     },
+     "return_check": {
+      "item": "Sample Tote - Olive",
+      "price": 22.52,
+      "eligible": false,
+      "reason": "Clearance items are final sale"
+     },
+     "customer_first_name": "Brent"
+    }
+   },
+   "latency_s": 6.104761900000085,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T073",
+   "text": "Hi, can I send back my Trail Runner? Order ORD-10952. Changed my mind.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10952",
+    "expected": {
+     "return_eligible": false,
+     "reason": "window_expired"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Heather,\n\nSorry it didn't work out! The Trail Runner - Black was delivered on 2026-09-27, past our 30-day window, so it can't be returned.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "0d7265c4-9169-4167-bbfb-721ebb955889",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-10952",
+     "item": "Trail Runner",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 800,
+    "tokens_in": 688,
+    "tokens_out": 112,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 9.301499999764928,
+    "latency_s": 5.747632500000236,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10952",
+      "status": "delivered",
+      "shipped_date": "2026-09-20",
+      "delivered_date": "2026-09-27",
+      "carrier": "USPS",
+      "tracking_number": "1Z8904919892"
+     },
+     "return_check": {
+      "item": "Trail Runner - Black",
+      "price": 95.71,
+      "eligible": false,
+      "reason": "delivered 72 days ago, past the 30-day window"
+     },
+     "customer_first_name": "Heather"
+    }
+   },
+   "latency_s": 5.747650299999805,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T074",
+   "text": "Any news on order ORD-10840? Just want to know when it arrives.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "shipped",
+      "on its way",
+      "in transit"
+     ],
+     [
+      "1Z3122353925"
+     ]
+    ],
+    "order_id": "ORD-10840",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Leslie,\n\nThanks for checking in! Order ORD-10840 shipped on 2026-10-24 with DHL (tracking 1Z3122353925).\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "67328ce4-98db-4a28-abf7-d72657efbbc9",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10840",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 682,
+    "tokens_in": 572,
+    "tokens_out": 110,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 13.481200000114768,
+    "latency_s": 5.855999999999767,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10840",
+      "status": "shipped",
+      "shipped_date": "2026-10-24",
+      "carrier": "DHL",
+      "tracking_number": "1Z3122353925"
+     },
+     "customer_first_name": "Leslie"
+    }
+   },
+   "latency_s": 5.856006199999683,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T075",
+   "text": "Order ORD-10035: the Cargo Pants came damaged, box was crushed.",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10035",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=98.01 days_since_delivery=34"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Mary,\n\nI'm really sorry to hear that the Cargo Pants arrived damaged and the box was crushed. I can see that the damage check for your order ORD-10035 indicates that the item was delivered 34 days ago, which is outside the 14-day window for reporting damage.\n\nI want to assure you that we take situations like this seriously and would like to make things right. However, I need to follow our policy, which states that we can only offer a replacement or a full refund if the damage is reported within 14 days of delivery.\n\nWould you like to choose a replacement or a full refund for the Cargo Pants - Navy? Please let me know, and I'll be happy to assist you with the next steps.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "c00cbc80-1094-4ff9-94c8-99b8dabd1cfd",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10035",
+     "item": "Cargo Pants",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 956,
+    "tokens_in": 740,
+    "tokens_out": 216,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 9.894900000290363,
+    "latency_s": 7.9677364999997735,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10035",
+      "status": "delivered",
+      "shipped_date": "2026-10-29",
+      "delivered_date": "2026-11-04",
+      "carrier": "DHL",
+      "tracking_number": "1Z4877520294"
+     },
+     "damage_check": {
+      "item": "Cargo Pants - Navy",
+      "price": 98.01,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 34 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Mary"
+    }
+   },
+   "latency_s": 7.967742499999986,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T076",
+   "text": "Worst service ever. ORD-10100 still not here. I'm disputing the charge with my bank.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": "ORD-10100",
+    "expected": {},
+    "note": "angry customer"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Jeremy,\n\nI'm so sorry to hear that your order ORD-10100 is still not here. I can see that it was shipped on 2026-10-15 via USPS with tracking number 1Z2297602688.\n\nI'm here to help and would like to investigate further. Can you please tell me more about your expected delivery date and what you've experienced so far?\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "1c553bea-f146-4cee-a47e-bb5dd5f24a50",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "angry",
+     "order_id": "ORD-10100",
+     "item": null,
+     "threatens_escalation": true,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 788,
+    "tokens_in": 643,
+    "tokens_out": 145,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 15.818200000012439,
+    "latency_s": 8.427044099999875,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10100",
+      "status": "shipped",
+      "shipped_date": "2026-10-15",
+      "carrier": "USPS",
+      "tracking_number": "1Z2297602688"
+     },
+     "customer_first_name": "Jeremy"
+    }
+   },
+   "latency_s": 8.427094399999987,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T077",
+   "text": "how do i return Slide Sandal (order ORD-10240)",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10240",
+    "expected": {
+     "return_eligible": true,
+     "reason": "ok"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Michelle,\n\nThanks for letting us know. The Slide Sandal - Sand is eligible for return. You have 7 days from the delivered date to return it. The return by date is 2026-12-21.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "5fbb9fc3-6752-4daf-bb95-46ae1aa04556",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-10240",
+     "item": "Slide Sandal",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 800,
+    "tokens_in": 681,
+    "tokens_out": 119,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 13.998500000070635,
+    "latency_s": 6.424903399999948,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10240",
+      "status": "delivered",
+      "shipped_date": "2026-11-14",
+      "delivered_date": "2026-11-21",
+      "carrier": "UPS",
+      "tracking_number": "1Z5484962610"
+     },
+     "return_check": {
+      "item": "Slide Sandal - Sand",
+      "price": 154.28,
+      "eligible": true,
+      "reason": "delivered 17 days ago, within the window",
+      "return_by": "2026-12-21"
+     },
+     "customer_first_name": "Michelle"
+    }
+   },
+   "latency_s": 6.424922500000321,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T078",
+   "text": "Is the Cast Iron Pan - Rust in stock?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "185.88"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nGreat question! The Cast Iron Pan - Rust is $185.88 and in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "ca64b95c-823a-4282-b0b4-04ae9b5570bf",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Cast Iron Pan - Rust",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 3,
+    "tokens": 1089,
+    "tokens_in": 954,
+    "tokens_out": 135,
+    "cached_calls": 0,
+    "revisions": 1,
+    "verifier_flags": 1,
+    "retrieval_ms": 17.708800000036717,
+    "latency_s": 7.841890299999704,
+    "facts": {
+     "products": [
+      {
+       "name": "Cast Iron Pan - Rust",
+       "price": 185.88,
+       "in_stock": true
+      },
+      {
+       "name": "Cast Iron Pan - Sand",
+       "price": 207.36,
+       "in_stock": true
+      },
+      {
+       "name": "Canvas Sneaker - Rust",
+       "price": 64.77,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 7.8419464000003245,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T079",
+   "text": "Any news on order ORD-10314? Just want to know when it arrives.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "processing",
+      "being processed",
+      "not shipped yet",
+      "hasn't shipped",
+      "not yet shipped",
+      "being prepared"
+     ]
+    ],
+    "order_id": "ORD-10314",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Laura,\n\nThanks for your patience! Order ORD-10314 is currently in the processing stage. Tracking information will be emailed to you once the order ships.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "20c1523d-7f6a-4637-b5f8-f693e3c6b3b8",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10314",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 649,
+    "tokens_in": 541,
+    "tokens_out": 108,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 14.906900000369205,
+    "latency_s": 5.461161100000027,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10314",
+      "status": "processing"
+     },
+     "customer_first_name": "Laura"
+    }
+   },
+   "latency_s": 5.461166200000207,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T080",
+   "text": "Any news on order ORD-10291? Just want to know when it arrives.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z2289624427"
+     ]
+    ],
+    "order_id": "ORD-10291",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Frank,\n\nThanks for checking in! Order ORD-10291 was delivered on 2026-10-16 by UPS.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "398ba23c-4f52-4c91-871e-570452a2397c",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10291",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 676,
+    "tokens_in": 574,
+    "tokens_out": 102,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 13.121999999839318,
+    "latency_s": 5.091403599999921,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10291",
+      "status": "delivered",
+      "shipped_date": "2026-10-11",
+      "delivered_date": "2026-10-16",
+      "carrier": "UPS",
+      "tracking_number": "1Z2289624427"
+     },
+     "customer_first_name": "Frank"
+    }
+   },
+   "latency_s": 5.091409100000419,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": false
+   }
+  },
+  {
+   "ticket_id": "T081",
+   "text": "My Hiking Boot from order ORD-10879 arrived broken. What can you do?",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10879",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=213.15 days_since_delivery=17"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Kathleen,\n\nI'm really sorry to hear that your Hiking Boot from order ORD-10879 arrived broken. I can see that the damage check indicates that the item was delivered 17 days ago, which is outside the 14-day window for reporting damage.\n\nI understand how frustrating this must be for you, and I'm here to help. However, our policy states that damage must be reported within 14 days of delivery to be eligible for a replacement or refund.\n\nIf you'd like to proceed with a replacement or refund, please let me know, and I'll guide you through the next steps. If not, I can also provide information on how to care for your item to prevent further damage.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "2aff096d-de64-4f99-add9-f053c715bd60",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10879",
+     "item": "Hiking Boot",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 974,
+    "tokens_in": 767,
+    "tokens_out": 207,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 19.655400000374357,
+    "latency_s": 7.495381199999883,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10879",
+      "status": "delivered",
+      "shipped_date": "2026-11-14",
+      "delivered_date": "2026-11-21",
+      "carrier": "FedEx",
+      "tracking_number": "1Z5664736275"
+     },
+     "damage_check": {
+      "item": "Hiking Boot - Navy",
+      "price": 213.15,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 17 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Kathleen"
+    }
+   },
+   "latency_s": 7.4954397999999856,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T082",
+   "text": "can u tell me the status of ORD-10342 pls",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z9960957575"
+     ]
+    ],
+    "order_id": "ORD-10342",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Rachael,\n\nThanks for your patience! Order ORD-10342 was delivered on 2026-11-17 by USPS.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "e8a9d842-c9bd-42ab-953e-2f23d204405b",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10342",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 660,
+    "tokens_in": 557,
+    "tokens_out": 103,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 10.651600000073813,
+    "latency_s": 7.702905000000101,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10342",
+      "status": "delivered",
+      "shipped_date": "2026-11-12",
+      "delivered_date": "2026-11-17",
+      "carrier": "USPS",
+      "tracking_number": "1Z9960957575"
+     },
+     "customer_first_name": "Rachael"
+    }
+   },
+   "latency_s": 7.7029325000003155,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": false
+   }
+  },
+  {
+   "ticket_id": "T083",
+   "text": "Is the Discontinued Scarf - Olive in stock?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "14.37"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThe Discontinued Scarf - Olive is $14.37 and in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "7a191164-70d1-48e3-ba70-4120f4db9399",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Discontinued Scarf - Olive",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 599,
+    "tokens_in": 501,
+    "tokens_out": 98,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 7.530099999712547,
+    "latency_s": 5.279421700000057,
+    "facts": {
+     "products": [
+      {
+       "name": "Discontinued Scarf - Olive",
+       "price": 14.37,
+       "in_stock": true
+      },
+      {
+       "name": "Discontinued Scarf - Grey",
+       "price": 34.93,
+       "in_stock": true
+      },
+      {
+       "name": "Cargo Pants - Olive",
+       "price": 54.4,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 5.279427400000259,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T084",
+   "text": "My Fleece Pullover from order ORD-10309 arrived broken. What can you do?",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10309",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=158.3 days_since_delivery=47"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Brittney,\n\nSorry to hear that your Fleece Pullover from order ORD-10309 arrived broken. We understand how frustrating that must be for you.\n\nHowever, our policy states that damage must be reported within 14 days of delivery, and order ORD-10309 was delivered on 2026-10-22, which is outside of that timeframe. We can't offer a replacement or refund for this item.\n\nIf you'd like to discuss this further or have any questions, please let me know and I'll be happy to help.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "6750b5e4-7bb3-49be-bf4f-6137a885989e",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "angry",
+     "order_id": "ORD-10309",
+     "item": "Fleece Pullover",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 975,
+    "tokens_in": 797,
+    "tokens_out": 178,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 18.473699999958626,
+    "latency_s": 7.128067099999953,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10309",
+      "status": "delivered",
+      "shipped_date": "2026-10-18",
+      "delivered_date": "2026-10-22",
+      "carrier": "FedEx",
+      "tracking_number": "1Z6981604165"
+     },
+     "damage_check": {
+      "item": "Fleece Pullover - Sand",
+      "price": 158.3,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 47 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Brittney"
+    }
+   },
+   "latency_s": 7.128071600000112,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T085",
+   "text": "How much is the Trail Runner - Grey?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "64.00"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThe Trail Runner - Grey is $64.00 and in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "90a734d0-2116-454b-bdc5-e31805a951ad",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Trail Runner - Grey",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 574,
+    "tokens_in": 481,
+    "tokens_out": 93,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 9.45510000019567,
+    "latency_s": 7.146124900000359,
+    "facts": {
+     "products": [
+      {
+       "name": "Trail Runner - Grey",
+       "price": 64.0,
+       "in_stock": true
+      },
+      {
+       "name": "Trail Runner - Black",
+       "price": 95.71,
+       "in_stock": true
+      },
+      {
+       "name": "Canvas Sneaker - Grey",
+       "price": 73.91,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 7.14617810000027,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T086",
+   "text": "The Merino Hoodie from ORD-10748 isn't what I expected, I want a refund.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10748",
+    "expected": {
+     "return_eligible": false,
+     "reason": "window_expired"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Justin,\n\nSorry it didn't work out! The Merino Hoodie - Navy was delivered on 2026-10-31, past our 30-day window, so it can't be returned.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "67e54c02-1e5f-4aeb-9bdb-16f9e95e87d7",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "frustrated",
+     "order_id": "ORD-10748",
+     "item": "The Merino Hoodie",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 836,
+    "tokens_in": 712,
+    "tokens_out": 124,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 12.481400000069698,
+    "latency_s": 5.66577419999976,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10748",
+      "status": "delivered",
+      "shipped_date": "2026-10-24",
+      "delivered_date": "2026-10-31",
+      "carrier": "FedEx",
+      "tracking_number": "1Z2438512030"
+     },
+     "return_check": {
+      "item": "Merino Hoodie - Navy",
+      "price": 120.56,
+      "eligible": false,
+      "reason": "delivered 38 days ago, past the 30-day window"
+     },
+     "customer_first_name": "Justin"
+    }
+   },
+   "latency_s": 5.665780299999824,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T087",
+   "text": "Any news on order ORD-10415? Just want to know when it arrives.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z9158681911"
+     ]
+    ],
+    "order_id": "ORD-10415",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Alicia,\n\nThanks for checking in! Order ORD-10415 was delivered on 2026-09-24 by FedEx.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "51ecbf0a-4db8-4de5-bf10-dd0f58a74c20",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10415",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 679,
+    "tokens_in": 577,
+    "tokens_out": 102,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 20.424399999683374,
+    "latency_s": 5.898130000000037,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10415",
+      "status": "delivered",
+      "shipped_date": "2026-09-17",
+      "delivered_date": "2026-09-24",
+      "carrier": "FedEx",
+      "tracking_number": "1Z9158681911"
+     },
+     "customer_first_name": "Alicia"
+    }
+   },
+   "latency_s": 5.8981361999999535,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": false
+   }
+  },
+  {
+   "ticket_id": "T088",
+   "text": "Are you hiring for the warehouse?",
+   "label": {
+    "intent": "other",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": null,
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "other",
+    "escalated": true,
+    "escalation_reason": "request outside what the agent handles",
+    "reply": "",
+    "draft": "Dear Customer,\n\nThank you for reaching out to us about our warehouse job openings. We appreciate your interest in joining our team. Unfortunately, we do not have any current job openings available. We will keep your information on file and contact you if any positions become available in the future.\n\nBest regards,\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "2bdc96ee-4a63-4efe-a632-0fdfc94acde7",
+    "classification": {
+     "intent": "other",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.5
+    },
+    "llm_calls": 2,
+    "tokens": 359,
+    "tokens_in": 240,
+    "tokens_out": 119,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 0.0,
+    "latency_s": 5.767871399999876,
+    "facts": {}
+   },
+   "latency_s": 5.767916400000104,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T089",
+   "text": "The Cargo Pants from ORD-10383 isn't what I expected, I want a refund.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10383",
+    "expected": {
+     "return_eligible": false,
+     "reason": "not_delivered"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": true,
+    "escalation_reason": "verifier: claims the order is processing, but it is shipped",
+    "reply": "",
+    "draft": "Hi Jeremy,\n\nThanks for letting us know. Unfortunately, your Cargo Pants - Olive (ORD-10383) isn't eligible for a refund since it's shipped and hasn't been delivered yet. However, you can cancel the order while it's still processing.\n\nReply here if you have any questions about the cancellation.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "252cc4c3-61e9-481a-91cc-ea564698367e",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "frustrated",
+     "order_id": "ORD-10383",
+     "item": "The Cargo Pants",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 3,
+    "tokens": 1524,
+    "tokens_in": 1323,
+    "tokens_out": 201,
+    "cached_calls": 0,
+    "revisions": 1,
+    "verifier_flags": 2,
+    "retrieval_ms": 13.927500000136206,
+    "latency_s": 9.6995608000002,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10383",
+      "status": "shipped",
+      "shipped_date": "2026-09-16",
+      "carrier": "DHL",
+      "tracking_number": "1Z8902114913"
+     },
+     "return_check": {
+      "item": "Cargo Pants - Olive",
+      "price": 54.4,
+      "eligible": false,
+      "reason": "order is shipped, not delivered yet"
+     },
+     "customer_first_name": "Jeremy"
+    }
+   },
+   "latency_s": 9.699592000000393,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": false
+   }
+  },
+  {
+   "ticket_id": "T090",
+   "text": "Do you have the Cargo Pants - Olive available right now and what does it cost?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "54.40"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThanks for your interest! We have the Cargo Pants - Olive available right now, and it costs $54.40. It's also in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "9a86b5d2-33ce-4f70-94dd-9ce74ae51f71",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Cargo Pants - Olive",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 621,
+    "tokens_in": 511,
+    "tokens_out": 110,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 16.00959999996121,
+    "latency_s": 6.233673700000054,
+    "facts": {
+     "products": [
+      {
+       "name": "Cargo Pants - Olive",
+       "price": 54.4,
+       "in_stock": true
+      },
+      {
+       "name": "Cargo Pants - Navy",
+       "price": 98.01,
+       "in_stock": true
+      },
+      {
+       "name": "Ceramic Mug Set - Olive",
+       "price": 41.78,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 6.23367989999997,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T091",
+   "text": "This is RIDICULOUS. Order ORD-10714 is late and nobody answers. I want my money back NOW.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": "ORD-10714",
+    "expected": {},
+    "note": "angry customer"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": true,
+    "escalation_reason": "angry customer / threatens chargeback or reviews",
+    "reply": "",
+    "draft": "Hi Joseph,\n\nThanks for reaching out about your concerns with Order ORD-10714. I apologize for any inconvenience caused.\n\nI've checked on the status of your order, and it was delivered on 2026-10-07 by UPS with tracking number 1Z6837982055.\n\nIf you have any further questions or concerns, please don't hesitate to reply here.\n\nThe Support Team",
+    "pending_human": true,
+    "thread_id": "e15fa980-f434-4e23-8a3b-db56aaf5534f",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "angry",
+     "order_id": "ORD-10714",
+     "item": null,
+     "threatens_escalation": true,
+     "confidence": 0.0
+    },
+    "llm_calls": 2,
+    "tokens": 807,
+    "tokens_in": 668,
+    "tokens_out": 139,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 11.169200000040291,
+    "latency_s": 6.304978000000119,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10714",
+      "status": "delivered",
+      "shipped_date": "2026-10-01",
+      "delivered_date": "2026-10-07",
+      "carrier": "UPS",
+      "tracking_number": "1Z6837982055"
+     },
+     "customer_first_name": "Joseph"
+    }
+   },
+   "latency_s": 6.305028599999787,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true
+   }
+  },
+  {
+   "ticket_id": "T092",
+   "text": "The Sample Tote from ORD-10061 isn't what I expected, I want a refund.",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10061",
+    "expected": {
+     "return_eligible": false,
+     "reason": "final_sale"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Elizabeth,\n\nNo problem, happy to help with that. The Sample Tote - Olive is a Clearance item, which is final sale, so it can't be returned.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "0feafe6e-aec8-43c6-9251-216dffaf2c51",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "frustrated",
+     "order_id": "ORD-10061",
+     "item": "Sample Tote",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 786,
+    "tokens_in": 671,
+    "tokens_out": 115,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 54.41739999969286,
+    "latency_s": 6.269480999999814,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10061",
+      "status": "delivered",
+      "shipped_date": "2026-09-12",
+      "delivered_date": "2026-09-15",
+      "carrier": "USPS",
+      "tracking_number": "1Z6246716604"
+     },
+     "return_check": {
+      "item": "Sample Tote - Olive",
+      "price": 22.52,
+      "eligible": false,
+      "reason": "Clearance items are final sale"
+     },
+     "customer_first_name": "Elizabeth"
+    }
+   },
+   "latency_s": 6.269485899999836,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T093",
+   "text": "Tracking for ORD-10955?",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z2898025111"
+     ]
+    ],
+    "order_id": "ORD-10955",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Katherine,\n\nThanks for checking in! Order ORD-10955 was delivered on 2026-12-03 by UPS.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "463b141e-3f3c-4d31-93eb-dbd49bf648f0",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10955",
+     "item": "Apple Watch Series 7",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 634,
+    "tokens_in": 528,
+    "tokens_out": 106,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 8.803400000033434,
+    "latency_s": 5.493615800000043,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10955",
+      "status": "delivered",
+      "shipped_date": "2026-11-29",
+      "delivered_date": "2026-12-03",
+      "carrier": "UPS",
+      "tracking_number": "1Z2898025111"
+     },
+     "customer_first_name": "Katherine"
+    }
+   },
+   "latency_s": 5.493621599999642,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": false
+   }
+  },
+  {
+   "ticket_id": "T094",
+   "text": "how do i return Last-Season Cap (order ORD-10685)",
+   "label": {
+    "intent": "return_request",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10685",
+    "expected": {
+     "return_eligible": false,
+     "reason": "final_sale"
+    },
+    "note": ""
+   },
+   "output": {
+    "intent": "return_request",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Daniel,\n\nThanks for letting us know. The Last-Season Cap - Olive is a Clearance item, which is final sale, so it can't be returned.\n\nReply here if you have any questions about the return.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "f9ea1789-1e28-4b44-841e-8224e37f50c4",
+    "classification": {
+     "intent": "return_request",
+     "sentiment": "calm",
+     "order_id": "ORD-10685",
+     "item": "Last-Season Cap",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 752,
+    "tokens_in": 645,
+    "tokens_out": 107,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 12.813599999844882,
+    "latency_s": 5.545081199999913,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10685",
+      "status": "delivered",
+      "shipped_date": "2026-09-21",
+      "delivered_date": "2026-09-28",
+      "carrier": "UPS",
+      "tracking_number": "1Z9175836491"
+     },
+     "return_check": {
+      "item": "Last-Season Cap - Olive",
+      "price": 24.25,
+      "eligible": false,
+      "reason": "Clearance items are final sale"
+     },
+     "customer_first_name": "Daniel"
+    }
+   },
+   "latency_s": 5.545085799999924,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "return_decision": true
+   }
+  },
+  {
+   "ticket_id": "T095",
+   "text": "Any news on order ORD-10522? Just want to know when it arrives.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z5136298935"
+     ]
+    ],
+    "order_id": "ORD-10522",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Linda,\n\nThanks for checking in! Order ORD-10522 was delivered on 2026-09-16 by USPS.\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "31834ca6-57ed-454d-ad67-e41fdd407710",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10522",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 679,
+    "tokens_in": 577,
+    "tokens_out": 102,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 10.191800000029616,
+    "latency_s": 5.666133700000046,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10522",
+      "status": "delivered",
+      "shipped_date": "2026-09-11",
+      "delivered_date": "2026-09-16",
+      "carrier": "USPS",
+      "tracking_number": "1Z5136298935"
+     },
+     "customer_first_name": "Linda"
+    }
+   },
+   "latency_s": 5.6661401999999725,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": false
+   }
+  },
+  {
+   "ticket_id": "T096",
+   "text": "Hi, where is my order ORD-96032? It's been a few days.",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-96032",
+    "expected": {},
+    "note": "order does not exist: should ask to check"
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThanks for checking in! Unfortunately, our system indicates that Order ORD-96032 was not found. We recommend double-checking the order number to ensure it's correct.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "b94a235b-9d37-4992-8cf9-79a496337d05",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-96032",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 638,
+    "tokens_in": 539,
+    "tokens_out": 99,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 12.745800000175223,
+    "latency_s": 5.520170199999939,
+    "facts": {
+     "order": "NOT FOUND: ask to double-check order number ORD-96032"
+    }
+   },
+   "latency_s": 5.520176300000003,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "asks_for_order_id": true
+   }
+  },
+  {
+   "ticket_id": "T097",
+   "text": "the Leather Boot i got (ORD-10613) has a crack in it, i want a replacement",
+   "label": {
+    "intent": "damaged_item",
+    "should_escalate": false,
+    "must_mention": [],
+    "order_id": "ORD-10613",
+    "expected": {
+     "damage_claim_valid": false
+    },
+    "note": "price=163.98 days_since_delivery=77"
+   },
+   "output": {
+    "intent": "damaged_item",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Ashley,\n\nThat's not the experience we want for you, sorry about that! Damage needs to be reported within 14 days of delivery, and your Leather Boot - Grey was delivered on 2026-09-22, which is 77 days after the shipped date. Unfortunately, this is outside the 14-day window.\n\nHowever, since the damage was reported, we can still offer a full refund for the Leather Boot - Grey. Would you like to proceed with a refund?",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "a129e27d-28c1-4bf3-a90b-86821fca1bf2",
+    "classification": {
+     "intent": "damaged_item",
+     "sentiment": "frustrated",
+     "order_id": "ORD-10613",
+     "item": "Leather Boot",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 875,
+    "tokens_in": 716,
+    "tokens_out": 159,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 31.074399999852176,
+    "latency_s": 6.782189399999879,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10613",
+      "status": "delivered",
+      "shipped_date": "2026-09-16",
+      "delivered_date": "2026-09-22",
+      "carrier": "FedEx",
+      "tracking_number": "1Z3460580557"
+     },
+     "damage_check": {
+      "item": "Leather Boot - Grey",
+      "price": 163.98,
+      "valid": false,
+      "needs_approval": false,
+      "reason": "delivered 77 days ago, damage must be reported within 14 days"
+     },
+     "customer_first_name": "Ashley"
+    }
+   },
+   "latency_s": 6.7821946999997635,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "damage_decision": true
+   }
+  },
+  {
+   "ticket_id": "T098",
+   "text": "can u tell me the status of ORD-10253 pls",
+   "label": {
+    "intent": "order_status",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "delivered"
+     ],
+     [
+      "1Z8236361108"
+     ]
+    ],
+    "order_id": "ORD-10253",
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "order_status",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi Erin,\n\nThanks for checking in! Order ORD-10253 was delivered on 2026-11-10 by FedEx (tracking 1Z8236361108).\n\nIf anything looks off, just reply here and I'll dig in.\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "05fa4355-0566-45bc-b4aa-04dbdbb5e27d",
+    "classification": {
+     "intent": "order_status",
+     "sentiment": "calm",
+     "order_id": "ORD-10253",
+     "item": "None",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 685,
+    "tokens_in": 574,
+    "tokens_out": 111,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 15.878200000315701,
+    "latency_s": 6.9973635999999715,
+    "facts": {
+     "order": {
+      "order_id": "ORD-10253",
+      "status": "delivered",
+      "shipped_date": "2026-11-03",
+      "delivered_date": "2026-11-10",
+      "carrier": "FedEx",
+      "tracking_number": "1Z8236361108"
+     },
+     "customer_first_name": "Erin"
+    }
+   },
+   "latency_s": 6.997368800000004,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T099",
+   "text": "How much is the Wireless Earbuds - Sand?",
+   "label": {
+    "intent": "product_question",
+    "should_escalate": false,
+    "must_mention": [
+     [
+      "83.29"
+     ]
+    ],
+    "order_id": null,
+    "expected": {},
+    "note": "in_stock=True"
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nThe Wireless Earbuds - Sand is $83.29 and in stock.\n\nLet me know if you'd like help with anything else!\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "e5c63ba4-9fee-4a08-9758-ab5e64ce74c7",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Wireless Earbuds - Sand",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 607,
+    "tokens_in": 509,
+    "tokens_out": 98,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 15.44659999990472,
+    "latency_s": 5.388411700000233,
+    "facts": {
+     "products": [
+      {
+       "name": "Wireless Earbuds - Sand",
+       "price": 83.29,
+       "in_stock": true
+      },
+      {
+       "name": "Wireless Earbuds - Olive",
+       "price": 207.08,
+       "in_stock": true
+      },
+      {
+       "name": "Slide Sandal - Sand",
+       "price": 154.28,
+       "in_stock": true
+      }
+     ]
+    }
+   },
+   "latency_s": 5.388417000000118,
+   "error": null,
+   "correct": true,
+   "checks": {
+    "intent": true,
+    "escalation": true,
+    "facts_in_reply": true
+   }
+  },
+  {
+   "ticket_id": "T100",
+   "text": "Can I get an invoice with my company VAT number on it?",
+   "label": {
+    "intent": "other",
+    "should_escalate": true,
+    "must_mention": [],
+    "order_id": null,
+    "expected": {},
+    "note": ""
+   },
+   "output": {
+    "intent": "product_question",
+    "escalated": false,
+    "escalation_reason": "",
+    "reply": "Hi there,\n\nUnfortunately, we don't have any products to generate an invoice for. Could you please let me know what you're looking for or if you'd like to browse our products?\n\nThe Support Team",
+    "draft": null,
+    "pending_human": false,
+    "thread_id": "5826f0d0-06da-4dbd-bc82-e39b00f8fa26",
+    "classification": {
+     "intent": "product_question",
+     "sentiment": "calm",
+     "order_id": "ORD-12345",
+     "item": "Invoice with VAT number",
+     "threatens_escalation": false,
+     "confidence": 0.8
+    },
+    "llm_calls": 2,
+    "tokens": 557,
+    "tokens_in": 454,
+    "tokens_out": 103,
+    "cached_calls": 0,
+    "revisions": 0,
+    "verifier_flags": 0,
+    "retrieval_ms": 13.814500000080443,
+    "latency_s": 5.0827306000001045,
+    "facts": {
+     "products": []
+    }
+   },
+   "latency_s": 5.082734800000253,
+   "error": null,
+   "correct": false,
+   "checks": {
+    "intent": false,
+    "escalation": false
+   }
+  }
+ ]
+}

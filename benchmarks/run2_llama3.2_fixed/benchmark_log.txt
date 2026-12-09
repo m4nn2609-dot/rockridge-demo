@@ -1,0 +1,30 @@
+﻿started 12/09/2026 18:40:17
+[18:40:18] training router/templates: 3 rounds on the main set
+{"round": 1, "fully_correct": 0.83, "tokens_per_ticket": 262.36, "llm_calls_per_ticket": 0.96, "no_llm_rate": 0.17, "arms": {"human": 14, "large": 42, "small": 27, "template": 17}, "errors": 0, "new_templates": [], "wall_time_s": 134.9788438999999}
+{"round": 2, "fully_correct": 0.83, "tokens_per_ticket": 204.69791666666666, "llm_calls_per_ticket": 0.7395833333333334, "no_llm_rate": 0.3645833333333333, "arms": {"human": 16, "template": 35, "large": 32, "small": 17}, "errors": 4, "new_templates": [], "wall_time_s": 103.4628045999998}
+{"round": 3, "fully_correct": 0.88, "tokens_per_ticket": 127.6063829787234, "llm_calls_per_ticket": 0.4787234042553192, "no_llm_rate": 0.6063829787234043, "arms": {"human": 18, "template": 57, "large": 19, "small": 6}, "errors": 6, "new_templates": [], "wall_time_s": 71.0864274999999}
+
+round  correct  tokens/ticket  llm_calls/ticket  no-LLM  arms
+    1      83%            262              0.96     17%  {'human': 14, 'large': 42, 'small': 27, 'template': 17}
+    2      83%            205              0.74     36%  {'human': 16, 'template': 35, 'large': 32, 'small': 17}
+    3      88%            128              0.48     61%  {'human': 18, 'template': 57, 'large': 19, 'small': 6}
+[18:45:32] A2 on main ...
+[18:49:54] A2 on main: correct 93%, tokens/ticket 433, errors 0 (262s)
+[18:49:54] A2 on heldout ...
+[18:52:26] A2 on heldout: correct 94%, tokens/ticket 515, errors 0 (152s)
+[18:52:26] A4 on main ...
+[18:57:27] A4 on main: correct 92%, tokens/ticket 495, errors 0 (302s)
+[18:57:27] A4 on heldout ...
+[19:00:20] A4 on heldout: correct 92%, tokens/ticket 605, errors 0 (173s)
+[19:00:20] A3 on main ...
+[19:05:59] A3 on main: correct 90%, tokens/ticket 802, errors 0 (339s)
+[19:05:59] A3 on heldout ...
+[19:09:54] A3 on heldout: correct 94%, tokens/ticket 895, errors 0 (235s)
+[19:09:54] A5 on main ...
+[19:11:46] A5 on main: correct 94%, tokens/ticket 125, errors 0 (112s)
+[19:11:46] A5 on heldout ...
+[19:13:16] A5 on heldout: correct 88%, tokens/ticket 244, errors 0 (91s)
+[19:13:16] A6 on heldout ...
+[19:14:45] A6 on heldout: correct 88%, tokens/ticket 359, errors 0 (89s)
+[19:14:45] done -> eval/results/COMPARISON.md
+FINISHED 12/09/2026 19:14:45

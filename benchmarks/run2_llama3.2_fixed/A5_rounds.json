@@ -1,0 +1,129 @@
+{
+ "rounds": [
+  {
+   "round": 1,
+   "fully_correct": 0.83,
+   "tokens_per_ticket": 262.36,
+   "llm_calls_per_ticket": 0.96,
+   "no_llm_rate": 0.17,
+   "arms": {
+    "human": 14,
+    "large": 42,
+    "small": 27,
+    "template": 17
+   },
+   "errors": 0,
+   "new_templates": [],
+   "wall_time_s": 134.9788438999999
+  },
+  {
+   "round": 2,
+   "fully_correct": 0.83,
+   "tokens_per_ticket": 204.69791666666666,
+   "llm_calls_per_ticket": 0.7395833333333334,
+   "no_llm_rate": 0.3645833333333333,
+   "arms": {
+    "human": 16,
+    "template": 35,
+    "large": 32,
+    "small": 17
+   },
+   "errors": 4,
+   "new_templates": [],
+   "wall_time_s": 103.4628045999998
+  },
+  {
+   "round": 3,
+   "fully_correct": 0.88,
+   "tokens_per_ticket": 127.6063829787234,
+   "llm_calls_per_ticket": 0.4787234042553192,
+   "no_llm_rate": 0.6063829787234043,
+   "arms": {
+    "human": 18,
+    "template": 57,
+    "large": 19,
+    "small": 6
+   },
+   "errors": 6,
+   "new_templates": [],
+   "wall_time_s": 71.0864274999999
+  }
+ ],
+ "router": {
+  "damaged_item|damage_invalid": {
+   "template": "0.95 (n=17)",
+   "small": "0.88 (n=6)",
+   "large": "0.92 (n=9)"
+  },
+  "damaged_item|damage_valid": {
+   "template": "0.75 (n=2)",
+   "small": "0.67 (n=1)",
+   "large": "0.83 (n=3)"
+  },
+  "order_status|missing_order_id": {
+   "template": "0.83 (n=4)",
+   "small": "0.80 (n=3)",
+   "large": "0.80 (n=2)"
+  },
+  "order_status|order_not_found": {
+   "template": "0.83 (n=4)",
+   "small": "0.75 (n=2)",
+   "large": "0.83 (n=3)"
+  },
+  "order_status|status_delivered": {
+   "template": "0.97 (n=29)",
+   "small": "0.60 (n=8)",
+   "large": "0.56 (n=13)"
+  },
+  "order_status|status_processing": {
+   "template": "0.50 (n=0)",
+   "small": "0.80 (n=3)",
+   "large": "0.67 (n=0)"
+  },
+  "order_status|status_shipped": {
+   "template": "0.80 (n=3)",
+   "small": "0.50 (n=0)",
+   "large": "0.94 (n=15)"
+  },
+  "product_question|product_in_stock": {
+   "template": "0.96 (n=24)",
+   "small": "0.92 (n=10)",
+   "large": "0.88 (n=5)"
+  },
+  "product_question|product_out_of_stock": {
+   "template": "0.50 (n=0)",
+   "small": "0.67 (n=1)",
+   "large": "0.83 (n=3)"
+  },
+  "product_question|product_unclear": {
+   "small": "0.14 (n=5)",
+   "large": "0.20 (n=7)"
+  },
+  "return_request|missing_order_id": {
+   "template": "0.50 (n=0)",
+   "small": "0.50 (n=0)",
+   "large": "0.83 (n=3)"
+  },
+  "return_request|return_eligible": {
+   "template": "0.83 (n=4)",
+   "small": "0.67 (n=1)",
+   "large": "0.89 (n=6)"
+  },
+  "return_request|return_final_sale": {
+   "template": "0.83 (n=4)",
+   "small": "0.86 (n=5)",
+   "large": "0.67 (n=0)"
+  },
+  "return_request|return_not_delivered": {
+   "template": "0.67 (n=1)",
+   "small": "0.67 (n=1)",
+   "large": "0.75 (n=1)"
+  },
+  "return_request|return_window_expired": {
+   "template": "0.95 (n=17)",
+   "small": "0.83 (n=4)",
+   "large": "0.91 (n=8)"
+  }
+ },
+ "learned_templates": {}
+}
