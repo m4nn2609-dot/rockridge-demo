@@ -20,6 +20,7 @@ from typing import Annotated
 from langgraph.graph import END, START, StateGraph
 
 from agent import tools
+from agent.fast_path import is_angry
 from agent.graph import Classification, State, decide, escalate
 from agent.llm_call import call
 from agent.models import chat
@@ -35,8 +36,10 @@ RESPOND_MODEL, _writer = chat(RESPOND_MODEL, "large", reasoning_effort="low", ma
 CLASSIFY_SYSTEM = (
     "Triage a store support ticket. intent: order_status (shipping/tracking/delays), "
     "return_request (return or refund an unwanted item), damaged_item (broken/defective), "
-    "product_question (price/stock/details), other. sentiment: calm|frustrated|angry "
-    "(angry = shouting, insults, threats). Extract order id (ORD-12345) and item name if given."
+    "product_question (price/stock/details), other. sentiment: calm|frustrated|angry. "
+    "Describing a problem (damaged, late, wrong item) is NOT anger: use calm or frustrated. "
+    "angry only for shouting (CAPS, !!!), insults, or threats (chargeback, lawyer, bad reviews). "
+    "Extract order id (ORD-12345) and item name if given."
 )
 
 BASE_RULES = ("You are a concise, friendly store support agent. Use ONLY the facts given; never "
@@ -93,8 +96,12 @@ async def classify(state: State) -> State:
                              usage_of=lambda o: _usage(o["raw"])["tokens"])
     if out["parsed"] is None:
         raise ValueError(f"classifier output did not parse: {out['parsing_error']}")
-    return {"classification": out["parsed"].model_dump(), "llm_calls": 1,
-            "cached_calls": int(cached), **_usage(out["raw"])}
+    c = out["parsed"].model_dump()
+    # Small models read "damaged" or "late" as anger and escalate calm customers. Keep the
+    # LLM's "angry" only if the rule-based detector agrees or the customer actually threatens.
+    if c["sentiment"] == "angry" and not (is_angry(state["ticket"]) or c["threatens_escalation"]):
+        c["sentiment"] = "frustrated"
+    return {"classification": c, "llm_calls": 1, "cached_calls": int(cached), **_usage(out["raw"])}
 
 
 async def gather(state: State) -> State:

@@ -55,6 +55,28 @@ def run_variant(name: str, set_name: str, concurrency: int) -> dict:
     return summary
 
 
+def run_variant_isolated(name: str, set_name: str, concurrency: int) -> dict:
+    """Run one variant in a fresh Python process. Model clients (e.g. the Ollama HTTP
+    client) bind to the event loop that first uses them; reusing them across
+    asyncio.run() calls in one process raised "Event loop is closed" errors."""
+    proc = subprocess.run([sys.executable, "-u", "-m", "eval.run_all", "--worker", name, set_name,
+                           "--concurrency", str(concurrency)], cwd=ROOT)
+    if proc.returncode != 0:
+        raise RuntimeError(f"worker exited with code {proc.returncode}")
+    return json.loads((RESULTS_DIR / f"{name}_{set_name}.json").read_text())["summary"]
+
+
+def load_existing() -> dict:
+    """Earlier results for variants not rerun this time, so the table stays complete."""
+    table = {}
+    for name in VARIANTS:
+        for set_name in SETS:
+            path = RESULTS_DIR / f"{name}_{set_name}.json"
+            if path.exists():
+                table[(name, set_name)] = json.loads(path.read_text())["summary"]
+    return table
+
+
 def train_rounds(rounds: int) -> None:
     """Learning rounds for A5/A6 on the main set (fresh router), in a subprocess so the
     variant modules imported afterwards load the learned router and templates."""
@@ -86,14 +108,18 @@ def main() -> None:
     parser.add_argument("--sets", default="main,heldout")
     parser.add_argument("--rounds", type=int, default=3)
     parser.add_argument("--concurrency", type=int, default=2)
+    parser.add_argument("--worker", nargs=2, metavar=("VARIANT", "SET"), help=argparse.SUPPRESS)
     args = parser.parse_args()
     RESULTS_DIR.mkdir(exist_ok=True)
+    if args.worker:
+        run_variant(*args.worker, args.concurrency)
+        return
 
     names = [v for v in VARIANTS if v in args.only.split(",")]
     if {"A5", "A6"} & set(names):
         train_rounds(args.rounds)
 
-    table = {}
+    table = load_existing()
     for name in names:
         for set_name in args.sets.split(","):
             if name == "A6" and set_name == "main":
@@ -101,7 +127,7 @@ def main() -> None:
             log(f"{name} on {set_name} ...")
             t0 = time.perf_counter()
             try:
-                s = run_variant(name, set_name, args.concurrency)
+                s = run_variant_isolated(name, set_name, args.concurrency)
             except Exception as exc:  # keep going: one broken variant must not stop the rest
                 log(f"{name} on {set_name} FAILED: {type(exc).__name__}: {exc}")
                 continue

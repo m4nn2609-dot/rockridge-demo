@@ -24,7 +24,8 @@ TEXT_DATE = re.compile(rf"\b({MONTH_NAMES})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?(?:,
 TEXT_DATE_DM = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({MONTH_NAMES})\.?(?:,?\s+(20\d\d))?\b")
 TRACKING = re.compile(r"\b1Z\d{10}\b")
 ORDER_ID = re.compile(r"\bORD-\d{4,6}\b", re.IGNORECASE)
-GREETING = re.compile(r"^\W*(?:hi|hello|hey|dear)\s+([A-Za-z][A-Za-z'-]+)", re.IGNORECASE)
+GREETING = re.compile(r"^\W*(?:hi|hello|hey|dear)\s+(?:(?:mr|mrs|ms|miss|dr)\.?\s+)?([A-Za-z][A-Za-z'-]+)",
+                      re.IGNORECASE)
 GENERIC_GREETINGS = {"there", "team", "customer", "friend", "all", "and", "again"}
 
 # Words that negate a claim within the same sentence.

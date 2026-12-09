@@ -54,7 +54,8 @@ def fact_sentence(intent: str, order: dict | None, item: dict | None, product: d
             "processing": f"Order {oid} is being prepared and will ship within 2 business days.",
             "shipped": f"Order {oid} shipped on {order['shipped_date']} with {order['carrier']} "
                        f"(tracking {order['tracking_number']}).",
-            "delivered": f"Order {oid} was delivered on {order['delivered_date']} by {order['carrier']}.",
+            "delivered": f"Order {oid} was delivered on {order['delivered_date']} by {order['carrier']} "
+                         f"(tracking {order['tracking_number']}).",
             "cancelled": f"Order {oid} was cancelled, so it won't ship.",
         }[status]
     if intent == "return_request":
