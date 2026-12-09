@@ -239,7 +239,9 @@ def human_traced(state: A5State) -> A5State:
     return out | {"trace": _ev("human", f"specialist: {out['human_action']}")}
 
 
-def build_graph():
+def build_graph(retrieve=None):
+    """A5 graph. With `retrieve` (A6), tickets routed to an LLM writer first fetch
+    approved past replies as style examples; template-routed tickets skip it (0 cost)."""
     g = StateGraph(A5State)
     for name, fn in [("triage", triage), ("specialist", specialist), ("route", route),
                      ("write", write), ("check", check), ("escalate_model", escalate_model),
@@ -249,7 +251,12 @@ def build_graph():
     g.add_edge(START, "triage")
     g.add_edge("triage", "specialist")
     g.add_conditional_edges("specialist", lambda s: "draft" if s["escalate"] else "route")
-    g.add_edge("route", "write")
+    if retrieve:
+        g.add_node("retrieve", retrieve)
+        g.add_conditional_edges("route", lambda s: "write" if s["arm"] == "template" else "retrieve")
+        g.add_edge("retrieve", "write")
+    else:
+        g.add_edge("route", "write")
     g.add_edge("write", "check")
     g.add_conditional_edges("check", after_check, {"send": END, "escalate_model": "escalate_model",
                                                    "to_human": "verifier_to_human"})
