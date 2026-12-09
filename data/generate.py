@@ -196,9 +196,11 @@ def make_eval(rng: random.Random, orders: list[dict], products: list[dict], n: i
             },
         })
 
-    mix = (["order_status"] * 25 + ["return"] * 20 + ["damaged"] * 15 + ["product"] * 15
-           + ["angry"] * 10 + ["other"] * 8 + ["missing_id"] * 4 + ["unknown_order"] * 3)
-    mix = (mix * (n // len(mix) + 1))[:n]
+    # Category shares in percent; scaled to n so every category appears in any
+    # size of set (truncating before shuffling used to drop the last ones).
+    shares = {"order_status": 25, "return": 20, "damaged": 15, "product": 15,
+              "angry": 10, "other": 8, "missing_id": 4, "unknown_order": 3}
+    mix = [kind for kind, pct in shares.items() for _ in range(max(1, round(pct * n / 100)))]
     rng.shuffle(mix)
 
     for kind in mix:
