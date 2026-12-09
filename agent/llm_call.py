@@ -71,7 +71,8 @@ LIMITS = {"default": (int(os.getenv("GROQ_TPM", "8000")), int(os.getenv("GROQ_RP
 
 def budget_for(model: str) -> TokenBudget:
     if model not in _BUDGETS:
-        tpm, rpm = LIMITS.get(model, LIMITS["default"])
+        from agent.models import is_local
+        tpm, rpm = (10**9, 10**6) if is_local() else LIMITS.get(model, LIMITS["default"])
         _BUDGETS[model] = TokenBudget(tpm, rpm)
     return _BUDGETS[model]
 

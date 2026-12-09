@@ -3,3 +3,6 @@ langchain-groq>=1.2
 langchain-core>=1.9
 faker>=40
 pydantic>=2
+langchain-ollama>=1.2
+fastembed>=0.9
+faiss-cpu>=1.16

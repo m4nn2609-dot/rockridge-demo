@@ -17,23 +17,20 @@ import os
 import time
 from typing import Annotated
 
-from langchain_groq import ChatGroq
 from langgraph.graph import END, START, StateGraph
 
 from agent import tools
 from agent.graph import Classification, State, decide, escalate
 from agent.llm_call import call
+from agent.models import chat
 
 CLASSIFY_MODEL = os.getenv("A2_CLASSIFY_MODEL", "openai/gpt-oss-20b")
 RESPOND_MODEL = os.getenv("A2_RESPOND_MODEL", "openai/gpt-oss-120b")
 
 # No fixed requests/sec cap: llm_call.TokenBudget paces calls by real token usage.
-_classifier = ChatGroq(
-    model=CLASSIFY_MODEL, temperature=0, max_retries=6, reasoning_effort="low",
-).with_structured_output(Classification, include_raw=True)
-_writer = ChatGroq(
-    model=RESPOND_MODEL, temperature=0, max_retries=6, reasoning_effort="low", max_tokens=700,
-)
+CLASSIFY_MODEL, _classifier = chat(CLASSIFY_MODEL, "small", reasoning_effort="low")
+_classifier = _classifier.with_structured_output(Classification, include_raw=True)
+RESPOND_MODEL, _writer = chat(RESPOND_MODEL, "large", reasoning_effort="low", max_tokens=700)
 
 CLASSIFY_SYSTEM = (
     "Triage a store support ticket. intent: order_status (shipping/tracking/delays), "

@@ -14,11 +14,11 @@ import time
 from typing import Annotated, Literal, Optional, TypedDict
 
 from langchain_core.rate_limiters import InMemoryRateLimiter
-from langchain_groq import ChatGroq
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel, Field
 
 from agent import tools
+from agent.models import chat, is_local
 from agent.prompts import CLASSIFY_SYSTEM, RESPOND_SYSTEM
 
 MODEL = os.getenv("AGENT_MODEL", "openai/gpt-oss-20b")
@@ -50,9 +50,9 @@ class State(TypedDict, total=False):
 
 # Groq's free tier allows ~8k tokens/min per model and each call is ~800 tokens,
 # so space calls out client-side instead of hammering the API into 429 errors.
-_rate_limiter = InMemoryRateLimiter(
+_rate_limiter = None if is_local() else InMemoryRateLimiter(
     requests_per_second=float(os.getenv("AGENT_RPS", "0.15")), check_every_n_seconds=0.1)
-_llm = ChatGroq(model=MODEL, temperature=0, max_retries=6, rate_limiter=_rate_limiter)
+MODEL, _llm = chat(MODEL, "small", rate_limiter=_rate_limiter)  # BACKEND=ollama -> local model
 _classifier = _llm.with_structured_output(Classification, include_raw=True)
 
 

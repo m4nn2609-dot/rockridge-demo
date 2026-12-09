@@ -131,6 +131,8 @@ def main() -> None:
     start = time.perf_counter()
     results = asyncio.run(evaluate(agent, tickets, args.concurrency))
     summary = summarize(results, time.perf_counter() - start)
+    from agent.models import describe
+    summary["models"] = describe()
 
     RESULTS_DIR.mkdir(exist_ok=True)
     out_path = RESULTS_DIR / f"{args.name}.json"

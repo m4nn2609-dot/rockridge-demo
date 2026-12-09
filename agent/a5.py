@@ -24,7 +24,6 @@ import time
 import uuid
 from typing import Annotated
 
-from langchain_groq import ChatGroq
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
@@ -35,6 +34,7 @@ from agent.harness import ActionLog, Tier, Trace, tier_for
 from agent.lean import CLASSIFY_MODEL, RESPOND_MODEL, _match_item, _usage, classify as llm_classify
 from agent.learner import load_learned
 from agent.llm_call import call
+from agent.models import chat
 from agent.router import Router
 from agent.templates import TEMPLATES
 from agent.verifier import verify
@@ -44,10 +44,8 @@ LARGE_MODEL = os.getenv("A5_LARGE_MODEL", RESPOND_MODEL)
 MIN_CONFIDENCE = 0.6
 
 _writers = {
-    "small": (SMALL_MODEL, ChatGroq(model=SMALL_MODEL, temperature=0, max_retries=6,
-                                    reasoning_effort="low", max_tokens=700)),
-    "large": (LARGE_MODEL, ChatGroq(model=LARGE_MODEL, temperature=0, max_retries=6,
-                                    reasoning_effort="low", max_tokens=700)),
+    "small": chat(SMALL_MODEL, "small", reasoning_effort="low", max_tokens=700),
+    "large": chat(LARGE_MODEL, "large", reasoning_effort="low", max_tokens=700),
 }
 ROUTER = Router()
 LEARNED_TEMPLATES: dict[str, str] = load_learned()  # grown by agent/learner.py between rounds
