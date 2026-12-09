@@ -134,6 +134,11 @@ def main() -> None:
     out_path = RESULTS_DIR / f"{args.name}.json"
     out_path.write_text(json.dumps({"summary": summary, "results": results}, indent=1, default=str))
 
+    cached = sum(r["output"].get("cached_calls", 0) for r in results)
+    if cached:
+        summary["WARNING"] = (f"{cached} LLM calls came from DEV_CACHE: accuracy is valid, "
+                              "latency/throughput are NOT. Rerun without DEV_CACHE for benchmarks.")
+        out_path.write_text(json.dumps({"summary": summary, "results": results}, indent=1, default=str))
     print(json.dumps(summary, indent=1))
     failures = [r for r in results if not r["correct"]]
     print(f"\n{len(failures)} failures (details in {out_path.relative_to(ROOT)}):")

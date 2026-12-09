@@ -17,24 +17,22 @@ import os
 import time
 from typing import Annotated
 
-from langchain_core.rate_limiters import InMemoryRateLimiter
 from langchain_groq import ChatGroq
 from langgraph.graph import END, START, StateGraph
 
 from agent import tools
 from agent.graph import Classification, State, decide, escalate
+from agent.llm_call import call
 
 CLASSIFY_MODEL = os.getenv("A2_CLASSIFY_MODEL", "openai/gpt-oss-20b")
 RESPOND_MODEL = os.getenv("A2_RESPOND_MODEL", "openai/gpt-oss-120b")
-RPS = float(os.getenv("AGENT_RPS", "0.15"))
 
+# No fixed requests/sec cap: llm_call.TokenBudget paces calls by real token usage.
 _classifier = ChatGroq(
     model=CLASSIFY_MODEL, temperature=0, max_retries=6, reasoning_effort="low",
-    rate_limiter=InMemoryRateLimiter(requests_per_second=RPS, check_every_n_seconds=0.1),
 ).with_structured_output(Classification, include_raw=True)
 _writer = ChatGroq(
     model=RESPOND_MODEL, temperature=0, max_retries=6, reasoning_effort="low", max_tokens=700,
-    rate_limiter=InMemoryRateLimiter(requests_per_second=RPS, check_every_n_seconds=0.1),
 )
 
 CLASSIFY_SYSTEM = (
@@ -93,10 +91,13 @@ def _match_item(order: dict, *hints: str | None) -> dict | None:
 
 
 async def classify(state: State) -> State:
-    out = await _classifier.ainvoke([("system", CLASSIFY_SYSTEM), ("human", state["ticket"])])
+    out, cached = await call(_classifier, [("system", CLASSIFY_SYSTEM), ("human", state["ticket"])],
+                             model=CLASSIFY_MODEL, kind="classify",
+                             usage_of=lambda o: _usage(o["raw"])["tokens"])
     if out["parsed"] is None:
         raise ValueError(f"classifier output did not parse: {out['parsing_error']}")
-    return {"classification": out["parsed"].model_dump(), "llm_calls": 1, **_usage(out["raw"])}
+    return {"classification": out["parsed"].model_dump(), "llm_calls": 1,
+            "cached_calls": int(cached), **_usage(out["raw"])}
 
 
 async def gather(state: State) -> State:
@@ -131,17 +132,18 @@ async def respond(state: State) -> State:
     section = POLICY_FOR_INTENT.get(intent)
     if section:
         system += f"\n\nPolicy ({section}):\n" + _policy_sections()[section].strip()
-    msg = await _writer.ainvoke([
+    msg, cached = await call(_writer, [
         ("system", system),
         ("human", f"Customer: {state['ticket']}\nFacts: "
                   + json.dumps(state["facts"], separators=(",", ":"))),
-    ])
-    return {"reply": msg.content.strip(), "llm_calls": 1, **_usage(msg)}
+    ], model=RESPOND_MODEL, kind="respond", usage_of=lambda m: _usage(m)["tokens"])
+    return {"reply": msg.content.strip(), "llm_calls": 1, "cached_calls": int(cached), **_usage(msg)}
 
 
 class LeanState(State, total=False):
     tokens_in: Annotated[int, operator.add]
     tokens_out: Annotated[int, operator.add]
+    cached_calls: Annotated[int, operator.add]
 
 
 def build_graph():
@@ -163,7 +165,8 @@ GRAPH = build_graph()
 
 async def run_ticket(text: str) -> dict:
     start = time.perf_counter()
-    s = await GRAPH.ainvoke({"ticket": text, "llm_calls": 0, "tokens": 0, "tokens_in": 0, "tokens_out": 0})
+    s = await GRAPH.ainvoke({"ticket": text, "llm_calls": 0, "tokens": 0, "tokens_in": 0, "tokens_out": 0,
+                               "cached_calls": 0})
     return {
         "intent": s["classification"]["intent"],
         "escalated": s["escalate"],
@@ -175,5 +178,6 @@ async def run_ticket(text: str) -> dict:
         "tokens": s["tokens"],
         "tokens_in": s["tokens_in"],
         "tokens_out": s["tokens_out"],
+        "cached_calls": s["cached_calls"],
         "latency_s": time.perf_counter() - start,
     }
