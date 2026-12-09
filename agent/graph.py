@@ -45,6 +45,7 @@ class State(TypedDict, total=False):
     escalation_reason: str
     reply: str
     llm_calls: Annotated[int, operator.add]
+    tokens: Annotated[int, operator.add]
 
 
 # Groq's free tier allows ~8k tokens/min per model and each call is ~800 tokens,
@@ -52,13 +53,20 @@ class State(TypedDict, total=False):
 _rate_limiter = InMemoryRateLimiter(
     requests_per_second=float(os.getenv("AGENT_RPS", "0.15")), check_every_n_seconds=0.1)
 _llm = ChatGroq(model=MODEL, temperature=0, max_retries=6, rate_limiter=_rate_limiter)
-_classifier = _llm.with_structured_output(Classification)
+_classifier = _llm.with_structured_output(Classification, include_raw=True)
+
+
+def _tokens(msg) -> int:
+    usage = getattr(msg, "usage_metadata", None) or {}
+    return usage.get("total_tokens", 0)
 
 
 async def classify(state: State) -> State:
-    result: Classification = await _classifier.ainvoke(
-        [("system", CLASSIFY_SYSTEM), ("human", state["ticket"])])
-    return {"classification": result.model_dump(), "llm_calls": 1}
+    out = await _classifier.ainvoke([("system", CLASSIFY_SYSTEM), ("human", state["ticket"])])
+    if out["parsed"] is None:
+        raise ValueError(f"classifier output did not parse: {out['parsing_error']}")
+    return {"classification": out["parsed"].model_dump(), "llm_calls": 1,
+            "tokens": _tokens(out["raw"])}
 
 
 async def gather(state: State) -> State:
@@ -104,7 +112,7 @@ async def respond(state: State) -> State:
         ("human", f"Customer message:\n{state['ticket']}\n\n"
                   f"Facts from our systems (JSON):\n{json.dumps(state['facts'], indent=1)}"),
     ])
-    return {"reply": msg.content.strip(), "llm_calls": 1}
+    return {"reply": msg.content.strip(), "llm_calls": 1, "tokens": _tokens(msg)}
 
 
 def escalate(state: State) -> State:
@@ -134,7 +142,7 @@ GRAPH = build_graph()
 async def run_ticket(text: str) -> dict:
     """The agent interface the evaluator uses: ticket text in, result dict out."""
     start = time.perf_counter()
-    state = await GRAPH.ainvoke({"ticket": text, "llm_calls": 0})
+    state = await GRAPH.ainvoke({"ticket": text, "llm_calls": 0, "tokens": 0})
     return {
         "intent": state["classification"]["intent"],
         "escalated": state["escalate"],
@@ -143,5 +151,6 @@ async def run_ticket(text: str) -> dict:
         "facts": state["facts"],
         "classification": state["classification"],
         "llm_calls": state["llm_calls"],
+        "tokens": state["tokens"],
         "latency_s": time.perf_counter() - start,
     }

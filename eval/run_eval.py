@@ -87,6 +87,8 @@ def summarize(results: list[dict], wall_s: float) -> dict:
     esc_pred = [r for r in results if r["output"].get("escalated")]
     tp = sum(1 for r in esc_pred if r["label"]["should_escalate"])
     calls = [r["output"].get("llm_calls") for r in results if r["output"].get("llm_calls") is not None]
+    tokens = [r["output"].get("tokens") for r in results if r["output"].get("tokens") is not None]
+    paths = [r["output"].get("path") for r in results if r["output"].get("path")]
     return {
         "tickets": n,
         "fully_correct": sum(r["correct"] for r in results) / n,
@@ -98,6 +100,8 @@ def summarize(results: list[dict], wall_s: float) -> dict:
         "latency_p50_s": statistics.median(lat) if lat else None,
         "latency_p95_s": pct(lat, 0.95) if lat else None,
         "llm_calls_per_ticket": statistics.mean(calls) if calls else None,
+        "tokens_per_ticket": statistics.mean(tokens) if tokens else None,
+        "no_llm_rate": paths.count("fast") / len(paths) if paths else None,
         "wall_time_s": wall_s,
         "throughput_tickets_per_s": n / wall_s,
     }
@@ -114,9 +118,10 @@ def main() -> None:
     parser.add_argument("--name", default="baseline")
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--tickets", default="eval_tickets.json", help="file in data/")
     args = parser.parse_args()
 
-    tickets = json.loads((ROOT / "data" / "eval_tickets.json").read_text())[: args.limit]
+    tickets = json.loads((ROOT / "data" / args.tickets).read_text())[: args.limit]
     agent = load_agent(args.agent)
 
     start = time.perf_counter()
