@@ -6,3 +6,5 @@ eval/results/
 .idea/
 .dev_cache.sqlite
 data/index/
+data/router_state.json
+data/learned_templates.json
