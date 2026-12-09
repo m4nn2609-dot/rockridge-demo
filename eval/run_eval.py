@@ -104,6 +104,8 @@ def summarize(results: list[dict], wall_s: float) -> dict:
         **{f"{k}_per_ticket": statistics.mean(r["output"].get(k, 0) for r in results)
            for k in ("tokens_in", "tokens_out") if any(k in r["output"] for r in results)},
         "no_llm_rate": paths.count("fast") / len(paths) if paths else None,
+        **{f"{k}_total": sum(r["output"].get(k, 0) for r in results)
+           for k in ("verifier_flags", "revisions") if any(k in r["output"] for r in results)},
         "wall_time_s": wall_s,
         "throughput_tickets_per_s": n / wall_s,
     }
