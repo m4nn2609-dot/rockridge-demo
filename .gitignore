@@ -5,3 +5,4 @@ __pycache__/
 eval/results/
 .idea/
 .dev_cache.sqlite
+data/index/

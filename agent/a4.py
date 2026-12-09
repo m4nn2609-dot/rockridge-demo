@@ -39,12 +39,20 @@ class A4State(LeanState, total=False):
     verifier_flags: Annotated[int, operator.add]
     draft: str
     human_action: str
+    examples: list[dict]  # retrieved past replies (A3 only)
+    retrieval_ms: float
 
 
-def _system(intent: str) -> str:
+def _system(intent: str, examples: list[dict] | None = None) -> str:
     system = BASE_RULES + " " + INTENT_RULES.get(intent, "")
     if section := POLICY_FOR_INTENT.get(intent):
         system += f"\n\nPolicy ({section}):\n" + _policy_sections()[section].strip()
+    if examples:
+        system += ("\n\nApproved replies from our team to similar past tickets. Match their tone, "
+                   "greeting and structure. NEVER copy names, order ids, dates, prices or tracking "
+                   "numbers from them: those belong to other customers. Use only this ticket's facts."
+                   + "".join(f"\n\n--- Example {i}\nCustomer: {e['text']}\nReply: {e['reply']}"
+                             for i, e in enumerate(examples, 1)))
     return system
 
 
@@ -54,7 +62,7 @@ def _facts_json(state) -> str:
 
 async def _write(state, extra: str, kind: str) -> tuple[str, dict]:
     msg, cached = await call(_writer, [
-        ("system", _system(state["classification"]["intent"]) + extra),
+        ("system", _system(state["classification"]["intent"], state.get("examples")) + extra),
         ("human", f"Customer: {state['ticket']}\nFacts: {_facts_json(state)}"),
     ], model=RESPOND_MODEL, kind=kind, usage_of=lambda m: _usage(m)["tokens"])
     return msg.content.strip(), {"llm_calls": 1, "cached_calls": int(cached), **_usage(msg)}
@@ -119,7 +127,9 @@ def human(state: A4State) -> A4State:
     return {"reply": reply, "human_action": decision["action"]}
 
 
-def build_graph():
+def build_graph(retrieve=None):
+    """A4 graph. With `retrieve` (a node function) it becomes A3: retrieval runs after
+    gathering facts, and its examples go into every writer prompt."""
     g = StateGraph(A4State)
     for name, fn in [("classify", classify), ("gather", gather), ("decide", decide),
                      ("respond", respond), ("check", check), ("revise", revise),
@@ -128,7 +138,12 @@ def build_graph():
         g.add_node(name, fn)
     g.add_edge(START, "classify")
     g.add_edge("classify", "gather")
-    g.add_edge("gather", "decide")
+    if retrieve:
+        g.add_node("retrieve", retrieve)
+        g.add_edge("gather", "retrieve")
+        g.add_edge("retrieve", "decide")
+    else:
+        g.add_edge("gather", "decide")
     g.add_conditional_edges("decide", lambda s: "draft" if s["escalate"] else "respond")
     g.add_edge("respond", "check")
     g.add_conditional_edges("check", after_check,
@@ -157,24 +172,34 @@ def _result(values: dict, thread_id: str, paused: dict | None, start: float) -> 
         "facts": values["facts"],
         "classification": values["classification"],
         **{k: values.get(k, 0) for k in _ZERO},
+        "retrieval_ms": values.get("retrieval_ms"),
         "latency_s": time.perf_counter() - start,
     }
 
 
-async def run_ticket(text: str) -> dict:
-    """Agent interface for the evaluator. Escalated tickets come back paused."""
+async def run_on(graph, text: str) -> dict:
+    """Run one ticket through `graph`. Escalated tickets come back paused."""
     start = time.perf_counter()
     config = {"configurable": {"thread_id": str(uuid.uuid4())}}
-    out = await GRAPH.ainvoke({"ticket": text, **_ZERO}, config)
+    out = await graph.ainvoke({"ticket": text, **_ZERO}, config)
     paused = out["__interrupt__"][0].value if "__interrupt__" in out else None
-    values = (await GRAPH.aget_state(config)).values
+    values = (await graph.aget_state(config)).values
     return _result(values, config["configurable"]["thread_id"], paused, start)
 
 
-async def resume(thread_id: str, decision: dict) -> dict:
+async def resume_on(graph, thread_id: str, decision: dict) -> dict:
     """A specialist's decision on a paused ticket: approve, edit or rewrite."""
     start = time.perf_counter()
     config = {"configurable": {"thread_id": thread_id}}
-    await GRAPH.ainvoke(Command(resume=decision), config)
-    values = (await GRAPH.aget_state(config)).values
+    await graph.ainvoke(Command(resume=decision), config)
+    values = (await graph.aget_state(config)).values
     return _result(values, thread_id, None, start) | {"human_action": values.get("human_action")}
+
+
+async def run_ticket(text: str) -> dict:
+    """Agent interface for the evaluator."""
+    return await run_on(GRAPH, text)
+
+
+async def resume(thread_id: str, decision: dict) -> dict:
+    return await resume_on(GRAPH, thread_id, decision)

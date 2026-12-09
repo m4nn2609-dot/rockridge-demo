@@ -24,6 +24,8 @@ TEXT_DATE = re.compile(rf"\b({MONTH_NAMES})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?(?:,
 TEXT_DATE_DM = re.compile(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({MONTH_NAMES})\.?(?:,?\s+(20\d\d))?\b")
 TRACKING = re.compile(r"\b1Z\d{10}\b")
 ORDER_ID = re.compile(r"\bORD-\d{4,6}\b", re.IGNORECASE)
+GREETING = re.compile(r"^\W*(?:hi|hello|hey|dear)\s+([A-Za-z][A-Za-z'-]+)", re.IGNORECASE)
+GENERIC_GREETINGS = {"there", "team", "customer", "friend", "all", "and", "again"}
 
 # Words that negate a claim within the same sentence.
 NEGATION = re.compile(r"\b(not|no|cannot|unable|unfortunately|outside|past|expired|beyond)\b|n't")
@@ -144,6 +146,11 @@ def verify(reply: str, facts: dict) -> list[str]:
     for t in TRACKING.findall(reply):
         if t not in tracking:
             problems.append(f"tracking number {t} is not in the facts")
+    if m := GREETING.match(reply):
+        name = m.group(1).lower()
+        known = str(facts.get("customer_first_name", "")).lower()
+        if name not in GENERIC_GREETINGS and name != known:
+            problems.append(f"greets the customer as '{m.group(1)}', a name not in the facts")
     for o in ORDER_ID.findall(reply):
         if o.upper() not in orders and orders:
             problems.append(f"order id {o} does not match the customer's order")
