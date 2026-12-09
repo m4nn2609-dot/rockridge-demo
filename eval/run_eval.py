@@ -101,6 +101,8 @@ def summarize(results: list[dict], wall_s: float) -> dict:
         "latency_p95_s": pct(lat, 0.95) if lat else None,
         "llm_calls_per_ticket": statistics.mean(calls) if calls else None,
         "tokens_per_ticket": statistics.mean(tokens) if tokens else None,
+        **{f"{k}_per_ticket": statistics.mean(r["output"].get(k, 0) for r in results)
+           for k in ("tokens_in", "tokens_out") if any(k in r["output"] for r in results)},
         "no_llm_rate": paths.count("fast") / len(paths) if paths else None,
         "wall_time_s": wall_s,
         "throughput_tickets_per_s": n / wall_s,
