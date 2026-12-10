@@ -4,6 +4,8 @@ Run:  streamlit run app.py
 Backend: local Ollama llama3.2 by default; set BACKEND=groq (and GROQ_API_KEY) for Groq.
 """
 import asyncio
+import html
+import statistics
 import json
 import os
 import threading
@@ -19,7 +21,7 @@ import streamlit as st  # noqa: E402
 ROOT = Path(__file__).parent
 RUN_DIR = ROOT / "benchmarks" / "run3_llama3.2"
 
-st.set_page_config(page_title="Support agent demo", layout="wide")
+st.set_page_config(page_title="Support desk demo", layout="wide", initial_sidebar_state="collapsed")
 
 
 # --- one long-lived event loop -------------------------------------------------------
@@ -70,111 +72,204 @@ def decide(thread_id: str, action: str, reply: str | None = None) -> None:
     entry["human"] = run_async(a5.resume(thread_id, decision))
 
 
-# --- sidebar ---------------------------------------------------------------------------
-with st.sidebar:
-    st.header("Support agent demo")
-    st.caption(f"Variant A5: multi-agent harness with a learning router. Models: {backend}")
-    st.markdown(
-        "- **Rules and code** triage the ticket and look up the facts\n"
-        "- A **router** picks the cheapest way to reply: approved template, small model or large model\n"
-        "- A **verifier** checks every price, date, tracking number and status in the reply\n"
-        "- Anything risky or unverifiable **waits for a human** in the queue")
-    st.divider()
-    n_auto = sum(1 for e in state.history if not e["out"]["escalated"])
-    n_fast = sum(1 for e in state.history if e["out"].get("path") == "fast")
-    st.markdown(f"**This session:** {len(state.history)} tickets, {n_auto} answered by the agent "
-                f"({n_fast} with no LLM call), {len(state.queue)} waiting for a human.")
-    if st.button("Clear session"):
-        state.history.clear()
-        state.queue.clear()
-        st.rerun()
+# --- look and feel -------------------------------------------------------------------
+# Forest green on white and mist, square corners, no shadows, a serif display face.
+CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap');
+:root { --brand:#01291b; --brand-lift:#065b3d; --ink:#0e1b17; --ink-muted:#546d65;
+        --ink-faint:#819890; --mist:#f3f7f5; --mist-2:#e8edeb; --line:rgba(1,41,27,.14);
+        --mint:#e1f4ee; --mint-2:#b0e8d4; --on-brand:#f9fbfa; --cream:#f5f1e2; }
+html, body, [class*="css"], .stMarkdown, .stTextArea textarea, .stButton button, .stSelectbox {
+  font-family: "Helvetica Neue", Helvetica, Inter, Arial, sans-serif !important; color: var(--ink); }
+.block-container { padding-top: 0 !important; max-width: 1180px; }
+header[data-testid="stHeader"] { background: transparent; }
+.serif { font-family: Fraunces, Georgia, serif !important; font-weight: 400; letter-spacing: -.01em; }
+.topnav { display:flex; align-items:center; justify-content:space-between; padding:18px 0;
+          border-bottom:1px solid var(--line); margin-bottom:40px; }
+.brandmark { display:flex; align-items:center; gap:10px; font-weight:600; font-size:17px; }
+.brandmark i { width:18px; height:18px; background:var(--brand); display:inline-block; }
+.navlinks { display:flex; gap:28px; color:var(--ink-muted); font-size:14px; }
+.tag { font-size:12px; border:1px solid var(--line); padding:6px 10px; color:var(--ink-muted); }
+.hero h1 { font-size:54px; line-height:1.05; margin:0 0 14px; color:var(--ink); }
+.hero p { font-size:18px; color:var(--ink-muted); max-width:640px; margin:0 0 28px; }
+.stats { display:grid; grid-template-columns:repeat(5,1fr); border:1px solid var(--line); margin-bottom:36px; }
+.stat { padding:18px 20px; border-right:1px solid var(--line); }
+.stat:last-child { border-right:0; }
+.stat .label { font-size:13px; color:var(--ink-muted); }
+.stat .value { font-size:30px; margin-top:6px; color:var(--ink); }
+.stat .sub { font-size:12px; color:var(--ink-faint); margin-top:2px; }
+.thread { border:1px solid var(--line); padding:22px; margin-bottom:18px; background:#fff; }
+.meta { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;
+        font-size:13px; color:var(--ink-muted); }
+.pill { font-size:12px; padding:4px 10px; border:1px solid var(--line); }
+.pill.ok { background:var(--mint); color:#03402a; border-color:var(--mint-2); }
+.pill.wait { background:var(--cream); color:var(--ink); }
+.pill.human { background:var(--brand); color:var(--on-brand); border-color:var(--brand); }
+.bubble { padding:14px 16px; margin:8px 0; max-width:78%; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.bubble .who { font-size:12px; margin-bottom:6px; opacity:.72; }
+.customer { background:var(--mist); border:1px solid var(--line); }
+.agent { background:var(--brand); color:var(--on-brand); margin-left:auto; }
+.agent.human-sent { background:var(--brand-lift); }
+.steps { list-style:none; padding:0; margin:0 0 10px; font-size:13px; color:var(--mint-2); white-space:normal; }
+.steps li { margin:3px 0; }
+.steps li.bad { color:#f3c5b8; }
+.handoff { border:1px dashed var(--line-strong, rgba(1,41,27,.34)); background:var(--cream);
+           padding:12px 16px; margin:8px 0 0 auto; max-width:78%; font-size:14px; }
+.footnote { font-size:12px; color:var(--ink-faint); margin-top:6px; }
+div[data-testid="stTabs"] button p { font-size:15px; }
+.stButton button[kind="primary"] { background:var(--brand); border-color:var(--brand); color:var(--on-brand); }
+.stButton button[kind="primary"]:hover { background:var(--brand-lift); border-color:var(--brand-lift); }
+</style>
+"""
+st.markdown(CSS, unsafe_allow_html=True)
 
-queue_label = f"Human queue ({len(state.queue)})"
-tab_chat, tab_queue, tab_bench = st.tabs(["Customer tickets", queue_label, "Benchmarks"])
+STEP_LABEL = {"triage": "Read the ticket", "specialist": "Looked up the order and policy",
+              "guardrail": "Guardrail", "router": "Chose how to reply", "writer": "Wrote the reply",
+              "verifier": "Checked every fact in the reply", "draft": "Drafted a reply for a specialist",
+              "human": "Specialist decision", "action": "Action"}
 
 
-# --- customer tickets ------------------------------------------------------------------
-def show_result(entry: dict) -> None:
+def esc(text) -> str:
+    return html.escape(str(text or ""))
+
+
+def steps_html(trace: list[dict]) -> str:
+    items = []
+    for e in trace or []:
+        bad = e["step"] == "verifier" and e["summary"].startswith("FAIL")
+        mark = "✕" if bad else "✓"
+        items.append(f'<li class="{"bad" if bad else ""}">{mark} {esc(STEP_LABEL.get(e["step"], e["step"]))}'
+                     f' · {esc(e["summary"])}</li>')
+    return f'<ul class="steps">{"".join(items)}</ul>'
+
+
+# --- header ------------------------------------------------------------------------------
+st.markdown(
+    '<div class="topnav"><div class="brandmark"><i></i>Support desk</div>'
+    '<div class="navlinks"><span>Conversations</span><span>Escalations</span><span>Benchmarks</span></div>'
+    '<div class="tag">Independent demo · fictional store</div></div>'
+    '<div class="hero"><h1 class="serif">Every ticket answered,<br>or handed to a person.</h1>'
+    '<p>An AI support agent that looks up the facts, checks its own reply before sending it, '
+    'and stops for a specialist whenever it is not sure.</p></div>',
+    unsafe_allow_html=True)
+
+done = [e for e in state.history if not e["out"]["escalated"]]
+n_fast = sum(1 for e in done if e["out"].get("path") == "fast")
+first_response = statistics.median([e["out"]["latency_s"] for e in done]) if done else None
+tokens = sum(e["out"].get("tokens", 0) for e in state.history)
+stats = [("Conversations", len(state.history), "this session"),
+         ("Resolved by AI", len(done), f"{len(done) / len(state.history):.0%} of tickets" if state.history else "–"),
+         ("No LLM needed", n_fast, "approved templates, facts filled live"),
+         ("Waiting for a specialist", len(state.queue), "in the escalation queue"),
+         ("Median first response", f"{first_response:.1f} s" if first_response is not None else "–",
+          f"{tokens} tokens used")]
+st.markdown('<div class="stats">' + "".join(
+    f'<div class="stat"><div class="label">{esc(a)}</div><div class="value serif">{esc(b)}</div>'
+    f'<div class="sub">{esc(c)}</div></div>' for a, b, c in stats) + '</div>', unsafe_allow_html=True)
+
+tab_chat, tab_queue, tab_bench = st.tabs(
+    ["Conversations", f"Escalations ({len(state.queue)})", "Benchmarks"])
+
+
+# --- conversations -----------------------------------------------------------------------
+def thread_html(entry: dict) -> str:
     out = entry["out"]
-    st.markdown(f"**Customer:** {entry['ticket']}")
     if entry["human"]:
-        h = entry["human"]
-        st.success(f"Sent after human review ({h.get('human_action')}):\n\n{h['reply']}")
+        pill = f'<span class="pill human">Replied by specialist · {esc(entry["human"].get("human_action"))}</span>'
     elif out["pending_human"]:
-        st.warning(f"Waiting for a human: {out['escalation_reason']}")
+        pill = '<span class="pill wait">Waiting for a specialist</span>'
     else:
-        st.info(out["reply"])
-
-    path = ("approved template, no LLM call" if out.get("path") == "fast"
-            else f"router arm: {out.get('arm') or 'human'}")
-    st.caption(f"intent `{out['intent']}` · outcome `{out.get('outcome')}` · {path} · "
-               f"{out.get('llm_calls', 0)} LLM calls · {out.get('tokens', 0)} tokens · "
-               f"{out['latency_s'] * 1000:.0f} ms")
-    with st.expander("Why: trace, facts and actions"):
-        st.code(a5.render_trace(out.get("trace") or []), language=None)
-        for action in out.get("actions") or []:
-            st.markdown(f"- action `{action['action']}` {action.get('args', {})}: **{action['tier']}**")
-        st.json(out["facts"], expanded=False)
+        pill = '<span class="pill ok">Resolved by AI</span>'
+    how = ("approved template, no LLM call" if out.get("path") == "fast"
+           else f"{out.get('llm_calls', 0)} LLM calls, {out.get('tokens', 0)} tokens")
+    parts = [f'<div class="thread"><div class="meta"><span>{esc(out["intent"]).replace("_", " ")} · '
+             f'{how} · {out["latency_s"] * 1000:.0f} ms</span>{pill}</div>',
+             f'<div class="bubble customer"><div class="who">Customer</div>{esc(entry["ticket"])}</div>']
+    steps = steps_html(out.get("trace"))
+    if entry["human"]:
+        parts.append(f'<div class="bubble agent human-sent"><div class="who">Specialist, with AI draft</div>'
+                     f'{steps}{esc(entry["human"]["reply"])}</div>')
+    elif out["pending_human"]:
+        parts.append(f'<div class="bubble agent"><div class="who">AI agent</div>{steps}</div>'
+                     f'<div class="handoff">Handed to a specialist: {esc(out["escalation_reason"])}</div>')
+    else:
+        parts.append(f'<div class="bubble agent"><div class="who">AI agent</div>{steps}{esc(out["reply"])}</div>')
+    for action in out.get("actions") or []:
+        parts.append(f'<div class="footnote">Action {esc(action["action"])} {esc(action.get("args", {}))}: '
+                     f'{esc(action["tier"])}</div>')
+    return "".join(parts) + "</div>"
 
 
 with tab_chat:
     samples = _sample_tickets()
-    left, right = st.columns([3, 2])
+    left, right = st.columns([3, 2], gap="large")
     with right:
-        st.markdown("**Try a ticket from the held-out set**")
+        st.markdown('<div class="serif" style="font-size:22px;margin-bottom:6px">Try a real-looking ticket</div>'
+                    '<div class="footnote" style="margin-bottom:10px">From the held-out set: messy wording '
+                    'the agent was never tuned on.</div>', unsafe_allow_html=True)
         intents = sorted({t["label"]["intent"] for t in samples})
-        intent = st.selectbox("Kind", intents)
+        intent = st.selectbox("Kind", intents, format_func=lambda i: i.replace("_", " "))
         options = [t for t in samples if t["label"]["intent"] == intent]
-        pick = st.selectbox("Ticket", range(len(options)),
-                            format_func=lambda i: options[i]["text"][:90])
+        pick = st.selectbox("Ticket", range(len(options)), format_func=lambda i: options[i]["text"][:90])
         chosen = options[pick]
-        st.caption(f"Expected: escalate = {chosen['label']['should_escalate']} "
-                   f"({chosen['label'].get('note', '')})")
+        st.caption(f"Expected: {'hand to a specialist' if chosen['label']['should_escalate'] else 'AI answers'}"
+                   f" ({chosen['label'].get('note', '')})")
         if st.button("Use this ticket"):
             state.ticket_text = chosen["text"]
     with left:
-        text = st.text_area("Customer message", key="ticket_text", height=120,
+        st.markdown('<div class="serif" style="font-size:22px;margin-bottom:10px">New message</div>',
+                    unsafe_allow_html=True)
+        text = st.text_area("Customer message", key="ticket_text", height=130, label_visibility="collapsed",
                             placeholder="e.g. where is my order ORD-10201?")
         if st.button("Send to agent", type="primary", disabled=not text.strip()):
             with st.spinner("Agent working..."):
                 handle(text.strip())
-            st.rerun()  # refresh the queue count in the tab label
-    st.divider()
+            st.rerun()  # refresh the counts in the header and tab label
+    st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
+    if not state.history:
+        st.markdown('<div class="footnote">Conversations appear here, newest first, with every step '
+                    'the agent took.</div>', unsafe_allow_html=True)
     for entry in state.history:
-        with st.container(border=True):
-            show_result(entry)
+        st.markdown(thread_html(entry), unsafe_allow_html=True)
 
 
-# --- human queue -----------------------------------------------------------------------
+# --- escalations -------------------------------------------------------------------------
 with tab_queue:
     if not state.queue:
-        st.write("No tickets waiting. Escalated tickets appear here with a suggested reply.")
+        st.markdown('<div class="footnote">No tickets waiting. Escalated tickets land here with the '
+                    'reason and a suggested reply.</div>', unsafe_allow_html=True)
     for thread_id, entry in list(state.queue.items()):
         out = entry["out"]
-        with st.container(border=True):
-            st.markdown(f"**Customer:** {entry['ticket']}")
-            st.markdown(f"**Why it's here:** {out['escalation_reason']}")
-            problems = verify(out["draft"] or "", out["facts"])
-            if problems:
-                st.error("Verifier flags in the draft: " + "; ".join(problems))
-            reply = st.text_area("Suggested reply (edit before sending if needed)",
-                                 value=out["draft"] or "", key=f"draft_{thread_id}", height=140)
-            approve, send_edit = st.columns(2)
-            if approve.button("Approve draft", key=f"approve_{thread_id}"):
-                decide(thread_id, "approve")
-                st.rerun()
-            if send_edit.button("Send my edited reply", key=f"edit_{thread_id}"):
-                decide(thread_id, "edit" if reply != out["draft"] else "approve",
-                       reply if reply != out["draft"] else None)
-                st.rerun()
-            with st.expander("Facts the agent found"):
-                st.json(out["facts"], expanded=False)
+        st.markdown(
+            f'<div class="thread"><div class="meta"><span>{esc(out["intent"]).replace("_", " ")}</span>'
+            f'<span class="pill wait">Waiting</span></div>'
+            f'<div class="bubble customer"><div class="who">Customer</div>{esc(entry["ticket"])}</div>'
+            f'<div class="footnote" style="font-size:14px;color:#546d65">Why it is here: '
+            f'{esc(out["escalation_reason"])}</div></div>', unsafe_allow_html=True)
+        problems = verify(out["draft"] or "", out["facts"])
+        if problems:
+            st.error("The verifier flagged the draft: " + "; ".join(problems))
+        reply = st.text_area("Suggested reply, edit before sending if needed", value=out["draft"] or "",
+                             key=f"draft_{thread_id}", height=150)
+        approve, send_edit, _ = st.columns([1, 1, 2])
+        if approve.button("Approve draft", key=f"approve_{thread_id}", type="primary"):
+            decide(thread_id, "approve")
+            st.rerun()
+        if send_edit.button("Send my edit", key=f"edit_{thread_id}"):
+            changed = reply != out["draft"]
+            decide(thread_id, "edit" if changed else "approve", reply if changed else None)
+            st.rerun()
+        with st.expander("Facts the agent found"):
+            st.json(out["facts"], expanded=False)
+        st.markdown("<div style='height:22px'></div>", unsafe_allow_html=True)
 
 
-# --- benchmarks ------------------------------------------------------------------------
+# --- benchmarks --------------------------------------------------------------------------
 with tab_bench:
-    st.markdown("Run 3, every variant on local llama3.2 (3B). "
-                "Full tables and every reply are in `benchmarks/run3_llama3.2/`.")
+    st.markdown('<div class="serif" style="font-size:28px">Seven designs, same tickets</div>'
+                '<div class="footnote" style="margin-bottom:16px">Run 3, every variant on local llama3.2 (3B). '
+                'Every reply is saved in benchmarks/run3_llama3.2/.</div>', unsafe_allow_html=True)
     names = {"A0": "baseline", "A1": "fast path + templates", "A2": "lean prompts",
              "A4": "+ verifier + human", "A3": "+ RAG", "A5": "harness + learning router",
              "A6": "A5 + RAG"}
