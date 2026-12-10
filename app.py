@@ -92,6 +92,22 @@ def take_quota() -> str | None:
     return None
 
 
+def _ollama_up() -> bool:
+    import urllib.request
+    try:
+        urllib.request.urlopen(os.getenv("OLLAMA_URL", "http://localhost:11434") + "/api/tags", timeout=3)
+        return True
+    except Exception:
+        return False
+
+
+if os.environ["BACKEND"] == "ollama" and not _ollama_up():
+    st.error("No model backend available. On Streamlit Cloud, add your Groq key under "
+             "App settings → Secrets as a TOML line, with the quotes:\n\n"
+             '`GROQ_API_KEY = "gsk_..."`\n\nLocally, start Ollama (`ollama serve`) or set '
+             "BACKEND=groq and GROQ_API_KEY.")
+    st.stop()
+
 a5, backend, verify = _agent()
 state = st.session_state
 state.setdefault("history", [])   # every ticket handled, newest first
