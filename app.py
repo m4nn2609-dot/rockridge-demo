@@ -24,9 +24,11 @@ def _cloud_key() -> str | None:
 
 
 # Deployed (key in Streamlit secrets): Groq. Locally: Ollama, unless BACKEND says otherwise.
+# Assign, don't setdefault: secrets can be added while the server process is already
+# running, and an earlier run without them will have set BACKEND=ollama.
 if _cloud_key():
     os.environ["GROQ_API_KEY"] = _cloud_key()
-    os.environ.setdefault("BACKEND", "groq")
+    os.environ["BACKEND"] = "groq"
 os.environ.setdefault("BACKEND", "ollama")
 os.environ.setdefault("OLLAMA_MODEL", "llama3.2")
 if os.environ["BACKEND"] == "ollama":
@@ -104,8 +106,8 @@ def _ollama_up() -> bool:
 if os.environ["BACKEND"] == "ollama" and not _ollama_up():
     st.error("No model backend available. On Streamlit Cloud, add your Groq key under "
              "App settings → Secrets as a TOML line, with the quotes:\n\n"
-             '`GROQ_API_KEY = "gsk_..."`\n\nLocally, start Ollama (`ollama serve`) or set '
-             "BACKEND=groq and GROQ_API_KEY.")
+             '`GROQ_API_KEY = "gsk_..."`\n\nthen choose **Reboot app**. Locally, start Ollama '
+             "(`ollama serve`) or set BACKEND=groq and GROQ_API_KEY.")
     st.stop()
 
 a5, backend, verify = _agent()
