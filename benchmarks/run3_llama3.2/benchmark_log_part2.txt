@@ -1,0 +1,26 @@
+﻿started 12/10/2026 14:13:17
+[14:13:19] training router/templates: 3 rounds on the main set
+{"round": 1, "fully_correct": 0.85, "tokens_per_ticket": 256.28, "llm_calls_per_ticket": 0.95, "no_llm_rate": 0.17, "arms": {"human": 18, "large": 38, "small": 27, "template": 17}, "errors": 0, "new_templates": [], "wall_time_s": 213.6253058000002}
+{"round": 2, "fully_correct": 0.88, "tokens_per_ticket": 210.89, "llm_calls_per_ticket": 0.77, "no_llm_rate": 0.35, "arms": {"human": 18, "large": 29, "small": 18, "template": 35}, "errors": 0, "new_templates": [], "wall_time_s": 139.8516462999978}
+{"round": 3, "fully_correct": 0.91, "tokens_per_ticket": 173.36, "llm_calls_per_ticket": 0.65, "no_llm_rate": 0.46, "arms": {"human": 18, "template": 46, "large": 21, "small": 15}, "errors": 0, "new_templates": [], "wall_time_s": 99.50804600000265}
+
+round  correct  tokens/ticket  llm_calls/ticket  no-LLM  arms
+    1      85%            256              0.95     17%  {'human': 18, 'large': 38, 'small': 27, 'template': 17}
+    2      88%            211              0.77     35%  {'human': 18, 'large': 29, 'small': 18, 'template': 35}
+    3      91%            173              0.65     46%  {'human': 18, 'template': 46, 'large': 21, 'small': 15}
+[14:21:04] A4 on main ...
+[14:26:33] A4 on main: correct 91%, tokens/ticket 498, errors 0 (329s)
+[14:26:33] A4 on heldout ...
+[14:29:37] A4 on heldout: correct 92%, tokens/ticket 605, errors 0 (184s)
+[14:29:37] A3 on main ...
+[14:35:55] A3 on main: correct 90%, tokens/ticket 805, errors 0 (377s)
+[14:35:55] A3 on heldout ...
+[14:39:17] A3 on heldout: correct 96%, tokens/ticket 868, errors 0 (202s)
+[14:39:17] A5 on main ...
+[14:41:26] A5 on main: correct 94%, tokens/ticket 141, errors 0 (129s)
+[14:41:26] A5 on heldout ...
+[14:42:52] A5 on heldout: correct 90%, tokens/ticket 227, errors 0 (87s)
+[14:42:52] A6 on heldout ...
+[14:44:21] A6 on heldout: correct 92%, tokens/ticket 327, errors 0 (89s)
+[14:44:21] done -> eval/results/COMPARISON.md
+FINISHED 12/10/2026 14:44:21

@@ -11,76 +11,78 @@ approved templates, a fact verifier) does most of the work, and the LLM is a fal
 
 ## Results
 
-Local `llama3.2` (3B) via Ollama, every variant on the same model
-([full table](benchmarks/run2_llama3.2_fixed/COMPARISON.md), per-ticket replies in the JSON files next to it).
+Local `llama3.2` (3B) via Ollama, every variant on the same model, run 3 (2026-12-09/10)
+([full table](benchmarks/run3_llama3.2/COMPARISON.md), every reply in the JSON files next to it).
+0 runtime errors in every run. Every variant escalated 100% of the tickets that needed a human.
+
+*Unsafe sent* = a wrong reply, or one a human should have handled, that reached the customer.
+*Verifier catches* = a bad LLM reply stopped by the verifier and handed to a human.
 
 **Main set (100 tickets)**
 
-| variant | correct | esc. recall | esc. precision | no-LLM | LLM calls/ticket | tokens/ticket | p50 s | p95 s |
-|---|---|---|---|---|---|---|---|---|
-| A0 baseline: LLM classify + LLM reply | 94% | 100% | 82% | – | 1.78 | 729 | 5.59 | 7.90 |
-| A1 rule fast path + templates, A0 fallback | **98%** | 89% | 100% | 94% | 0.06 | **14** | 0.00 | 1.56 |
-| A2 lean prompts, low reasoning, model split | 93% | 78% | 82% | – | 1.83 | 433 | 5.40 | 6.37 |
-| A4 A2 + verifier + human-in-the-loop | 92% | 78% | 78% | – | 2.02 | 495 | 5.82 | 7.91 |
-| A3 A4 + RAG examples | 90% | 78% | 70% | – | 2.07 | 802 | 6.35 | 8.98 |
-| A5 multi-agent harness + learning router | 94% | 78% | 88% | 63% | 0.47 | 125 | 0.02 | 7.97 |
+| variant | correct | correct or safely escalated | unsafe sent | verifier catches | no-LLM | LLM calls/ticket | tokens/ticket | p50 s | p95 s |
+|---|---|---|---|---|---|---|---|---|---|
+| A0 baseline: LLM classify + LLM reply | 94% | 94% | 2 | – | – | 1.78 | 729 | 5.66 | 7.25 |
+| A1 rule fast path + templates, A0 fallback | **100%** | 100% | 0 | – | 92% | 0.08 | **18** | 0.00 | 2.52 |
+| A2 lean prompts, low reasoning, model split | 93% | 93% | 0 | – | – | 1.79 | 427 | 5.26 | 6.29 |
+| A4 A2 + verifier + human-in-the-loop | 91% | 93% | 0 | 2 | – | 2.02 | 498 | 6.16 | 9.09 |
+| A3 A4 + RAG examples | 90% | 93% | 0 | 3 | – | 2.07 | 805 | 7.25 | 9.10 |
+| A5 multi-agent harness + learning router | 94% | **96%** | 0 | 2 | 57% | 0.52 | 141 | 0.05 | 8.48 |
 
 **Held-out set (51 tickets: new scenarios, messy wording, rules never tuned on it)**
 
-| variant | correct | esc. recall | esc. precision | no-LLM | LLM calls/ticket | tokens/ticket | p50 s | p95 s |
-|---|---|---|---|---|---|---|---|---|
-| A0 baseline | 88% | 100% | 90% | – | 1.80 | 816 | 5.55 | 7.41 |
-| A1 fast path + templates | 90% | 78% | 100% | 82% | 0.24 | 95 | 0.00 | 3.74 |
-| A2 lean prompts | 94% | 89% | 100% | – | 1.84 | 515 | 5.99 | 7.61 |
-| A4 verifier + HITL | 92% | 89% | 89% | – | 2.08 | 605 | 6.38 | 8.96 |
-| A3 + RAG | 94% | 100% | 90% | – | 2.10 | 895 | 8.12 | 11.99 |
-| A5 harness + router | 88% | 89% | 80% | 41% | 0.82 | 244 | 2.89 | 9.91 |
-| A6 A5 + RAG (trained on main) | 88% | 100% | 75% | 41% | 0.80 | 359 | 2.63 | 9.32 |
+| variant | correct | correct or safely escalated | unsafe sent | verifier catches | no-LLM | LLM calls/ticket | tokens/ticket | p50 s | p95 s |
+|---|---|---|---|---|---|---|---|---|---|
+| A0 baseline | 92% | 92% | 3 | – | – | 1.80 | 814 | 5.87 | 7.46 |
+| A1 fast path + templates | 94% | 94% | 3 | – | 78% | 0.27 | **100** | 0.00 | 4.88 |
+| A2 lean prompts | 94% | 94% | 1 | – | – | 1.82 | 510 | 5.85 | 7.69 |
+| A4 verifier + HITL | 92% | 94% | 1 | 1 | – | 2.08 | 605 | 6.85 | 9.20 |
+| A3 + RAG | **96%** | **96%** | 0 | 0 | – | 2.06 | 868 | 7.44 | 10.05 |
+| A5 harness + router | 90% | 94% | 1 | 2 | 45% | 0.75 | 227 | 2.49 | 9.76 |
+| A6 A5 + RAG (trained on main) | 92% | 94% | 1 | 1 | 45% | 0.75 | 327 | 3.31 | 9.15 |
 
 A6 is learned on the main set and only scored on held-out, so it has no main-set row.
-A0 and A1 held-out each had 2 runtime errors (counted as wrong).
 
 **A5 learning curve** (3 rounds on the main set, learner updating the router between rounds,
-[A5_rounds.json](benchmarks/run2_llama3.2_fixed/A5_rounds.json)):
+[A5_rounds.json](benchmarks/run3_llama3.2/A5_rounds.json)):
 
 | round | correct | tokens/ticket | answered without LLM |
 |---|---|---|---|
-| 1 | 83% | 262 | 17% |
-| 2 | 83% | 205 | 36% |
-| 3 | 88% | 128 | 61% |
+| 1 | 85% | 256 | 17% |
+| 2 | 88% | 211 | 35% |
+| 3 | 91% | 173 | 46% |
 
 ### Key findings
 
 - **Deterministic code beats a weak LLM on cost and matches or beats it on accuracy.**
-  A1 answers 94% of main-set tickets with no LLM call at 14 tokens/ticket and the highest
-  accuracy (98%). A5 matches A0's accuracy (94%) at about 1/6 of the tokens (125 vs 729).
+  A1 answers 92% of main-set tickets with no LLM call, at 18 tokens/ticket and 100% accuracy.
+  A5 matches A0's accuracy (94%) at about 1/5 of the tokens (141 vs 729).
+- **The verifier makes the LLM variants safe.** A0 sent 2-3 wrong replies to customers per set.
+  Variants with the verifier sent at most 1, because it stops replies whose prices, dates,
+  statuses or eligibility don't match the facts and hands them to a human instead.
 - **Lean prompts are free savings.** A2 (only the relevant policy section, compact facts,
   short prompts) uses ~40% fewer tokens than A0 at the same accuracy.
-- **RAG did not pay off on a 3B model.** It added 50-60% tokens (A4 -> A3, A5 -> A6) for
-  roughly zero accuracy gain. Part of the reason: retrieved examples teach style *including
-  their gaps*. Delivered-order replies in the history had no tracking numbers, and the model
-  copied that omission (fixed in the history generator, see below).
+- **RAG is not proven on a 3B model.** On the main set it added 62% tokens (A4 -> A3) and lost
+  1 point. On held-out it gained 4 points (2 tickets) for 43% more tokens. Not enough evidence
+  to pay for it by default. Retrieved examples also teach style *including their gaps*: in
+  run 2, history replies without tracking numbers made the model drop them too.
 - **Mind the noise.** The held-out set has 51 tickets, so one ticket is ~2 points. Differences
-  of 2-4 points between variants there are noise, not signal.
+  of 2-4 points between variants there are noise, not signal. Between runs 2 and 3, A0, A2,
+  A3 (main) and A4 reproduced within one ticket.
 - **The verifier is cheap and precise.** Offline (`eval/verifier_bench.py`, no API calls):
   0 false alarms on 310 real replies that passed the evaluator, and 97% of injected factual
   errors caught.
 
-### Earlier runs on Groq (gpt-oss)
+### Earlier runs
 
-The first runs used Groq's `gpt-oss-20b` / `gpt-oss-120b`. A0 on the main set: 96% correct at
-~1300 tokens/ticket. A1: 100% correct, 92% answered without the LLM, 39 tokens/ticket. The
-remaining variants were stopped by the free tier's daily token cap, which is why the full
-comparison moved to a local model.
-
-### Latest run (run 3)
-
-Run 3 is in progress after further fixes (no-match product questions go to a human,
-whole-word product search, unsafe-reply and verifier-catch metrics, one event loop for the
-learning rounds). Its table will be added here when it finishes; a partial run is saved in
-[benchmarks/run3_llama3.2_partial](benchmarks/run3_llama3.2_partial).
-
-<!-- RUN3_TABLE -->
+- **Groq (gpt-oss):** the first runs used `gpt-oss-20b` / `gpt-oss-120b`. A0 on the main set:
+  96% correct at ~1300 tokens/ticket. A1: 100% correct, 92% answered without the LLM, 39
+  tokens/ticket. The other variants were stopped by the free tier's daily token cap, which is
+  why the full comparison moved to a local model.
+- **Run 1** ([benchmarks/run1_llama3.2_buggy](benchmarks/run1_llama3.2_buggy)) understated
+  A2-A6 by 10-25 points because of runner and prompt bugs (see Lessons). **Run 2**
+  ([benchmarks/run2_llama3.2_fixed](benchmarks/run2_llama3.2_fixed)) fixed them. Run 3 added
+  the product no-match handoff, whole-word product search and the safety metrics.
 
 ## The setup
 

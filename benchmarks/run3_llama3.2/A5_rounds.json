@@ -3,7 +3,7 @@
   {
    "round": 1,
    "fully_correct": 0.85,
-   "tokens_per_ticket": 256.31,
+   "tokens_per_ticket": 256.28,
    "llm_calls_per_ticket": 0.95,
    "no_llm_rate": 0.17,
    "arms": {
@@ -14,46 +14,46 @@
    },
    "errors": 0,
    "new_templates": [],
-   "wall_time_s": 132.96651040000052
+   "wall_time_s": 213.6253058000002
   },
   {
    "round": 2,
-   "fully_correct": 0.85,
-   "tokens_per_ticket": 212.71,
-   "llm_calls_per_ticket": 0.79,
-   "no_llm_rate": 0.33,
+   "fully_correct": 0.88,
+   "tokens_per_ticket": 210.89,
+   "llm_calls_per_ticket": 0.77,
+   "no_llm_rate": 0.35,
    "arms": {
     "human": 18,
-    "large": 28,
-    "template": 33,
-    "small": 21
+    "large": 29,
+    "small": 18,
+    "template": 35
    },
    "errors": 0,
    "new_templates": [],
-   "wall_time_s": 113.18862350000018
+   "wall_time_s": 139.8516462999978
   },
   {
    "round": 3,
-   "fully_correct": 0.9,
-   "tokens_per_ticket": 182.35,
-   "llm_calls_per_ticket": 0.69,
-   "no_llm_rate": 0.43,
+   "fully_correct": 0.91,
+   "tokens_per_ticket": 173.36,
+   "llm_calls_per_ticket": 0.65,
+   "no_llm_rate": 0.46,
    "arms": {
     "human": 18,
-    "template": 43,
-    "large": 22,
-    "small": 17
+    "template": 46,
+    "large": 21,
+    "small": 15
    },
    "errors": 0,
    "new_templates": [],
-   "wall_time_s": 98.88522779999948
+   "wall_time_s": 99.50804600000265
   }
  ],
  "router": {
   "damaged_item|damage_invalid": {
-   "template": "0.94 (n=14)",
+   "template": "0.93 (n=12)",
    "small": "0.88 (n=6)",
-   "large": "0.94 (n=13)"
+   "large": "0.95 (n=17)"
   },
   "damaged_item|damage_valid": {
    "template": "0.67 (n=1)",
@@ -66,19 +66,19 @@
    "large": "0.67 (n=0)"
   },
   "order_status|order_not_found": {
-   "template": "0.80 (n=3)",
+   "template": "0.83 (n=4)",
    "small": "0.80 (n=3)",
-   "large": "0.83 (n=3)"
+   "large": "0.80 (n=2)"
   },
   "order_status|status_delivered": {
-   "template": "0.97 (n=28)",
-   "small": "0.61 (n=16)",
-   "large": "0.50 (n=7)"
+   "template": "0.97 (n=33)",
+   "small": "0.62 (n=11)",
+   "large": "0.40 (n=7)"
   },
   "order_status|status_processing": {
    "template": "0.67 (n=1)",
    "small": "0.75 (n=2)",
-   "large": "0.75 (n=1)"
+   "large": "0.80 (n=2)"
   },
   "order_status|status_shipped": {
    "template": "0.88 (n=6)",
@@ -86,14 +86,14 @@
    "large": "0.93 (n=12)"
   },
   "product_question|product_in_stock": {
-   "template": "0.88 (n=6)",
-   "small": "0.95 (n=20)",
+   "template": "0.89 (n=7)",
+   "small": "0.95 (n=19)",
    "large": "0.94 (n=13)"
   },
   "product_question|product_out_of_stock": {
    "template": "0.67 (n=1)",
-   "small": "0.67 (n=1)",
-   "large": "0.86 (n=4)"
+   "small": "0.75 (n=2)",
+   "large": "0.83 (n=3)"
   },
   "return_request|missing_order_id": {
    "template": "0.75 (n=2)",
