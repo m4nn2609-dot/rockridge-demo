@@ -1,0 +1,198 @@
+{
+ "product_question|product_out_of_stock": {
+  "template": [
+   2.0,
+   1.0
+  ],
+  "small": [
+   3.0,
+   1.0
+  ],
+  "large": [
+   5.0,
+   1.0
+  ]
+ },
+ "damaged_item|damage_invalid": {
+  "template": [
+   13.0,
+   1.0
+  ],
+  "small": [
+   7.0,
+   1.0
+  ],
+  "large": [
+   19.0,
+   1.0
+  ]
+ },
+ "damaged_item|damage_valid": {
+  "template": [
+   2.0,
+   1.0
+  ],
+  "small": [
+   5.0,
+   1.0
+  ],
+  "large": [
+   3.0,
+   1.0
+  ]
+ },
+ "return_request|return_window_expired": {
+  "template": [
+   18.0,
+   1.0
+  ],
+  "small": [
+   5.0,
+   1.0
+  ],
+  "large": [
+   10.0,
+   1.0
+  ]
+ },
+ "product_question|product_in_stock": {
+  "template": [
+   8.0,
+   1.0
+  ],
+  "small": [
+   20.0,
+   1.0
+  ],
+  "large": [
+   15.0,
+   1.0
+  ]
+ },
+ "return_request|return_not_delivered": {
+  "template": [
+   2.0,
+   1.0
+  ],
+  "small": [
+   3.0,
+   1.0
+  ],
+  "large": [
+   2.0,
+   1.0
+  ]
+ },
+ "order_status|status_delivered": {
+  "template": [
+   34.0,
+   1.0
+  ],
+  "small": [
+   8.0,
+   5.0
+  ],
+  "large": [
+   4.0,
+   6.0
+  ]
+ },
+ "return_request|return_eligible": {
+  "template": [
+   6.0,
+   1.0
+  ],
+  "small": [
+   4.0,
+   1.0
+  ],
+  "large": [
+   3.0,
+   1.0
+  ]
+ },
+ "order_status|order_not_found": {
+  "template": [
+   5.0,
+   1.0
+  ],
+  "small": [
+   4.0,
+   1.0
+  ],
+  "large": [
+   4.0,
+   1.0
+  ]
+ },
+ "order_status|status_shipped": {
+  "template": [
+   7.0,
+   1.0
+  ],
+  "small": [
+   1.0,
+   1.0
+  ],
+  "large": [
+   14.0,
+   1.0
+  ]
+ },
+ "order_status|missing_order_id": {
+  "template": [
+   7.0,
+   1.0
+  ],
+  "small": [
+   4.0,
+   1.0
+  ],
+  "large": [
+   2.0,
+   1.0
+  ]
+ },
+ "order_status|status_processing": {
+  "template": [
+   2.0,
+   1.0
+  ],
+  "small": [
+   3.0,
+   1.0
+  ],
+  "large": [
+   4.0,
+   1.0
+  ]
+ },
+ "return_request|missing_order_id": {
+  "template": [
+   3.0,
+   1.0
+  ],
+  "small": [
+   1.0,
+   1.0
+  ],
+  "large": [
+   3.0,
+   1.0
+  ]
+ },
+ "return_request|return_final_sale": {
+  "template": [
+   3.0,
+   1.0
+  ],
+  "small": [
+   2.0,
+   1.0
+  ],
+  "large": [
+   8.0,
+   1.0
+  ]
+ }
+}

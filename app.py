@@ -4,6 +4,7 @@ Run:  streamlit run app.py
 Backend: local Ollama llama3.2 by default; set BACKEND=groq (and GROQ_API_KEY) for Groq.
 """
 import asyncio
+import datetime
 import html
 import statistics
 import json
@@ -11,12 +12,29 @@ import os
 import threading
 from pathlib import Path
 
+import streamlit as st  # noqa: E402
+
+
+def _cloud_key() -> str | None:
+    """The Groq key from Streamlit secrets (set in the Streamlit Cloud dashboard)."""
+    try:
+        return st.secrets.get("GROQ_API_KEY")
+    except Exception:  # no secrets file: running locally
+        return None
+
+
+# Deployed (key in Streamlit secrets): Groq. Locally: Ollama, unless BACKEND says otherwise.
+if _cloud_key():
+    os.environ["GROQ_API_KEY"] = _cloud_key()
+    os.environ.setdefault("BACKEND", "groq")
 os.environ.setdefault("BACKEND", "ollama")
 os.environ.setdefault("OLLAMA_MODEL", "llama3.2")
 if os.environ["BACKEND"] == "ollama":
     os.environ.setdefault("GROQ_API_KEY", "unused")
 
-import streamlit as st  # noqa: E402
+# A public demo shares one free API quota: cap tickets per visitor and per day.
+TICKETS_PER_SESSION = int(os.getenv("DEMO_TICKETS_PER_SESSION", "20"))
+TICKETS_PER_DAY = int(os.getenv("DEMO_TICKETS_PER_DAY", "400"))
 
 ROOT = Path(__file__).parent
 RUN_DIR = ROOT / "benchmarks" / "run3_llama3.2"
@@ -50,6 +68,28 @@ def _agent():
 def _sample_tickets() -> list[dict]:
     tickets = json.loads((ROOT / "data" / "heldout_tickets.json").read_text(encoding="utf-8"))
     return [t for t in tickets if len(t["text"]) < 400]
+
+
+@st.cache_resource
+def _daily_counter() -> dict:
+    """Shared by every visitor of this server process."""
+    return {"day": None, "count": 0, "lock": threading.Lock()}
+
+
+def take_quota() -> str | None:
+    """Reserve one ticket; returns a message if a limit is reached."""
+    if len(state.history) >= TICKETS_PER_SESSION:
+        return (f"This demo allows {TICKETS_PER_SESSION} tickets per visitor, to share a free API quota. "
+                "Reload the page to start a new session, or run it locally (see the README).")
+    counter = _daily_counter()
+    with counter["lock"]:
+        today = datetime.date.today()
+        if counter["day"] != today:
+            counter["day"], counter["count"] = today, 0
+        if counter["count"] >= TICKETS_PER_DAY:
+            return "The demo has used today's free API quota. Please try again tomorrow."
+        counter["count"] += 1
+    return None
 
 
 a5, backend, verify = _agent()
@@ -124,6 +164,9 @@ div[data-testid="stTabs"] button p { font-size:15px; }
 """
 st.markdown(CSS, unsafe_allow_html=True)
 
+MODELS = ("Groq gpt-oss-20b (triage, small writer) and gpt-oss-120b (large writer)"
+          if backend.get("backend") == "groq" else f"local {backend.get('small')} via Ollama")
+
 STEP_LABEL = {"triage": "Read the ticket", "specialist": "Looked up the order and policy",
               "guardrail": "Guardrail", "router": "Chose how to reply", "writer": "Wrote the reply",
               "verifier": "Checked every fact in the reply", "draft": "Drafted a reply for a specialist",
@@ -151,7 +194,8 @@ st.markdown(
     '<div class="tag">Independent demo · fictional store</div></div>'
     '<div class="hero"><h1 class="serif">Every ticket answered,<br>or handed to a person.</h1>'
     '<p>An AI support agent that looks up the facts, checks its own reply before sending it, '
-    'and stops for a specialist whenever it is not sure.</p></div>',
+    'and stops for a specialist whenever it is not sure.</p></div>'
+    f'<div class="footnote" style="margin:-16px 0 22px">Models: {esc(MODELS)}</div>',
     unsafe_allow_html=True)
 
 done = [e for e in state.history if not e["out"]["escalated"]]
@@ -223,9 +267,13 @@ with tab_chat:
         text = st.text_area("Customer message", key="ticket_text", height=130, label_visibility="collapsed",
                             placeholder="e.g. where is my order ORD-10201?")
         if st.button("Send to agent", type="primary", disabled=not text.strip()):
-            with st.spinner("Agent working..."):
-                handle(text.strip())
-            st.rerun()  # refresh the counts in the header and tab label
+            limit = take_quota()
+            if limit:
+                st.warning(limit)
+            else:
+                with st.spinner("Agent working..."):
+                    handle(text.strip())
+                st.rerun()  # refresh the counts in the header and tab label
     st.markdown("<div style='height:18px'></div>", unsafe_allow_html=True)
     if not state.history:
         st.markdown('<div class="footnote">Conversations appear here, newest first, with every step '

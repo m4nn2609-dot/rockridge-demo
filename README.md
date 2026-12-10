@@ -9,6 +9,24 @@ The question it answers: **for a given accuracy, how much LLM do you actually ne
 On this task, less than you would think. Deterministic code (rule triage, tools,
 approved templates, a fact verifier) does most of the work, and the LLM is a fallback.
 
+## Try it
+
+**Live demo:** _link coming soon_ (Streamlit Community Cloud, running A5 on Groq `gpt-oss`).
+Send a ticket or pick one from the held-out set, watch the steps the agent takes, and approve or
+edit the drafts it hands to a human in the Escalations tab. To share a free API quota, the live
+demo allows 20 tickets per visitor. If it has been idle, it takes about 30 seconds to wake up.
+
+**Run it locally** (uses a local Ollama model, no API key needed):
+
+```bash
+pip install -r requirements.txt
+ollama pull llama3.2
+streamlit run app.py
+```
+
+Set `BACKEND=groq` and `GROQ_API_KEY` to use Groq instead. The app runs variant A5 with the
+router state learned in the benchmark (`data/router_state.json`).
+
 ## Results
 
 Local `llama3.2` (3B) via Ollama, every variant on the same model, run 3 (2026-12-09/10)
