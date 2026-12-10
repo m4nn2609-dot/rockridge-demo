@@ -11,7 +11,7 @@ approved templates, a fact verifier) does most of the work, and the LLM is a fal
 
 ## Try it
 
-**Live demo:** _link coming soon_ (Streamlit Community Cloud, running A5 on Groq `gpt-oss`).
+**Live demo: [support-desk-demo.streamlit.app](https://support-desk-demo.streamlit.app/)** (Streamlit Community Cloud, running A5 on Groq `gpt-oss`).
 Send a ticket or pick one from the held-out set, watch the steps the agent takes, and approve or
 edit the drafts it hands to a human in the Escalations tab. To share a free API quota, the live
 demo allows 20 tickets per visitor. If it has been idle, it takes about 30 seconds to wake up.
