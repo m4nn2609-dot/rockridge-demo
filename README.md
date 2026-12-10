@@ -216,9 +216,10 @@ Results go to `eval/results/` (`<variant>_<set>.json` and `COMPARISON.md`).
 
 ## Branches
 
-One branch per variant, each building on the previous one: `main` (A0), `a1-fast-path`,
-`a2-lean-prompts`, `a4-verifier-hitl`, `a3-rag`, `a5-harness`, `a6-combined`.
-`a6-combined` (the default branch) contains every variant, the runner and the saved benchmarks.
+`main` has everything: every variant, the runner, the saved benchmarks and the demo app.
+The history is also kept as one branch per variant, each building on the previous one:
+`a0-baseline`, `a1-fast-path`, `a2-lean-prompts`, `a4-verifier-hitl`, `a3-rag`, `a5-harness`,
+`a6-combined`.
 
 ## Lessons / bugs found
 
