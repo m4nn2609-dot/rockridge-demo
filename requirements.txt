@@ -6,3 +6,4 @@ pydantic>=2
 langchain-ollama>=1.2
 fastembed>=0.9
 faiss-cpu>=1.16
+streamlit>=1.50
